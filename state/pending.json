@@ -8414,8 +8414,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-11-29T02:11:46+00:00",
-      "status": "queued"
+      "sent_at": "2026-11-29T02:12:18+00:00",
+      "status": "sent",
+      "telegram_message_id": 650
     },
     "extracted": {
       "company": "Alinma Bank",
@@ -8460,8 +8461,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-11-29T02:12:16+00:00",
-      "status": "queued"
+      "sent_at": "2026-11-29T02:12:19+00:00",
+      "status": "sent",
+      "telegram_message_id": 651
     },
     "extracted": {
       "company": "GOSI | المؤسسة العامة للتأمينات الاجتماعية",
