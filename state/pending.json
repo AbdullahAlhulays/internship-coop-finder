@@ -8342,7 +8342,7 @@
       "is_opportunity": true,
       "location": "Riyadh, Saudi Arabia",
       "reason_excluded": null,
-      "requires_letter": false,
+      "requires_letter": true,
       "title": "برنامج التدريب التعاوني - COOP Training",
       "type": "coop",
       "url": "https://careers.expro.gov.sa/search/?createNewAlert=false&q="
