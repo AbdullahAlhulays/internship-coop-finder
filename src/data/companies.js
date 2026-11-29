@@ -1826,7 +1826,16 @@ const companyRecords = [
     description: {"en":"Six-month program for final-year university or college students who have not graduated. Co-op must be a graduation requirement. Minimum GPA 3.20/4 or 3.75/5. Starts January 2027; submit a CV. Company name and specific majors not disclosed.","ar":"برنامج تدريب تعاوني لمدة ستة أشهر في الرياض يبدأ في يناير 2027. يستهدف طلاب السنة الأخيرة في الجامعات أو الكليات ممن لم يتخرجوا بعد، ويشترط أن يكون التدريب التعاوني متطلبًا للتخرج. الحد الأدنى للمعدل 3.20 من 4 أو 3.75 من 5، مع تقديم سيرة ذاتية. لم يُفصح الإعلان عن اسم جهة العمل أو تخصصات محددة."},
     addedAt: "2026-11-25T20:19:00+03:00",
   },
-];
+
+  {
+    name: "Alinma Bank",
+    logo: {"domain": "career.alinma.com", "file": "alinma-bank.png"},
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://career.alinma.com/?utm_source=chatgpt.com",
+    deadline: "2026-12-31",
+    description: {"ar": "التخصصات:\n• تقنية المعلومات وعلوم الحاسب.\n• البيانات والذكاء الاصطناعي.\n• المالية والمحاسبة والاستثمار.\n• الموارد البشرية ورأس المال البشري.\n• إدارة الأعمال والتسويق.\n• إدارة المخاطر والتدقيق الداخلي.\n• القانون والشريعة.\n• إدارة المشاريع.\n• العلاقات العامة وخدمة العملاء.\n• الخزينة والائتمان.\n• الاستدامة.\n• العمليات المصرفية والمدفوعات والبطاقات.\n• الخدمات المصرفية للأفراد والشركات.\n\nالمتطلبات:\n• أن يكون المتقدم سعودي الجنسية.\n• طالبًا في مرحلة البكالوريوس أو الدبلوم.\n• أن يكون التدريب التعاوني متطلبًا دراسيًا للتخرج.\n• مناسبة التخصص للمسار التدريبي.\n• إجادة اللغتين العربية والإنجليزية.", "en": "Specialisations:\n• Information Technology and Computer Science.\n• Data and Artificial Intelligence.\n• Finance, Accounting and Investment.\n• Human Resources and Human Capital.\n• Business Administration and Marketing.\n• Risk Management and Internal Audit.\n• Law and Sharia.\n• Project Management.\n• Public Relations and Customer Service.\n• Treasury and Credit.\n• Sustainability.\n• Banking operations, payments and cards.\n• Personal and corporate banking.\n\nRequirements:\n• The applicant must be a Saudi national.\n• Be a bachelor's or diploma student.\n• The cooperative training must be an academic requirement for graduation.\n• The specialisation must be suitable for the training programme.\n• Proficiency in both Arabic and English."},
+    addedAt: "2026-11-29T11:25:08+03:00",
+  },];
 
 export const companies = companyRecords.map((company) => {
   const description =
