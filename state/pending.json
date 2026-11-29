@@ -3826,6 +3826,94 @@
       "text": "#تدريب_تعاوني #تدريب\n\nhttps://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fmixyQTDhEaVc9y5ctH4Hje8bJStXz5Nikt8bd1Waa9URDBWMUk4TVNQTDhLREVBTTY1UlhPR01MUiQlQCNjPTEu&origin=QRCode\n\nhttps://lnkd.in/p/dJVHQYVZ"
     }
   },
+  "SALTRAI:6070": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-29T10:33:37+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Oracle",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "https://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share",
+        "deadline": null,
+        "description": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share"
+      ],
+      "message_id": 6070,
+      "permalink": "https://t.me/SALTRAI/6070",
+      "posted_at": "2026-11-29T09:40:33+00:00",
+      "text": "#تدريب #تدريب_تعاوني\n\nhttps://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share"
+    }
+  },
+  "SALTRAI:6076": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-29T10:34:42+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Alinma Bank",
+      "confidence": 0.85,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "career.alinma.com",
+        "deadline": null,
+        "description": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "Cooperative Training",
+      "type": "coop",
+      "url": "https://career.alinma.com/en/public/jobs"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://career.alinma.com/en/public/jobs"
+      ],
+      "message_id": 6076,
+      "permalink": "https://t.me/SALTRAI/6076",
+      "posted_at": "2026-11-29T10:08:07+00:00",
+      "text": "#تدريب_تعاوني #تدريب\n\nhttps://career.alinma.com/en/public/jobs"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
