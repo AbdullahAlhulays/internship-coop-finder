@@ -3834,8 +3834,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-11-29T10:33:37+00:00",
-      "status": "queued"
+      "sent_at": "2026-11-29T10:34:46+00:00",
+      "status": "sent",
+      "telegram_message_id": 654
     },
     "extracted": {
       "company": "Oracle",
@@ -3878,8 +3879,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-11-29T10:34:42+00:00",
-      "status": "queued"
+      "sent_at": "2026-11-29T10:34:47+00:00",
+      "status": "sent",
+      "telegram_message_id": 655
     },
     "extracted": {
       "company": "Alinma Bank",
