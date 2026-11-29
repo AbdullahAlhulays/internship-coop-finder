@@ -3916,6 +3916,233 @@
       "text": "#تدريب_تعاوني #تدريب\n\nhttps://career.alinma.com/en/public/jobs"
     }
   },
+  "SALTRAI:6100": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-29T19:21:26+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Nasq | منصة نسّق",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "المسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة"
+      },
+      "evidence": {
+        "company": "منصة نسّق",
+        "deadline": null,
+        "description": "المسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة",
+        "location": "الأحساء"
+      },
+      "is_opportunity": true,
+      "location": "Alahsa, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
+      ],
+      "message_id": 6100,
+      "permalink": "https://t.me/SALTRAI/6100",
+      "posted_at": "2026-11-29T12:17:05+00:00",
+      "text": "📢 فتح باب التقديم على التدريب التعاوني – منصة نسّق\n\nتعلن منصة نسّق – المنطقة الشرقية (الأحساء) عن فتح باب التقديم على شواغر التدريب التعاوني، لطلاب وطالبات الجامعات الراغبين في تطوير مهاراتهم واكتساب خبرة عملية في بيئة ريادية محفزة.\n\nالمسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة\n\n📍 الدوام حضوري في الأحساء\n\n🔗 رابط التقديم:\nhttps://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
+    }
+  },
+  "SALTRAI:6101": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-29T19:21:28+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Saudi Food and Drug Authority | هيئة الغذاء والدواء",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ."
+      },
+      "evidence": {
+        "company": "هيئة الغذاء والدواء",
+        "deadline": null,
+        "description": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "نواة الغد",
+      "type": "coop",
+      "url": "https://linkedksa.com/20615/"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://wa.me/?text=%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1%20%D8%AA%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D9%81%D9%8A%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D9%86%D9%88%D8%A7%D8%A9%20%D8%A7%D9%84%D8%BA%D8%AF%20%D9%84%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A%20%D9%84%D8%B7%D9%84%D8%A7%D8%A8%20%D9%88%D8%B7%D8%A7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA%0A%0A%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%3A%0Ahttps%3A//linkedksa.com/20615/",
+        "https://linkedksa.com/20615/"
+      ],
+      "message_id": 6101,
+      "permalink": "https://t.me/SALTRAI/6101",
+      "posted_at": "2026-11-29T12:17:05+00:00",
+      "text": "(🔴) عاااجل | هيئة الغذاء والدواء تفتح التقديم في برنامج «نواة الغد» للتدريب التعاوني:\n\n◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.\n\n📲 أنشر على الواتس اب: اضغط هنا\n\n⬅️ التقديم:\n(https://linkedksa.com/20615/)\n\n🔁 تدريب في جهة حكومية فرصة ما تتكرر كثير؛ دلّ عليها طالبًا مقبلًا على التدريب."
+    }
+  },
+  "SALTRAI:6111": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-29T19:23:17+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Had | هاد للاتصالات وتقنية المعلومات",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة هاد للاتصالات وتقنية المعلومات عن توفر فرص تدريب تعاوني لطلاب وطالبات الجامعات في مجال التسويق والمبيعات. 📍 مقر التدريب: الرياض 🎓 التخصصات: التسويق، إدارة الأعمال، العلاقات العامة، الإعلام، والتخصصات ذات الصلة."
+      },
+      "evidence": {
+        "company": "شركة هاد للاتصالات وتقنية المعلومات",
+        "deadline": null,
+        "description": "تعلن شركة هاد للاتصالات وتقنية المعلومات عن توفر فرص تدريب تعاوني لطلاب وطالبات الجامعات في مجال التسويق والمبيعات. 📍 مقر التدريب: الرياض 🎓 التخصصات: التسويق، إدارة الأعمال، العلاقات العامة، الإعلام، والتخصصات ذات الصلة.",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "فرصة تدريب تعاوني (COOP) | التسويق والمبيعات",
+      "type": "coop",
+      "url": "https://apply.had.sa/MCOP"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://apply.had.sa/MCOP"
+      ],
+      "message_id": 6111,
+      "permalink": "https://t.me/SALTRAI/6111",
+      "posted_at": "2026-11-29T12:17:05+00:00",
+      "text": "📢 فرصة تدريب تعاوني (COOP) | التسويق والمبيعات\n\nتعلن شركة هاد للاتصالات وتقنية المعلومات عن توفر فرص تدريب تعاوني لطلاب وطالبات الجامعات في مجال التسويق والمبيعات.\n\n📍 مقر التدريب: الرياض\n🎓 التخصصات: التسويق، إدارة الأعمال، العلاقات العامة، الإعلام، والتخصصات ذات الصلة.\n\n🔗 للتقديم [ https://apply.had.sa/MCOP ]"
+    }
+  },
+  "SALTRAI:6118": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-29T19:24:23+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "عصاره",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "شركة عصاره",
+        "deadline": null,
+        "description": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "https://forms.gle/Ta83PJ3B5Nzwtvg66"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://forms.gle/Ta83PJ3B5Nzwtvg66"
+      ],
+      "message_id": 6118,
+      "permalink": "https://t.me/SALTRAI/6118",
+      "posted_at": "2026-11-29T12:17:06+00:00",
+      "text": "https://forms.gle/Ta83PJ3B5Nzwtvg66\n\nتقديم تدريب تعاوني شركة عصاره"
+    }
+  },
+  "SALTRAI:6119": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-29T19:24:39+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Saudi Public Sector Competency Authority | هيئة كفاءة الانفاق",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "هيئة كفاءة الانفاق",
+        "deadline": null,
+        "description": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "فرص تدريب تعاوني",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/training?t=coop"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/training?t=coop"
+      ],
+      "message_id": 6119,
+      "permalink": "https://t.me/SALTRAI/6119",
+      "posted_at": "2026-11-29T12:17:06+00:00",
+      "text": "هيئة كفاءة الانفاق تعلن عن فرص تدريب تعاوني بمختلف التخصصات\nhttps://www.saudiemp.com/training?t=coop"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
