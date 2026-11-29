@@ -1835,6 +1835,15 @@ const companyRecords = [
     deadline: "2026-12-31",
     description: {"ar": "التخصصات:\n• تقنية المعلومات وعلوم الحاسب.\n• البيانات والذكاء الاصطناعي.\n• المالية والمحاسبة والاستثمار.\n• الموارد البشرية ورأس المال البشري.\n• إدارة الأعمال والتسويق.\n• إدارة المخاطر والتدقيق الداخلي.\n• القانون والشريعة.\n• إدارة المشاريع.\n• العلاقات العامة وخدمة العملاء.\n• الخزينة والائتمان.\n• الاستدامة.\n• العمليات المصرفية والمدفوعات والبطاقات.\n• الخدمات المصرفية للأفراد والشركات.\n\nالمتطلبات:\n• أن يكون المتقدم سعودي الجنسية.\n• طالبًا في مرحلة البكالوريوس أو الدبلوم.\n• أن يكون التدريب التعاوني متطلبًا دراسيًا للتخرج.\n• مناسبة التخصص للمسار التدريبي.\n• إجادة اللغتين العربية والإنجليزية.", "en": "Specialisations:\n• Information Technology and Computer Science.\n• Data and Artificial Intelligence.\n• Finance, Accounting and Investment.\n• Human Resources and Human Capital.\n• Business Administration and Marketing.\n• Risk Management and Internal Audit.\n• Law and Sharia.\n• Project Management.\n• Public Relations and Customer Service.\n• Treasury and Credit.\n• Sustainability.\n• Banking operations, payments and cards.\n• Personal and corporate banking.\n\nRequirements:\n• The applicant must be a Saudi national.\n• Be a bachelor's or diploma student.\n• The cooperative training must be an academic requirement for graduation.\n• The specialisation must be suitable for the training programme.\n• Proficiency in both Arabic and English."},
     addedAt: "2026-11-29T11:25:08+03:00",
+  },
+  {
+    name: "Expro | هيئة كفاءة الانفاق",
+    logo: {"domain": "careers.expro.gov.sa", "file": "expro.png"},
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://careers.expro.gov.sa/search/?createNewAlert=false&q=",
+    description: {"ar": "التخصصات:\nالقانون (Legal).\nالإدارة المالية والمحاسبة (Finance Management and Accounting).\nالأمن السيبراني (Cybersecurity).\nالموارد البشرية (Human Resources).\nعلوم الحاسب وتقنية المعلومات (Computer Science and Information Technology).\nالسلامة والصحة المهنية (Occupational Safety and Health).\nالإعلام والاتصال (Media and Communications).\nالهندسة الكهربائية (Electrical Engineering).\nالتصميم الجرافيكي والوسائط المتعددة (Graphic Design & Multimedia).\nإدارة الأعمال (Business Administration).\nالهندسة الصناعية (Industrial Engineering).\nهندسة البرمجيات (Software Engineering).\nنظم المعلومات الإدارية (Management Information System).\nالاقتصاد (Economics).", "en": "Specialisations:\nLaw (Legal).\nFinance Management and Accounting.\nCybersecurity.\nHuman Resources.\nComputer Science and Information Technology.\nOccupational Safety and Health.\nMedia and Communications.\nElectrical Engineering.\nGraphic Design & Multimedia.\nBusiness Administration.\nIndustrial Engineering.\nSoftware Engineering.\nManagement Information System.\nEconomics."},
+    requiresLetter: true,
+    addedAt: "2026-11-29T11:25:25+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
