@@ -4148,6 +4148,189 @@
       "text": "هيئة كفاءة الانفاق تعلن عن فرص تدريب تعاوني بمختلف التخصصات\nhttps://www.saudiemp.com/training?t=coop"
     }
   },
+  "SALTRAI:6121": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-30T11:45:59+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "The Royal Co.",
+      "confidence": 0.8,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "theroyalco",
+        "deadline": null,
+        "description": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://career-sa20.hr.cloud.sap/sfcareer/jobreqcareerpvt?jobId=15120&company=theroyalco&st=9BAAE6E7B6848AE2739DFF6F9A5ACB41F56E3A3F"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://career-sa20.hr.cloud.sap/sfcareer/jobreqcareerpvt?jobId=15120&company=theroyalco&st=9BAAE6E7B6848AE2739DFF6F9A5ACB41F56E3A3F",
+        "https://lnkd.in/p/dvCunj5d"
+      ],
+      "message_id": 6121,
+      "permalink": "https://t.me/SALTRAI/6121",
+      "posted_at": "2026-11-30T08:05:52+00:00",
+      "text": "#تدريب #تدريب_تعاوني\n\nhttps://career-sa20.hr.cloud.sap/sfcareer/jobreqcareerpvt?jobId=15120&company=theroyalco&st=9BAAE6E7B6848AE2739DFF6F9A5ACB41F56E3A3F\n\nhttps://lnkd.in/p/dvCunj5d"
+    }
+  },
+  "SALTRAI:6122": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-30T11:46:23+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "AWPT | شركة الخريف لتقنية المياه والطاقة",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "فرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة."
+      },
+      "evidence": {
+        "company": "شركة الخريف لتقنية المياه والطاقة (AWPT)",
+        "deadline": null,
+        "description": "فرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة.",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني لعام 2027",
+      "type": "coop",
+      "url": "https://lnkd.in/duj3RhFe"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://lnkd.in/duj3RhFe"
+      ],
+      "message_id": 6122,
+      "permalink": "https://t.me/SALTRAI/6122",
+      "posted_at": "2026-11-30T08:39:17+00:00",
+      "text": "ابدأ رحلتك المهنية مع الخريف! 💧\nيسرنا الإعلان عن فتح باب التسجيل في برنامج التدريب التعاوني لعام 2027 لدى شركة الخريف لتقنية المياه والطاقة (AWPT).\nفرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة.\n🔗 سجّل الآن وابدأ رحلتك معنا:\nhttps://lnkd.in/duj3RhFe\n\n#التدريب_التعاوني #الخريف #AWPT #CoopTraining #CareerDevelopment"
+    }
+  },
+  "SALTRAI:6127": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-30T11:46:52+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Toot | توت",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "توت شركة تقنية مالية متخصصة في التمويل الجماعي بالدين، وتعلن عن فتح باب التقديم على برنامج التدريب التعاوني لطلاب وطالبات الجامعات."
+      },
+      "evidence": {
+        "company": "توت",
+        "deadline": null,
+        "description": "توت شركة تقنية مالية متخصصة في التمويل الجماعي بالدين، وتعلن عن فتح باب التقديم على برنامج التدريب التعاوني لطلاب وطالبات الجامعات.",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "Cooperative Training Program",
+      "type": "coop",
+      "url": "https://toot.sa/career/coop"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://toot.sa/career/coop"
+      ],
+      "message_id": 6127,
+      "permalink": "https://t.me/SALTRAI/6127",
+      "posted_at": "2026-11-30T09:33:38+00:00",
+      "text": "تم افتتاح باب التسجيل في برنامج التدريب التعاوني لدى توت.\n\nتوت شركة تقنية مالية متخصصة في التمويل الجماعي بالدين، وتعلن عن فتح باب التقديم على برنامج التدريب التعاوني لطلاب وطالبات الجامعات.\n\n📍 الرياض، حي العقيق (حضوري)\n🔗 للتقديم:\nhttps://toot.sa/career/coop\n\nنتطلع لانضمامكم للفريق."
+    }
+  },
+  "SALTRAI:6128": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-11-30T11:47:18+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "R House",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "التخصصات:\nالتسويق.\nالاتصال.\nإدارة الأعمال.\nالتخصصات ذات الصلة.\n\nالمتطلبات:\nأن يكون المتقدم طالباً في أحد التخصصات ذات الصلة.\nامتلاك مهارات الإبداع والتنظيم والرغبة في التعلم.\nمهارات جيدة في التواصل الكتابي والشفهي.\nالإلمام بمنصات التواصل الاجتماعي.\nيفضل الإلمام ببرنامج Canva وأدوات صناعة المحتوى.\nالقدرة على العمل بشكل مستقل وضمن فريق.\n\nالمزايا:\nمقابل مادي قائم على الحوافز، ولا يوجد راتب شهري ثابت."
+      },
+      "evidence": {
+        "company": "شركة R House",
+        "deadline": null,
+        "description": "التخصصات:\nالتسويق.\nالاتصال.\nإدارة الأعمال.\nالتخصصات ذات الصلة.\n\nالمتطلبات:\nأن يكون المتقدم طالباً في أحد التخصصات ذات الصلة.\nامتلاك مهارات الإبداع والتنظيم والرغبة في التعلم.\nمهارات جيدة في التواصل الكتابي والشفهي.\nالإلمام بمنصات التواصل الاجتماعي.\nيفضل الإلمام ببرنامج Canva وأدوات صناعة المحتوى.\nالقدرة على العمل بشكل مستقل وضمن فريق.\n\nالمزايا:\nمقابل مادي قائم على الحوافز، ولا يوجد راتب شهري ثابت.",
+        "location": "#الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "متدرب تسويق",
+      "type": "coop",
+      "url": "https://www.linkedin.com/jobs/view/4488222560"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://www.linkedin.com/jobs/view/4488222560"
+      ],
+      "message_id": 6128,
+      "permalink": "https://t.me/SALTRAI/6128",
+      "posted_at": "2026-11-30T09:33:45+00:00",
+      "text": "🎓 #التدريب_التعاوني | #الرياض\n\nشركة R House تعلن عن فتح باب التقديم في فرصة التدريب التعاوني بمسمى متدرب تسويق (Marketing Intern / Co-op Trainee).\n\nالتخصصات:\nالتسويق.\nالاتصال.\nإدارة الأعمال.\nالتخصصات ذات الصلة.\n\nالمتطلبات:\nأن يكون المتقدم طالباً في أحد التخصصات ذات الصلة.\nامتلاك مهارات الإبداع والتنظيم والرغبة في التعلم.\nمهارات جيدة في التواصل الكتابي والشفهي.\nالإلمام بمنصات التواصل الاجتماعي.\nيفضل الإلمام ببرنامج Canva وأدوات صناعة المحتوى.\nالقدرة على العمل بشكل مستقل وضمن فريق.\n\nالمزايا:\nمقابل مادي قائم على الحوافز، ولا يوجد راتب شهري ثابت.\n\nالتقديمـــــــــــــــــــــــــــــ"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
