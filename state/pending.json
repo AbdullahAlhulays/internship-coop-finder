@@ -4343,8 +4343,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:30:04+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:15+00:00",
+      "status": "sent",
+      "telegram_message_id": 665
     },
     "extracted": {
       "company": "Catrion | كاتريون",
@@ -4391,8 +4392,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:30:05+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:15+00:00",
+      "status": "sent",
+      "telegram_message_id": 666
     },
     "extracted": {
       "company": "Saudi Water Authority | الهيئة السعودية للمياه",
@@ -4438,8 +4440,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:30:07+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:16+00:00",
+      "status": "sent",
+      "telegram_message_id": 667
     },
     "extracted": {
       "company": "Saudi Water Authority | الهيئة السعودية للمياه",
@@ -4485,8 +4488,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:30:29+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:19+00:00",
+      "status": "sent",
+      "telegram_message_id": 668
     },
     "extracted": {
       "company": "Dives | دايف للتسويق",
@@ -4535,8 +4539,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:30:55+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:20+00:00",
+      "status": "sent",
+      "telegram_message_id": 669
     },
     "extracted": {
       "company": "Saudi Standards, Metrology and Quality Organization | المواصفات السعودية",
@@ -4582,8 +4587,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:31:24+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:20+00:00",
+      "status": "sent",
+      "telegram_message_id": 670
     },
     "extracted": {
       "company": "Aura Group | أورا جروب",
@@ -4629,8 +4635,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:31:47+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:21+00:00",
+      "status": "sent",
+      "telegram_message_id": 671
     },
     "extracted": {
       "company": "Ynm | ينمو",
@@ -4676,8 +4683,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:32:13+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:21+00:00",
+      "status": "sent",
+      "telegram_message_id": 672
     },
     "extracted": {
       "company": "Cycls | سايكلز",
@@ -4723,8 +4731,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:32:59+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:21+00:00",
+      "status": "sent",
+      "telegram_message_id": 673
     },
     "extracted": {
       "company": "Nasq | منصة نسّق",
@@ -9351,8 +9360,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-02T17:33:45+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-02T17:34:22+00:00",
+      "status": "sent",
+      "telegram_message_id": 674
     },
     "extracted": {
       "company": "THIQAH | شركة ثقة",
