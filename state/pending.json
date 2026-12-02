@@ -4335,6 +4335,433 @@
       "text": "🎓 #التدريب_التعاوني | #الرياض\n\nشركة R House تعلن عن فتح باب التقديم في فرصة التدريب التعاوني بمسمى متدرب تسويق (Marketing Intern / Co-op Trainee).\n\nالتخصصات:\nالتسويق.\nالاتصال.\nإدارة الأعمال.\nالتخصصات ذات الصلة.\n\nالمتطلبات:\nأن يكون المتقدم طالباً في أحد التخصصات ذات الصلة.\nامتلاك مهارات الإبداع والتنظيم والرغبة في التعلم.\nمهارات جيدة في التواصل الكتابي والشفهي.\nالإلمام بمنصات التواصل الاجتماعي.\nيفضل الإلمام ببرنامج Canva وأدوات صناعة المحتوى.\nالقدرة على العمل بشكل مستقل وضمن فريق.\n\nالمزايا:\nمقابل مادي قائم على الحوافز، ولا يوجد راتب شهري ثابت.\n\nالتقديمـــــــــــــــــــــــــــــ"
     }
   },
+  "SALTRAI:6149": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:30:04+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Catrion | كاتريون",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "⭐️ مكافآت مالية.\n⭐️ دورات تدريبية بشهادات.\n⭐️ بيئة عمل محفزة وخطة تدريبية لتطوير المهارات.\n⭐️ مخصص للسعوديين في السنة الأخيرة."
+      },
+      "evidence": {
+        "company": "كاتريون",
+        "deadline": null,
+        "description": "⭐️ مكافآت مالية.\n⭐️ دورات تدريبية بشهادات.\n⭐️ بيئة عمل محفزة وخطة تدريبية لتطوير المهارات.\n⭐️ مخصص للسعوديين في السنة الأخيرة.",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://careers.catrion.com"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://careers.catrion.com/",
+        "https://lnkd.in/p/dNCpSC4z",
+        "https://careers.catrion.com"
+      ],
+      "message_id": 6149,
+      "permalink": "https://t.me/SALTRAI/6149",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "(🔴) شركة كاتريون تعلن (برنامج التدريب التعاوني) لطلاب وطالبات الجامعات:\n\n⭐️ مكافآت مالية.\n⭐️ دورات تدريبية بشهادات.\n⭐️ بيئة عمل محفزة وخطة تدريبية لتطوير المهارات.\n⭐️ مخصص للسعوديين في السنة الأخيرة.\n\n✅ رابط التقديم المباشر عبر بوابة الشركة: https://careers.catrion.com\n\nالمصدر: https://lnkd.in/p/dNCpSC4z"
+    }
+  },
+  "SALTRAI:6151": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:30:05+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Saudi Water Authority | الهيئة السعودية للمياه",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2026-12-14",
+      "deadline_raw": "يوم الإثنين 2026/12/14م",
+      "description": {
+        "ar": "فرصة لاكتساب الخبرة العملية وتطوير المهارات لسوق العمل (للسعوديين)."
+      },
+      "evidence": {
+        "company": "الهيئة السعودية للمياه",
+        "deadline": "يوم الإثنين 2026/12/14م",
+        "description": "فرصة لاكتساب الخبرة العملية وتطوير المهارات لسوق العمل (للسعوديين).",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://lik.ad/h62mu"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://lik.ad/h62mu",
+        "https://x.com/swa_gov/status/2127801430941831680"
+      ],
+      "message_id": 6151,
+      "permalink": "https://t.me/SALTRAI/6151",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "(🔴) الهيئة السعودية للمياه (برنامج التدريب التعاوني) لطلاب وطالبات الجامعات:\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات لسوق العمل (للسعوديين).\n(التقديم متاح حالياً وينتهي يوم الإثنين 2026/12/14م).\n\n✅ رابط التقديم المباشر لدى الجهة المعلنة: https://lik.ad/h62mu\n\nالمصدر: https://x.com/swa_gov/status/2127801430941831680"
+    }
+  },
+  "SALTRAI:6152": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:30:07+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Saudi Water Authority | الهيئة السعودية للمياه",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "الهيئة السعودية للمياه تفتح التدريب التعاوني للفصل الثاني لطلاب وطالبات الجامعات"
+      },
+      "evidence": {
+        "company": "الهيئة السعودية للمياه",
+        "deadline": null,
+        "description": "الهيئة السعودية للمياه تفتح التدريب التعاوني للفصل الثاني لطلاب وطالبات الجامعات",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8129?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8129?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6152,
+      "permalink": "https://t.me/SALTRAI/6152",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "الهيئة السعودية للمياه تفتح التدريب التعاوني للفصل الثاني لطلاب وطالبات الجامعات\nhttps://www.saudiemp.com/job/8129?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6154": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:30:29+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Dives | دايف للتسويق",
+      "confidence": 0.95,
+      "contact": {
+        "type": "email",
+        "value": "hr@dives.sa"
+      },
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "المسارات المتاحة:\n• التسويق\n• الجرافيك ديزاين (الوسائط المتعددة)\n• إدارة الأعمال\n\nمدة التدريب: 6 أشهر.\n\nسيعمل المتدرب مع فريق دايف على مشاريع حقيقية لعملائنا، ويكتسب خبرة عملية في مجال تخصصه.\n\nللتقديم: عبّئ النموذج وأرفق سيرتك الذاتية، وننصح متقدمي مسار الجرافيك ديزاين بإرفاق رابط معرض أعمالهم."
+      },
+      "evidence": {
+        "company": "شركة دايف للتسويق",
+        "deadline": null,
+        "description": "المسارات المتاحة:\n• التسويق\n• الجرافيك ديزاين (الوسائط المتعددة)\n• إدارة الأعمال\n\nمدة التدريب: 6 أشهر.\n\nسيعمل المتدرب مع فريق دايف على مشاريع حقيقية لعملائنا، ويكتسب خبرة عملية في مجال تخصصه.\n\nللتقديم: عبّئ النموذج وأرفق سيرتك الذاتية، وننصح متقدمي مسار الجرافيك ديزاين بإرفاق رابط معرض أعمالهم.",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScQqN7bRrWWJPWKkIdUcl8j4qjzdu7fhyhlfRPUJAZzf1IHLg/viewform"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://docs.google.com/forms/d/e/1FAIpQLScQqN7bRrWWJPWKkIdUcl8j4qjzdu7fhyhlfRPUJAZzf1IHLg/viewform"
+      ],
+      "message_id": 6154,
+      "permalink": "https://t.me/SALTRAI/6154",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "🟡الفرصة رقم ٢٩٢١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nتعلن شركة دايف للتسويق عن فتح باب التقديم على التدريب التعاوني لطلاب وطالبات الجامعات والكليات.\n\nالمسارات المتاحة:\n• التسويق\n• الجرافيك ديزاين (الوسائط المتعددة)\n• إدارة الأعمال\n\nمدة التدريب: 6 أشهر.\n\nسيعمل المتدرب مع فريق دايف على مشاريع حقيقية لعملائنا، ويكتسب خبرة عملية في مجال تخصصه.\n\nللتقديم: عبّئ النموذج وأرفق سيرتك الذاتية، وننصح متقدمي مسار الجرافيك ديزاين بإرفاق رابط معرض أعمالهم.\nhttps://docs.google.com/forms/d/e/1FAIpQLScQqN7bRrWWJPWKkIdUcl8j4qjzdu7fhyhlfRPUJAZzf1IHLg/viewform\n\nاو ارسال ايميل على ⁦ hr@dives.sa⁩"
+    }
+  },
+  "SALTRAI:6156": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:30:55+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Saudi Standards, Metrology and Quality Organization | المواصفات السعودية",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2026-12-17",
+      "deadline_raw": "ينتهي الخميس 2026/12/17م",
+      "description": {
+        "ar": "▪️ الفئة المستهدفة: مرحلة البكالوريوس (للجنسين).\n▪️ البرنامج: الفصل التدريبي الثاني لعام ١٤٤٨هـ.\n🗓 يبدأ التقديم الأحد ٢٠٢٦/١١/٢٩م وينتهي الخميس ٢٠٢٦/١٢/١٧م."
+      },
+      "evidence": {
+        "company": "المواصفات السعودية",
+        "deadline": "ينتهي الخميس ٢٠٢٦/١٢/١٧م",
+        "description": "▪️ الفئة المستهدفة: مرحلة البكالوريوس (للجنسين).\n▪️ البرنامج: الفصل التدريبي الثاني لعام ١٤٤٨هـ.\n🗓 يبدأ التقديم الأحد ٢٠٢٦/١١/٢٩م وينتهي الخميس ٢٠٢٦/١٢/١٧م.",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني: الفصل التدريبي الثاني لعام 1448هـ",
+      "type": "coop",
+      "url": "https://www.saso.gov.sa/ar/QualitySign/info/Pages/default.aspx"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://www.saso.gov.sa/ar/QualitySign/info/Pages/default.aspx"
+      ],
+      "message_id": 6156,
+      "permalink": "https://t.me/SALTRAI/6156",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "🟡الفرصة رقم ٢٩٢٤\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n(🔴) المواصفات السعودية تعلن بدء التقديم في (برنامج التدريب التعاوني):\n\n▪️ الفئة المستهدفة: مرحلة البكالوريوس (للجنسين).\n▪️ البرنامج: الفصل التدريبي الثاني لعام ١٤٤٨هـ.\n🗓 يبدأ التقديم الأحد ٢٠٢٦/١١/٢٩م وينتهي الخميس ٢٠٢٦/١٢/١٧م.\n\nhttps://www.saso.gov.sa/ar/QualitySign/info/Pages/default.aspx"
+    }
+  },
+  "SALTRAI:6157": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:31:24+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Aura Group | أورا جروب",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "التخصصات المطلوبة:\nتنسيق المشاريع والحسابات: إدارة الأعمال، التسويق\nكتابة المحتوى وإدارة الحسابات: الإعلام، الاتصال، الصحافة\nالتصميم الجرافيكي: التصميم الجرافيكي، الوسائط المتعددة\nالمونتاج والإنتاج المرئي: الإنتاج المرئي، السينما\nالمحاسبة والتسعير: المحاسبة، المالية"
+      },
+      "evidence": {
+        "company": "أورا جروب",
+        "deadline": null,
+        "description": "التخصصات المطلوبة:\nتنسيق المشاريع والحسابات: إدارة الأعمال، التسويق\nكتابة المحتوى وإدارة الحسابات: الإعلام، الاتصال، الصحافة\nالتصميم الجرافيكي: التصميم الجرافيكي، الوسائط المتعددة\nالمونتاج والإنتاج المرئي: الإنتاج المرئي، السينما\nالمحاسبة والتسعير: المحاسبة، المالية",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "Co-op Training",
+      "type": "coop",
+      "url": "https://www.auragroupsa.com/co-op-training"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://www.auragroupsa.com/co-op-training"
+      ],
+      "message_id": 6157,
+      "permalink": "https://t.me/SALTRAI/6157",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "🟡الفرصة رقم ٢٩٢٥\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nتعلن أورا جروب عن فتح باب التقديم على التدريب التعاوني لطلاب وطالبات الجامعات والكليات.\nالتخصصات المطلوبة:\nتنسيق المشاريع والحسابات: إدارة الأعمال، التسويق\nكتابة المحتوى وإدارة الحسابات: الإعلام، الاتصال، الصحافة\nالتصميم الجرافيكي: التصميم الجرافيكي، الوسائط المتعددة\nالمونتاج والإنتاج المرئي: الإنتاج المرئي، السينما\nالمحاسبة والتسعير: المحاسبة، المالية\nللتقديم:\nhttps://www.auragroupsa.com/co-op-training\nمقر التدريب: الرياض.\n#تدريب_تعاوني #الرياض #فرص_تدريب"
+    }
+  },
+  "SALTRAI:6159": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:31:47+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Ynm | ينمو",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تُعلن شركة ينمو عن فتح باب التقديم على برنامج التدريب التعاوني لطلاب وطالبات الجامعات، وذلك في إطار حرصها على دعم الكفاءات الوطنية الشابة، وتمكينها من اكتساب الخبرات العملية، وتنمية مهاراتها المهنية، وربط المعرفة الأكاديمية بالتطبيق العملي في بيئة عمل احترافية ومحفزة.\n\nويُتيح البرنامج للمتدربين فرصة التعرف على بيئة العمل والمشاركة في المهام والمشاريع العملية، بما يسهم في تأهيلهم لسوق العمل وتعزيز جاهزيتهم المهنية."
+      },
+      "evidence": {
+        "company": "شركة ينمو",
+        "deadline": null,
+        "description": "تُعلن شركة ينمو عن فتح باب التقديم على برنامج التدريب التعاوني لطلاب وطالبات الجامعات، وذلك في إطار حرصها على دعم الكفاءات الوطنية الشابة، وتمكينها من اكتساب الخبرات العملية، وتنمية مهاراتها المهنية، وربط المعرفة الأكاديمية بالتطبيق العملي في بيئة عمل احترافية ومحفزة.\n\nويُتيح البرنامج للمتدربين فرصة التعرف على بيئة العمل والمشاركة في المهام والمشاريع العملية، بما يسهم في تأهيلهم لسوق العمل وتعزيز جاهزيتهم المهنية.",
+        "location": "الرياض – حي النفل"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://forms.gle/ixV166R4z2fnmP617"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://forms.gle/ixV166R4z2fnmP617"
+      ],
+      "message_id": 6159,
+      "permalink": "https://t.me/SALTRAI/6159",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "🟡الفرصة رقم ٢٩٢٧\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nإعلان | فرص التدريب التعاوني (CO-OP)\n\nتُعلن شركة ينمو عن فتح باب التقديم على برنامج التدريب التعاوني لطلاب وطالبات الجامعات، وذلك في إطار حرصها على دعم الكفاءات الوطنية الشابة، وتمكينها من اكتساب الخبرات العملية، وتنمية مهاراتها المهنية، وربط المعرفة الأكاديمية بالتطبيق العملي في بيئة عمل احترافية ومحفزة.\n\nويُتيح البرنامج للمتدربين فرصة التعرف على بيئة العمل والمشاركة في المهام والمشاريع العملية، بما يسهم في تأهيلهم لسوق العمل وتعزيز جاهزيتهم المهنية.\n\n📍 مقر التدريب: الرياض – حي النفل.\n\n🔗 رابط التقديم:\nhttps://forms.gle/ixV166R4z2fnmP617\n\nنتطلع إلى استقبال طلباتكم، ونتمنى لجميع المتقدمين التوفيق والنجاح."
+    }
+  },
+  "SALTRAI:6160": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:32:13+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Cycls | سايكلز",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "نفتح في Cycls | سايكلز باب التدريب لمسارين: التسويق، ونجاح العملاء.\n\nالموقع: الرياض - عن بعد او حضوري\n\nفي التسويق تكتب وتصنع المحتوى، وفي نجاح العملاء تتابع العملاء وتحلّل ما يحتاجونه.\n\nسايكلز شركة سعودية تبني أدوات تعمل بالذكاء الاصطناعي، ونقبل التدريب التعاوني وغيره، سواء كنت طالبًا أو خريجًا.\n\nالدوام مرن حسب جدولك الدراسي."
+      },
+      "evidence": {
+        "company": "Cycls | سايكلز",
+        "deadline": null,
+        "description": "نفتح في Cycls | سايكلز باب التدريب لمسارين: التسويق، ونجاح العملاء.\n\nالموقع: الرياض - عن بعد او حضوري\n\nفي التسويق تكتب وتصنع المحتوى، وفي نجاح العملاء تتابع العملاء وتحلّل ما يحتاجونه.\n\nسايكلز شركة سعودية تبني أدوات تعمل بالذكاء الاصطناعي، ونقبل التدريب التعاوني وغيره، سواء كنت طالبًا أو خريجًا.\n\nالدوام مرن حسب جدولك الدراسي.",
+        "location": "الموقع: الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://forms.cycls.com/internships"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://forms.cycls.com/internships"
+      ],
+      "message_id": 6160,
+      "permalink": "https://t.me/SALTRAI/6160",
+      "posted_at": "2026-12-02T13:59:27+00:00",
+      "text": "🟡الفرصة رقم ٢٩٢٨\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nنفتح في Cycls | سايكلز باب التدريب لمسارين: التسويق، ونجاح العملاء.\n\nالموقع: الرياض - عن بعد او حضوري\n\nفي التسويق تكتب وتصنع المحتوى، وفي نجاح العملاء تتابع العملاء وتحلّل ما يحتاجونه.\n\nسايكلز شركة سعودية تبني أدوات تعمل بالذكاء الاصطناعي، ونقبل التدريب التعاوني وغيره، سواء كنت طالبًا أو خريجًا.\n\nالدوام مرن حسب جدولك الدراسي.\n\nللتقديم: https://forms.cycls.com/internships"
+    }
+  },
+  "SALTRAI:6163": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:32:59+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Nasq | منصة نسّق",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن منصة نسّق – المنطقة الشرقية (الأحساء) عن فتح باب التقديم على شواغر التدريب التعاوني، لطلاب وطالبات الجامعات الراغبين في تطوير مهاراتهم واكتساب خبرة عملية في بيئة ريادية محفزة.\n\nالمسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة"
+      },
+      "evidence": {
+        "company": "منصة نسّق",
+        "deadline": null,
+        "description": "تعلن منصة نسّق – المنطقة الشرقية (الأحساء) عن فتح باب التقديم على شواغر التدريب التعاوني، لطلاب وطالبات الجامعات الراغبين في تطوير مهاراتهم واكتساب خبرة عملية في بيئة ريادية محفزة.",
+        "location": "الأحساء"
+      },
+      "is_opportunity": true,
+      "location": "Al Ahsa, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني – منصة نسّق",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
+      ],
+      "message_id": 6163,
+      "permalink": "https://t.me/SALTRAI/6163",
+      "posted_at": "2026-12-02T13:59:28+00:00",
+      "text": "🟡الفرصة رقم ٢٩٣١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n📢 فتح باب التقديم على التدريب التعاوني – منصة نسّق\n\nتعلن منصة نسّق – المنطقة الشرقية (الأحساء) عن فتح باب التقديم على شواغر التدريب التعاوني، لطلاب وطالبات الجامعات الراغبين في تطوير مهاراتهم واكتساب خبرة عملية في بيئة ريادية محفزة.\n\nالمسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة\n\n📍 الدوام حضوري في الأحساء\n\n🔗 رابط التقديم:\nhttps://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
@@ -8914,6 +9341,53 @@
       "permalink": "https://t.me/nobthacv1/2322",
       "posted_at": "2026-11-28T08:23:01+00:00",
       "text": "🎓 #التدريب_التعاوني |\n\nالمؤسسة العامة للتأمينات الاجتماعية (GOSI)\n\nبرنامج التدريب التعاوني لعام 2027، لإتاحة الفرصة للطلاب والطالبات لاكتساب الخبرة العملية وتطوير مهاراتهم المهنية.\n\nالتخصصات:\nالمالية والمحاسبة والعلوم الاكتوارية والتأمين وإدارة المخاطر.\nعلوم الحاسب وتقنية المعلومات والأمن السيبراني.\nهندسة الحاسب وهندسة التطبيقات وهندسة البرمجيات.\nالتسويق والعلاقات العامة والإعلام والإعلام الرقمي.\nالقانون والسياسة العامة والعلوم السياسية والعلاقات الدولية.\n\nالمتطلبات:\nأن يكون المتقدم سعودي الجنسية.\nإجادة اللغة الإنجليزية بمستوى متقدم.\nالتفرغ الكامل طوال فترة التدريب.\nتوفير خطاب رسمي معتمد من الجامعة يوضح طلب التدريب التعاوني.\nاجتياز المقابلة الشخصية.\nمعدل أكاديمي لا يقل عن 4 من 5 أو 3.2 من 4.\n\nموعد التقديم: من 26 نوفمبر حتى 23 ديسمبر 2026م.\nطريقة التقديم:\n\nالتقديم عبر منصة هدف (طاقات)، باستخدام أرقام الإعلانات المخصصة لكل تخصص:\nروابط التقديم:\nمنصة هدف⁠\nدليل التقديم الرسمي وأرقام الإعلانات⁠"
+    }
+  },
+  "nobthacv1:2324": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-02T17:33:45+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "THIQAH | شركة ثقة",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2026-12-03",
+      "deadline_raw": "آخر موعد للتقديم: 3 ديسمبر 2026.",
+      "description": {
+        "ar": "التخصصات:\n• علوم الحاسب وتقنية المعلومات ونظم المعلومات.\n• المالية والمحاسبة.\n• الموارد البشرية.\n• التسويق.\n• القانون.\n• إدارة المشاريع.\n\nالمتطلبات:\n• سعودي الجنسية.\n• طالب في جامعة أو كلية معتمدة.\n• التدريب متطلب للتخرج.\n• معدل لا يقل عن 2.75 من 4 أو 3.5 من 5.\n• التفرغ الكامل للتدريب الحضوري في الرياض.\n• إجادة اللغة الإنجليزية ميزة إضافية.\n\nمدة التدريب: 6 أشهر.\n\nمواعيد الدفعات: يناير، يونيو، أغسطس 2027.\n\nآخر موعد للتقديم: 3 ديسمبر 2026."
+      },
+      "evidence": {
+        "company": "شركة ثقة (THIQAH)",
+        "deadline": "آخر موعد للتقديم: 3 ديسمبر 2026.",
+        "description": "التخصصات:\n• علوم الحاسب وتقنية المعلومات ونظم المعلومات.\n• المالية والمحاسبة.\n• الموارد البشرية.\n• التسويق.\n• القانون.\n• إدارة المشاريع.\n\nالمتطلبات:\n• سعودي الجنسية.\n• طالب في جامعة أو كلية معتمدة.\n• التدريب متطلب للتخرج.\n• معدل لا يقل عن 2.75 من 4 أو 3.5 من 5.\n• التفرغ الكامل للتدريب الحضوري في الرياض.\n• إجادة اللغة الإنجليزية ميزة إضافية.\n\nمدة التدريب: 6 أشهر.\n\nمواعيد الدفعات: يناير، يونيو، أغسطس 2027.\n\nآخر موعد للتقديم: 3 ديسمبر 2026.",
+        "location": "#الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني لعام 2027",
+      "type": "coop",
+      "url": "https://careers.thiqah.sa/"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://careers.thiqah.sa/?utm_source=chatgpt.com",
+        "https://careers.thiqah.sa/⁠"
+      ],
+      "message_id": 2324,
+      "permalink": "https://t.me/nobthacv1/2324",
+      "posted_at": "2026-11-30T04:34:05+00:00",
+      "text": "🎓 #التدريب_التعاوني | #الرياض\n\nشركة ثقة (THIQAH) تابعة لشركة علم\n\nتعلن عن فتح باب التقديم في برنامج التدريب التعاوني لعام 2027.\n\nالتخصصات:\n• علوم الحاسب وتقنية المعلومات ونظم المعلومات.\n• المالية والمحاسبة.\n• الموارد البشرية.\n• التسويق.\n• القانون.\n• إدارة المشاريع.\n\nالمتطلبات:\n• سعودي الجنسية.\n• طالب في جامعة أو كلية معتمدة.\n• التدريب متطلب للتخرج.\n• معدل لا يقل عن 2.75 من 4 أو 3.5 من 5.\n• التفرغ الكامل للتدريب الحضوري في الرياض.\n• إجادة اللغة الإنجليزية ميزة إضافية.\n\nمدة التدريب: 6 أشهر.\n\nمواعيد الدفعات: يناير، يونيو، أغسطس 2027.\n\nآخر موعد للتقديم: 3 ديسمبر 2026.\n\nالتقديم: https://careers.thiqah.sa/⁠"
     }
   }
 }
