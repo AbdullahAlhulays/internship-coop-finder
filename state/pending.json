@@ -3856,7 +3856,7 @@
       "is_opportunity": true,
       "location": null,
       "reason_excluded": null,
-      "requires_letter": false,
+      "requires_letter": true,
       "title": "نواة الغد",
       "type": "coop",
       "url": "https://linkedksa.com/20615/"
