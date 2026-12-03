@@ -8987,8 +8987,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-03T19:35:29+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-03T19:36:06+00:00",
+      "status": "sent",
+      "telegram_message_id": 695
     },
     "extracted": {
       "company": "Royal Commission for AlUla | الهيئة الملكية لمحافظة العلا",
