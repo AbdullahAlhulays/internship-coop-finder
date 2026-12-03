@@ -3964,53 +3964,6 @@
       "text": "#تدريب #تدريب_تعاوني\n\nhttps://career-sa20.hr.cloud.sap/sfcareer/jobreqcareerpvt?jobId=15120&company=theroyalco&st=9BAAE6E7B6848AE2739DFF6F9A5ACB41F56E3A3F\n\nhttps://lnkd.in/p/dvCunj5d"
     }
   },
-  "SALTRAI:6122": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-11-30T11:48:19+00:00",
-      "status": "sent",
-      "telegram_message_id": 662
-    },
-    "extracted": {
-      "company": "AWPT | شركة الخريف لتقنية المياه والطاقة",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "فرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة."
-      },
-      "evidence": {
-        "company": "شركة الخريف لتقنية المياه والطاقة (AWPT)",
-        "deadline": null,
-        "description": "فرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة.",
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "برنامج التدريب التعاوني لعام 2027",
-      "type": "coop",
-      "url": "https://lnkd.in/duj3RhFe"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "https://lnkd.in/duj3RhFe"
-      ],
-      "message_id": 6122,
-      "permalink": "https://t.me/SALTRAI/6122",
-      "posted_at": "2026-11-30T08:39:17+00:00",
-      "text": "ابدأ رحلتك المهنية مع الخريف! 💧\nيسرنا الإعلان عن فتح باب التسجيل في برنامج التدريب التعاوني لعام 2027 لدى شركة الخريف لتقنية المياه والطاقة (AWPT).\nفرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة.\n🔗 سجّل الآن وابدأ رحلتك معنا:\nhttps://lnkd.in/duj3RhFe\n\n#التدريب_التعاوني #الخريف #AWPT #CoopTraining #CareerDevelopment"
-    }
-  },
   "SALTRAI:6127": {
     "decision": {
       "action": "add",

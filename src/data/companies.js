@@ -1879,6 +1879,12 @@ const companyRecords = [
     logo: {"domain": "saudiemp.com", "file": "saudi-public-sector-competency-authority.png"},
     applicationLink: "https://www.saudiemp.com/training?t=coop",
     addedAt: "2026-12-03T10:38:42+03:00",
+  },
+  {
+    name: "AWPT | شركة الخريف لتقنية المياه والطاقة",
+    applicationLink: "https://lnkd.in/duj3RhFe",
+    description: {"ar": "فرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة.", "en": "An opportunity for university and college students to gain practical experience and develop professional skills in a professional work environment within the water and energy sector."},
+    addedAt: "2026-12-03T10:39:11+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
