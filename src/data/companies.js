@@ -1892,6 +1892,14 @@ const companyRecords = [
     applicationLink: "https://www.linkedin.com/jobs/view/4488222560",
     description: {"ar": "التخصصات:\nالتسويق.\nالاتصال.\nإدارة الأعمال.\nالتخصصات ذات الصلة.\n\nالمتطلبات:\nأن يكون المتقدم طالباً في أحد التخصصات ذات الصلة.\nامتلاك مهارات الإبداع والتنظيم والرغبة في التعلم.\nمهارات جيدة في التواصل الكتابي والشفهي.\nالإلمام بمنصات التواصل الاجتماعي.\nيفضل الإلمام ببرنامج Canva وأدوات صناعة المحتوى.\nالقدرة على العمل بشكل مستقل وضمن فريق.\n\nالمزايا:\nمقابل مادي قائم على الحوافز، ولا يوجد راتب شهري ثابت.", "en": "Specialisations:\nMarketing.\nCommunication.\nBusiness Administration.\nRelated disciplines.\n\nRequirements:\nThe applicant must be a student in one of the relevant disciplines.\nPossess creativity and organisational skills, as well as a desire to learn.\nGood written and oral communication skills.\nFamiliarity with social media platforms.\nFamiliarity with Canva and content creation tools is preferred.\nAbility to work independently and as part of a team.\n\nBenefits:\nIncentive-based remuneration, with no fixed monthly salary."},
     addedAt: "2026-12-03T10:39:57+03:00",
+  },
+  {
+    name: "Catrion | كاتريون",
+    logo: {"domain": "careers.catrion.com", "file": "catrion.png"},
+    applicationLink: "https://careers.catrion.com",
+    deadline: "2026-12-31",
+    description: {"ar": "⭐️ مكافآت مالية.\n⭐️ دورات تدريبية بشهادات.\n⭐️ بيئة عمل محفزة وخطة تدريبية لتطوير المهارات.\n⭐️ مخصص للسعوديين في السنة الأخيرة.", "en": "CATRION – COOP Training Program 2027\n\nApplication period: December 1–31, 2026.\n\nRequirements:\n• Saudi national.\n• Final-year university student.\n• English language proficiency.\n• Minimum GPA: 3.5/4 or 4.4/5.\n\nBenefits:\n• Financial allowance.\n• Certified training courses.\n• Dedicated training supervisor.\n• Structured training and skill development plan.\n• Professional work environment supporting growth and development.\n\nHow to apply: Scan the QR code in the announcement.\n\nEligible majors, training duration, location and allowance amount: Not specified."},
+    addedAt: "2026-12-03T10:41:27+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
