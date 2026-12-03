@@ -1873,6 +1873,12 @@ const companyRecords = [
     description: {"ar": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.", "en": "Saudi Food & Drug Authority (SFDA) – Nawat Al-Ghad COOP Training Program\n\nApplication deadline: December 31, 2026.\n\nRequirements:\n• Saudi national.\n• Enrolled in an accredited educational institution.\n• COOP training required for graduation.\n• Minimum GPA: 3.75/5 or 2.75/4.\n\nBenefits:\n• Practical experience in a professional and specialized work environment.\n• Access to SFDA training and professional development programs.\n\nHow to apply: Scan the QR code in the announcement.\n\nEligible majors, training duration, location and monthly allowance: Not specified."},
     requiresLetter: true,
     addedAt: "2026-12-03T10:38:27+03:00",
+  },
+  {
+    name: "Saudi Public Sector Competency Authority | هيئة كفاءة الانفاق",
+    logo: {"domain": "saudiemp.com", "file": "saudi-public-sector-competency-authority.png"},
+    applicationLink: "https://www.saudiemp.com/training?t=coop",
+    addedAt: "2026-12-03T10:38:42+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

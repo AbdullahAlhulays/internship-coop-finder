@@ -3918,51 +3918,6 @@
       "text": "https://forms.gle/Ta83PJ3B5Nzwtvg66\n\nتقديم تدريب تعاوني شركة عصاره"
     }
   },
-  "SALTRAI:6119": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-11-29T19:24:46+00:00",
-      "status": "sent",
-      "telegram_message_id": 660
-    },
-    "extracted": {
-      "company": "Saudi Public Sector Competency Authority | هيئة كفاءة الانفاق",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": null,
-      "evidence": {
-        "company": "هيئة كفاءة الانفاق",
-        "deadline": null,
-        "description": null,
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "فرص تدريب تعاوني",
-      "type": "coop",
-      "url": "https://www.saudiemp.com/training?t=coop"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": false,
-      "links": [
-        "https://www.saudiemp.com/training?t=coop"
-      ],
-      "message_id": 6119,
-      "permalink": "https://t.me/SALTRAI/6119",
-      "posted_at": "2026-11-29T12:17:06+00:00",
-      "text": "هيئة كفاءة الانفاق تعلن عن فرص تدريب تعاوني بمختلف التخصصات\nhttps://www.saudiemp.com/training?t=coop"
-    }
-  },
   "SALTRAI:6121": {
     "decision": {
       "action": "add",
