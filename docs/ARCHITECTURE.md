@@ -1,0 +1,21 @@
+# Architecture
+
+## Directory and CV interface
+
+React renders English routes at / and Arabic routes under /ar. Listing data starts in src/data/companies.js; an optional VITE_COMPANIES_DATA_URL refreshes the client with a local fallback. Build scripts generate company pages, localized metadata and sitemap entries. Changing remote JSON alone cannot create new static pages.
+
+The CV workspace under src/cv separates resume editing, templates and PDF rendering. Its storage belongs to the browser profile. Interface language and document language are independent. See BUILD_CV.md for component boundaries and test commands.
+
+## Opportunity workflow
+
+Public channel posts → structured extraction → validation and duplicate checks → durable pending state → Telegram human review → approved listing publication.
+
+The scanner commits pending/seen state before sending review cards. Delivery receipts are persisted separately; failed deliveries remain queued. Approval workflows retry Git push collisions against fresh state. Only approved candidates reach listing publication. External model output and external links are untrusted input, not evidence of accuracy.
+
+## Data and service boundaries
+
+Provider keys and bot credentials belong in server/workflow secrets, never client VITE_ variables. Workflow state is operational data and should not be reproduced in portfolio screenshots. CV browser storage and automation state are separate systems. Extraction, translation and logo retrieval use different external services and failure paths.
+
+## Integration constraints
+
+Preserve the repository slug until GitHub dispatch clients, webhook settings, hosting linkage and external URLs are inventoried. Preserve stable company slugs, localized paths and canonical URLs. No deployment or webhook settings were changed during this documentation update.
