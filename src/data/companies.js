@@ -1900,6 +1900,15 @@ const companyRecords = [
     deadline: "2026-12-31",
     description: {"ar": "⭐️ مكافآت مالية.\n⭐️ دورات تدريبية بشهادات.\n⭐️ بيئة عمل محفزة وخطة تدريبية لتطوير المهارات.\n⭐️ مخصص للسعوديين في السنة الأخيرة.", "en": "CATRION – COOP Training Program 2027\n\nApplication period: December 1–31, 2026.\n\nRequirements:\n• Saudi national.\n• Final-year university student.\n• English language proficiency.\n• Minimum GPA: 3.5/4 or 4.4/5.\n\nBenefits:\n• Financial allowance.\n• Certified training courses.\n• Dedicated training supervisor.\n• Structured training and skill development plan.\n• Professional work environment supporting growth and development.\n\nHow to apply: Scan the QR code in the announcement.\n\nEligible majors, training duration, location and allowance amount: Not specified."},
     addedAt: "2026-12-03T10:41:27+03:00",
+  },
+  {
+    name: "THIQAH | شركة ثقة",
+    logo: {"domain": "thiqah.sa", "file": "thiqah.png"},
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://careers.thiqah.sa/",
+    deadline: "2026-12-03",
+    description: {"ar": "التخصصات:\n• علوم الحاسب وتقنية المعلومات ونظم المعلومات.\n• المالية والمحاسبة.\n• الموارد البشرية.\n• التسويق.\n• القانون.\n• إدارة المشاريع.\n\nالمتطلبات:\n• سعودي الجنسية.\n• طالب في جامعة أو كلية معتمدة.\n• التدريب متطلب للتخرج.\n• معدل لا يقل عن 2.75 من 4 أو 3.5 من 5.\n• التفرغ الكامل للتدريب الحضوري في الرياض.\n• إجادة اللغة الإنجليزية ميزة إضافية.\n\nمدة التدريب: 6 أشهر.\n\nمواعيد الدفعات: يناير، يونيو، أغسطس 2027.\n\nآخر موعد للتقديم: 3 ديسمبر 2026.", "en": "Specialisations:\n• Computer Science, Information Technology and Information Systems.\n• Finance and Accounting.\n• Human Resources.\n• Marketing.\n• Law.\n• Project Management.\n\nRequirements:\n• Saudi national.\n• A student at an accredited university or college.\n• Internship is a graduation requirement.\n• A GPA of at least 2.75 out of 4 or 3.5 out of 5.\n• Full-time availability for in-person training in Riyadh.\n• Proficiency in English is an advantage.\n\nThe internship duration is 6 months. \n\nPayment dates: January, June, August 2027.\n\nApplication deadline: 3 December 2026."},
+    addedAt: "2026-12-03T10:43:08+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
