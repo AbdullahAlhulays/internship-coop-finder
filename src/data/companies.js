@@ -1849,6 +1849,14 @@ const companyRecords = [
     name: "Oracle",
     applicationLink: "https://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share",
     addedAt: "2026-12-03T10:34:34+03:00",
+  },
+  {
+    name: "Alinma Bank",
+    logo: {"domain": "career.alinma.com", "file": "alinma-bank.png"},
+    applicationLink: "https://career.alinma.com/en/public/jobs",
+    deadline: "2026-12-31",
+    description: {"en": "Alinma Bank – COOP Training Program 2027\n\nApplication period: November 25 – December 31, 2026.\n\nRequirements:\n• Saudi national.\n• Bachelor’s or diploma student.\n• COOP training required by the university.\n• Enrolled in an accredited Saudi university or college.\n\nEligible majors:\nComputer Science, Marketing, Banking, Project Management, Finance, Insurance, Risk Management, Economics, Business Administration, HR, Investment, Law, Public Relations, Accounting, MIS, and Islamic Banking.\n\nHow to apply: Alinma Career website.\n\nTraining duration, location, GPA and monthly allowance: Not specified.", "ar": "بنك الإنماء – برنامج التدريب التعاوني 2027\n\nفترة التقديم: 25 نوفمبر – 31 ديسمبر 2026.\n\nالمتطلبات:\n• سعودي الجنسية.\n• طالب بكالوريوس أو دبلوم.\n• التدريب التعاوني المطلوب من الجامعة.\n• مسجل في جامعة أو كلية سعودية معتمدة.\n\nالتخصصات المؤهلة:\nعلوم الكمبيوتر والتسويق والخدمات المصرفية وإدارة المشاريع والتمويل والتأمين وإدارة المخاطر والاقتصاد وإدارة الأعمال والموارد البشرية والاستثمار والقانون والعلاقات العامة والمحاسبة ونظم المعلومات الإدارية والخدمات المصرفية الإسلامية.\n\nكيفية التقديم: موقع \"وظائف\" البنك الأهلي.\n\nمدة التدريب ومكانه والمعدل التراكمي والبدل الشهري: غير محدد."},
+    addedAt: "2026-12-03T10:36:54+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
