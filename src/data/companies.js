@@ -1885,6 +1885,13 @@ const companyRecords = [
     applicationLink: "https://lnkd.in/duj3RhFe",
     description: {"ar": "فرصة لطلاب وطالبات الجامعات والكليات لاكتساب الخبرات العملية وتطوير المهارات المهنية في بيئة عمل احترافية بقطاع المياه والطاقة.", "en": "An opportunity for university and college students to gain practical experience and develop professional skills in a professional work environment within the water and energy sector."},
     addedAt: "2026-12-03T10:39:11+03:00",
+  },
+  {
+    name: "R House",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://www.linkedin.com/jobs/view/4488222560",
+    description: {"ar": "التخصصات:\nالتسويق.\nالاتصال.\nإدارة الأعمال.\nالتخصصات ذات الصلة.\n\nالمتطلبات:\nأن يكون المتقدم طالباً في أحد التخصصات ذات الصلة.\nامتلاك مهارات الإبداع والتنظيم والرغبة في التعلم.\nمهارات جيدة في التواصل الكتابي والشفهي.\nالإلمام بمنصات التواصل الاجتماعي.\nيفضل الإلمام ببرنامج Canva وأدوات صناعة المحتوى.\nالقدرة على العمل بشكل مستقل وضمن فريق.\n\nالمزايا:\nمقابل مادي قائم على الحوافز، ولا يوجد راتب شهري ثابت.", "en": "Specialisations:\nMarketing.\nCommunication.\nBusiness Administration.\nRelated disciplines.\n\nRequirements:\nThe applicant must be a student in one of the relevant disciplines.\nPossess creativity and organisational skills, as well as a desire to learn.\nGood written and oral communication skills.\nFamiliarity with social media platforms.\nFamiliarity with Canva and content creation tools is preferred.\nAbility to work independently and as part of a team.\n\nBenefits:\nIncentive-based remuneration, with no fixed monthly salary."},
+    addedAt: "2026-12-03T10:39:57+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
