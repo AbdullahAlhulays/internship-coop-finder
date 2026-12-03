@@ -1857,6 +1857,13 @@ const companyRecords = [
     deadline: "2026-12-31",
     description: {"en": "Alinma Bank – COOP Training Program 2027\n\nApplication period: November 25 – December 31, 2026.\n\nRequirements:\n• Saudi national.\n• Bachelor’s or diploma student.\n• COOP training required by the university.\n• Enrolled in an accredited Saudi university or college.\n\nEligible majors:\nComputer Science, Marketing, Banking, Project Management, Finance, Insurance, Risk Management, Economics, Business Administration, HR, Investment, Law, Public Relations, Accounting, MIS, and Islamic Banking.\n\nHow to apply: Alinma Career website.\n\nTraining duration, location, GPA and monthly allowance: Not specified.", "ar": "بنك الإنماء – برنامج التدريب التعاوني 2027\n\nفترة التقديم: 25 نوفمبر – 31 ديسمبر 2026.\n\nالمتطلبات:\n• سعودي الجنسية.\n• طالب بكالوريوس أو دبلوم.\n• التدريب التعاوني المطلوب من الجامعة.\n• مسجل في جامعة أو كلية سعودية معتمدة.\n\nالتخصصات المؤهلة:\nعلوم الكمبيوتر والتسويق والخدمات المصرفية وإدارة المشاريع والتمويل والتأمين وإدارة المخاطر والاقتصاد وإدارة الأعمال والموارد البشرية والاستثمار والقانون والعلاقات العامة والمحاسبة ونظم المعلومات الإدارية والخدمات المصرفية الإسلامية.\n\nكيفية التقديم: موقع \"وظائف\" البنك الأهلي.\n\nمدة التدريب ومكانه والمعدل التراكمي والبدل الشهري: غير محدد."},
     addedAt: "2026-12-03T10:36:54+03:00",
+  },
+  {
+    name: "Nasq | منصة نسّق",
+    location: "Alahsa, Saudi Arabia",
+    applicationLink: "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor",
+    description: {"ar": "المسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة", "en": "Available Pathways:\n- Software Engineer\n- Application and Website Interface Developer\n- Artificial Intelligence Engineer\n- Data Analyst\n- Vibe Coder\n- Database Analyst\n\nAdmission Process:\n1. Complete the application form and attach your CV\n2. Screening applications and contacting candidates\n3. Interview with the engineer or technical specialist\n4. A trial period within the platform"},
+    addedAt: "2026-12-03T10:37:09+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

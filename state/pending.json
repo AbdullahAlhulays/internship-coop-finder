@@ -3826,53 +3826,6 @@
       "text": "#تدريب_تعاوني #تدريب\n\nhttps://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fmixyQTDhEaVc9y5ctH4Hje8bJStXz5Nikt8bd1Waa9URDBWMUk4TVNQTDhLREVBTTY1UlhPR01MUiQlQCNjPTEu&origin=QRCode\n\nhttps://lnkd.in/p/dJVHQYVZ"
     }
   },
-  "SALTRAI:6100": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-11-29T19:24:43+00:00",
-      "status": "sent",
-      "telegram_message_id": 656
-    },
-    "extracted": {
-      "company": "Nasq | منصة نسّق",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "المسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة"
-      },
-      "evidence": {
-        "company": "منصة نسّق",
-        "deadline": null,
-        "description": "المسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة",
-        "location": "الأحساء"
-      },
-      "is_opportunity": true,
-      "location": "Alahsa, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "التدريب التعاوني",
-      "type": "coop",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": false,
-      "links": [
-        "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
-      ],
-      "message_id": 6100,
-      "permalink": "https://t.me/SALTRAI/6100",
-      "posted_at": "2026-11-29T12:17:05+00:00",
-      "text": "📢 فتح باب التقديم على التدريب التعاوني – منصة نسّق\n\nتعلن منصة نسّق – المنطقة الشرقية (الأحساء) عن فتح باب التقديم على شواغر التدريب التعاوني، لطلاب وطالبات الجامعات الراغبين في تطوير مهاراتهم واكتساب خبرة عملية في بيئة ريادية محفزة.\n\nالمسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة\n\n📍 الدوام حضوري في الأحساء\n\n🔗 رابط التقديم:\nhttps://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
-    }
-  },
   "SALTRAI:6101": {
     "decision": {
       "action": "add",
