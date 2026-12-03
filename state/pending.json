@@ -3826,60 +3826,6 @@
       "text": "#تدريب_تعاوني #تدريب\n\nhttps://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fmixyQTDhEaVc9y5ctH4Hje8bJStXz5Nikt8bd1Waa9URDBWMUk4TVNQTDhLREVBTTY1UlhPR01MUiQlQCNjPTEu&origin=QRCode\n\nhttps://lnkd.in/p/dJVHQYVZ"
     }
   },
-  "SALTRAI:6101": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-11-29T19:24:44+00:00",
-      "status": "sent",
-      "telegram_message_id": 657
-    },
-    "extracted": {
-      "company": "Saudi Food and Drug Authority | هيئة الغذاء والدواء",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": "2026-12-31",
-      "deadline_raw": null,
-      "description": {
-        "ar": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.",
-        "en": "Saudi Food & Drug Authority (SFDA) – Nawat Al-Ghad COOP Training Program\n\nApplication deadline: December 31, 2026.\n\nRequirements:\n• Saudi national.\n• Enrolled in an accredited educational institution.\n• COOP training required for graduation.\n• Minimum GPA: 3.75/5 or 2.75/4.\n\nBenefits:\n• Practical experience in a professional and specialized work environment.\n• Access to SFDA training and professional development programs.\n\nHow to apply: Scan the QR code in the announcement.\n\nEligible majors, training duration, location and monthly allowance: Not specified."
-      },
-      "evidence": {
-        "company": "هيئة الغذاء والدواء",
-        "deadline": null,
-        "description": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.",
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": true,
-      "title": "نواة الغد",
-      "type": "coop",
-      "url": "https://linkedksa.com/20615/"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "https://wa.me/?text=%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1%20%D8%AA%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D9%81%D9%8A%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D9%86%D9%88%D8%A7%D8%A9%20%D8%A7%D9%84%D8%BA%D8%AF%20%D9%84%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A%20%D9%84%D8%B7%D9%84%D8%A7%D8%A8%20%D9%88%D8%B7%D8%A7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA%0A%0A%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%3A%0Ahttps%3A//linkedksa.com/20615/",
-        "https://linkedksa.com/20615/"
-      ],
-      "message_id": 6101,
-      "permalink": "https://t.me/SALTRAI/6101",
-      "posted_at": "2026-11-29T12:17:05+00:00",
-      "text": "(🔴) عاااجل | هيئة الغذاء والدواء تفتح التقديم في برنامج «نواة الغد» للتدريب التعاوني:\n\n◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.\n\n📲 أنشر على الواتس اب: اضغط هنا\n\n⬅️ التقديم:\n(https://linkedksa.com/20615/)\n\n🔁 تدريب في جهة حكومية فرصة ما تتكرر كثير؛ دلّ عليها طالبًا مقبلًا على التدريب."
-    },
-    "last_edit": {
-      "message_id": 682,
-      "field": "description_en",
-      "card_message_id": 657
-    }
-  },
   "SALTRAI:6111": {
     "decision": {
       "action": "add",

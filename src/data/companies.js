@@ -1864,6 +1864,15 @@ const companyRecords = [
     applicationLink: "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor",
     description: {"ar": "المسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة", "en": "Available Pathways:\n- Software Engineer\n- Application and Website Interface Developer\n- Artificial Intelligence Engineer\n- Data Analyst\n- Vibe Coder\n- Database Analyst\n\nAdmission Process:\n1. Complete the application form and attach your CV\n2. Screening applications and contacting candidates\n3. Interview with the engineer or technical specialist\n4. A trial period within the platform"},
     addedAt: "2026-12-03T10:37:09+03:00",
+  },
+  {
+    name: "Saudi Food and Drug Authority | هيئة الغذاء والدواء",
+    logo: {"domain": "linkedksa.com", "file": "saudi-food-and-drug-authority.png"},
+    applicationLink: "https://linkedksa.com/20615/",
+    deadline: "2026-12-31",
+    description: {"ar": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.", "en": "Saudi Food & Drug Authority (SFDA) – Nawat Al-Ghad COOP Training Program\n\nApplication deadline: December 31, 2026.\n\nRequirements:\n• Saudi national.\n• Enrolled in an accredited educational institution.\n• COOP training required for graduation.\n• Minimum GPA: 3.75/5 or 2.75/4.\n\nBenefits:\n• Practical experience in a professional and specialized work environment.\n• Access to SFDA training and professional development programs.\n\nHow to apply: Scan the QR code in the announcement.\n\nEligible majors, training duration, location and monthly allowance: Not specified."},
+    requiresLetter: true,
+    addedAt: "2026-12-03T10:38:27+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
