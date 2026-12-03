@@ -3844,7 +3844,9 @@
       "contact": null,
       "deadline": null,
       "deadline_raw": null,
-      "description": null,
+      "description": {
+        "en": "Alinma Bank – COOP Training Program 2027\n\nApplication period: November 25 – December 31, 2026.\n\nRequirements:\n• Saudi national.\n• Bachelor’s or diploma student.\n• COOP training required by the university.\n• Enrolled in an accredited Saudi university or college.\n\nEligible majors:\nComputer Science, Marketing, Banking, Project Management, Finance, Insurance, Risk Management, Economics, Business Administration, HR, Investment, Law, Public Relations, Accounting, MIS, and Islamic Banking.\n\nHow to apply: Alinma Career website.\n\nTraining duration, location, GPA and monthly allowance: Not specified."
+      },
       "evidence": {
         "company": "career.alinma.com",
         "deadline": null,
@@ -3870,7 +3872,8 @@
       "posted_at": "2026-11-29T10:08:07+00:00",
       "text": "#تدريب_تعاوني #تدريب\n\nhttps://career.alinma.com/en/public/jobs"
     },
-    "awaiting_edit": {
+    "last_edit": {
+      "message_id": 677,
       "field": "description_en",
       "card_message_id": 655
     }
