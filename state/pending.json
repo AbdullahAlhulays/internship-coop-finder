@@ -3845,7 +3845,8 @@
       "deadline": null,
       "deadline_raw": null,
       "description": {
-        "ar": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ."
+        "ar": "◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.",
+        "en": "Saudi Food & Drug Authority (SFDA) – Nawat Al-Ghad COOP Training Program\n\nApplication deadline: December 31, 2026.\n\nRequirements:\n• Saudi national.\n• Enrolled in an accredited educational institution.\n• COOP training required for graduation.\n• Minimum GPA: 3.75/5 or 2.75/4.\n\nBenefits:\n• Practical experience in a professional and specialized work environment.\n• Access to SFDA training and professional development programs.\n\nHow to apply: Scan the QR code in the announcement.\n\nEligible majors, training duration, location and monthly allowance: Not specified."
       },
       "evidence": {
         "company": "هيئة الغذاء والدواء",
@@ -3873,7 +3874,8 @@
       "posted_at": "2026-11-29T12:17:05+00:00",
       "text": "(🔴) عاااجل | هيئة الغذاء والدواء تفتح التقديم في برنامج «نواة الغد» للتدريب التعاوني:\n\n◾ لطلاب وطالبات الجامعات.\n◾ للفصل الدراسي الثاني من العام 1448-1449هـ.\n\n📲 أنشر على الواتس اب: اضغط هنا\n\n⬅️ التقديم:\n(https://linkedksa.com/20615/)\n\n🔁 تدريب في جهة حكومية فرصة ما تتكرر كثير؛ دلّ عليها طالبًا مقبلًا على التدريب."
     },
-    "awaiting_edit": {
+    "last_edit": {
+      "message_id": 682,
       "field": "description_en",
       "card_message_id": 657
     }
