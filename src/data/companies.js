@@ -1844,6 +1844,11 @@ const companyRecords = [
     description: {"ar": "التخصصات:\nالقانون (Legal).\nالإدارة المالية والمحاسبة (Finance Management and Accounting).\nالأمن السيبراني (Cybersecurity).\nالموارد البشرية (Human Resources).\nعلوم الحاسب وتقنية المعلومات (Computer Science and Information Technology).\nالسلامة والصحة المهنية (Occupational Safety and Health).\nالإعلام والاتصال (Media and Communications).\nالهندسة الكهربائية (Electrical Engineering).\nالتصميم الجرافيكي والوسائط المتعددة (Graphic Design & Multimedia).\nإدارة الأعمال (Business Administration).\nالهندسة الصناعية (Industrial Engineering).\nهندسة البرمجيات (Software Engineering).\nنظم المعلومات الإدارية (Management Information System).\nالاقتصاد (Economics).", "en": "Specialisations:\nLaw (Legal).\nFinance Management and Accounting.\nCybersecurity.\nHuman Resources.\nComputer Science and Information Technology.\nOccupational Safety and Health.\nMedia and Communications.\nElectrical Engineering.\nGraphic Design & Multimedia.\nBusiness Administration.\nIndustrial Engineering.\nSoftware Engineering.\nManagement Information System.\nEconomics."},
     requiresLetter: true,
     addedAt: "2026-11-29T11:25:25+03:00",
+  },
+  {
+    name: "Oracle",
+    applicationLink: "https://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share",
+    addedAt: "2026-12-03T10:34:34+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
