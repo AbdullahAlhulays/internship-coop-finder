@@ -9034,8 +9034,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-04T10:18:03+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-04T10:18:34+00:00",
+      "status": "sent",
+      "telegram_message_id": 696
     },
     "extracted": {
       "company": "مدارس فرسان الشمال النموذجية للبنين",
