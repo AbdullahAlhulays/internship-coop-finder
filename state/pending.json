@@ -9034,8 +9034,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-05T01:55:02+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-05T01:55:06+00:00",
+      "status": "sent",
+      "telegram_message_id": 697
     },
     "extracted": {
       "company": "Franklin Templeton",
