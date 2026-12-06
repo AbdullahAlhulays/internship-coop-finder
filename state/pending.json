@@ -9228,8 +9228,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T19:20:43+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T19:23:28+00:00",
+      "status": "sent",
+      "telegram_message_id": 700
     },
     "extracted": {
       "company": "Tatweer Education Holding Company | مجموعة شركات تطوير التعليم القابضة",
@@ -9274,8 +9275,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T19:20:44+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T19:23:29+00:00",
+      "status": "sent",
+      "telegram_message_id": 701
     },
     "extracted": {
       "company": "Siyaq Data",
@@ -9320,8 +9322,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T19:21:08+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T19:23:29+00:00",
+      "status": "sent",
+      "telegram_message_id": 702
     },
     "extracted": {
       "company": "Ynm | ينمو",
@@ -9366,8 +9369,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T19:21:33+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T19:23:30+00:00",
+      "status": "sent",
+      "telegram_message_id": 703
     },
     "extracted": {
       "company": "Haka Group | هاكا قروب",
@@ -9412,8 +9416,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T19:22:03+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T19:23:30+00:00",
+      "status": "sent",
+      "telegram_message_id": 704
     },
     "extracted": {
       "company": "Perfect Presentation (2P) | شركة العرض المتقن",
@@ -9458,8 +9463,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T19:22:22+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T19:23:30+00:00",
+      "status": "sent",
+      "telegram_message_id": 705
     },
     "extracted": {
       "company": "Lean Business Services | لين للأعمال",
