@@ -9131,8 +9131,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T01:45:11+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T01:45:29+00:00",
+      "status": "sent",
+      "telegram_message_id": 698
     },
     "extracted": {
       "company": "Dives | دايف للتسويق",
@@ -9180,8 +9181,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-06T01:45:13+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-06T01:45:29+00:00",
+      "status": "sent",
+      "telegram_message_id": 699
     },
     "extracted": {
       "company": "Saudi Water Authority | الهيئة السعودية للمياه",
