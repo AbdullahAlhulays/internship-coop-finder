@@ -1,49 +1,49 @@
-# Maintaining Fursati | فرصتي
+# Maintaining Fursati listings
 
-A bilingual internship and CO-OP directory with a browser-based CV workspace and a human-reviewed opportunity pipeline.
+This guide describes current source and review boundaries. The root [opportunity data specification](../OPPORTUNITY_DATA_SPEC.md) is a historical snapshot; its old counts and workflow assumptions are not current operating instructions.
 
-[Live site](https://internship-coop-finder.vercel.app/) · [Arabic](https://internship-coop-finder.vercel.app/ar) · [CV workspace](https://internship-coop-finder.vercel.app/build-cv) · [Architecture](docs/ARCHITECTURE.md)
+## Data and ownership boundaries
 
-![Fursati application preview](public/fursati-preview.png)
+| Source | Role |
+| --- | --- |
+| `src/data/companies.js` | Bundled opportunity records and application destinations |
+| `src/data/companyDescriptions.js` | Maintained announcement text used by the data module |
+| `src/data/companyOverviews.json` | Separately sourced English/Arabic company backgrounds, keyed by page slug |
+| `src/utils/companyRoutes.js` | Slug generation, explicit `pageSlug` overrides and detail-page eligibility |
+| `src/utils/locale.js` | Localized descriptions, locations and route handling |
+| `src/services/companiesApi.js` | Optional remote JSON loading, validation and change comparison |
+| `agent/` and `state/` | Extraction, deduplication, human review and delivery/publication receipts |
 
-## Product and engineering
+Company background is separate from an announcement's requirements. Adding an overview does not make an empty opportunity detail page eligible. Do not infer application conditions or hiring outcomes from general company information.
 
-- **English and Arabic:** localized routes, RTL layout, stable company slugs and a language switcher that preserves the current page.
-- **Opportunity discovery:** searchable listings, application destinations and date-aware availability. Described listings receive detail pages; source-backed company backgrounds stay separate from announcement requirements.
-- **CV workspace:** saved resumes, three templates, independent document/interface languages, live preview and PDF export. Resume data stays in the visitor's browser; the workspace does not require a remote database.
-- **Reviewed automation:** Python reads Telegram channel posts, extracts structured candidates, checks duplicates and queues review cards. A human approval step controls publication; extraction is not automatic verification of an employer's claims.
-- **Search presentation:** generated localized HTML, canonical/hreflang metadata, structured data and a sitemap, with a dedicated verification script.
+## Editing a listing
 
-## Architecture at a glance
+1. Verify the employer/source announcement and application destination. Extraction produces candidates; it does not establish factual accuracy.
+2. Preserve the existing `applicationLink` identity and page slug when updating a record. Duplicate names can receive numbered slugs; review route effects before renaming/reordering records or changing `pageSlug`.
+3. Follow current validators for dates and optional fields. An omitted `deadline` differs from `null`; a missing deadline does not establish that applications remain open. Check `openingDate`, `deadlineTime` and `isClosed` against the source.
+4. Use an `{ en, ar }` description object for bilingual announcement text. A plain string is treated as the default locale only. Inspect both generated locales instead of assuming fallback provides complete translated content.
+5. Add short factual company overviews in both languages with a real `sourceUrl`. Use primary employer/institution sources; do not invent background to satisfy a checker.
+6. Review the diff and run the checks below before publishing. Live scanner and approval operations are separate credentialed actions.
 
-React 19 and Vite serve the directory and CV interface. Python handles extraction, review state and publication. GitHub Actions schedules scanning and processes Telegram dispatches. External AI performs structured extraction; translation and verified logo retrieval are separate steps. Failed delivery remains queued for recovery.
+The remote loader accepts an array or `{ "companies": [...] }`, requires string `name` and `applicationLink` fields and validates supported optional fields. Consult the actual validator and publication code for the complete contract.
 
-The scanner currently has provider-related failures. See [scanner investigation](docs/SCANNER_OPERATIONS.md) for evidence and proposed remediation; a red workflow must not be presented as healthy automation.
+## Routes and search metadata
 
-## Development and verification
-
-Use Node.js 22.12+ for Vite 7 and Python 3.11 for the automation.
+Detail-page eligibility requires a nonempty localized announcement description. The build generates localized HTML, canonical/hreflang metadata and the sitemap. Client-side remote-data refresh does not rebuild static routes; route changes need a deliberate rebuild through the existing deployment workflow.
 
 ```sh
 npm ci --ignore-scripts
-npm run dev
 npm run build
 npm run check:seo
 npm run test:cv:model
 ```
 
-Browser suites additionally require their Playwright browser setup. Run automation tests with a local Python environment and the dependencies in `agent/requirements.txt`; do not run the production scanner or approval commands merely to test documentation.
+As of December 6, 2026, `check:seo` fails first at `/companies/kapsarc`; 31 eligible slugs lack English sourced overviews. Preserve the assertion and source the missing content before claiming the failure is resolved.
 
-## Technical documentation
+## Automation and operational safety
 
-- [System architecture and data boundaries](docs/ARCHITECTURE.md)
-- [Listing schema, localization, metadata and maintenance](docs/MAINTAINING_LISTINGS.md)
-- [CV implementation](docs/BUILD_CV.md)
-- [Performance methodology](docs/PERFORMANCE.md)
-- [Scanner incident and recovery considerations](docs/SCANNER_OPERATIONS.md)
+Human review controls publication. Pending candidates, delivery status and receipts must remain durable when extraction or Telegram delivery fails. Do not mark failed posts seen to suppress errors, run live approvals for documentation testing or add credentials to tracked files.
 
-## Scope and limitations
+The [scanner investigation](SCANNER_OPERATIONS.md) records provider failures and offline checks. Controlled live remediation requires reviewing provider limits and retry classification; this guide does not authorize additional API spending or messages.
 
-Listings can become outdated; applicants should verify details at the linked source. Missing deadlines do not prove an opportunity remains open. Client-side data refresh does not regenerate static SEO pages: new routes require a rebuild. Browser resume storage is device/profile specific and can be lost when browser data is cleared. No hiring outcomes or extraction accuracy metrics are claimed.
-
-The existing repository slug and deployment URLs are retained to protect integrations. Maintained by [Abdullah Alhulays](https://github.com/AbdullahAlhulays).
+See [architecture](ARCHITECTURE.md), [CV implementation](BUILD_CV.md) and [performance methodology](PERFORMANCE.md) for other system boundaries.
