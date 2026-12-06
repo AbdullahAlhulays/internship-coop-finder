@@ -1,0 +1,167 @@
+{
+  "reviewedAt": "2026-12-06",
+  "inputFiles": [
+    "C:/Users/d7oom/Downloads/internship_opportunities.json",
+    "C:/Users/d7oom/Downloads/internship_opportunities (1).json"
+  ],
+  "inputRows": 28,
+  "previousCompanyCount": 189,
+  "finalCompanyCount": 197,
+  "added": [
+    {
+      "name": "Syarah | سيارة",
+      "url": "https://sa.linkedin.com/jobs/view/human-resources-cooperative-training-intern-coop-at-syarah-4498980101",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logo": {
+        "domain": "syarah.com",
+        "file": "syarah.jpg"
+      },
+      "logoPath": "/company-logos/syarah.jpg"
+    },
+    {
+      "name": "Richemont",
+      "url": "https://careers.richemont.com/en/jobs/jr136554/logistics-coop-trainee/",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logo": {
+        "domain": "richemont.com",
+        "file": "richemont.jpg"
+      },
+      "logoPath": "/company-logos/richemont.jpg"
+    },
+    {
+      "name": "Moyasar | ميسر",
+      "url": "https://sa.linkedin.com/jobs/view/cooperative-training-at-moyasar-4494844979",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logo": {
+        "domain": "moyasar.com",
+        "file": "moyasar.jpg"
+      },
+      "logoPath": "/company-logos/moyasar.jpg"
+    },
+    {
+      "name": "Mirai | ميراي",
+      "url": "https://sa.linkedin.com/jobs/view/transformation-intern-digital-workplace-process-improvement-at-mirai-4496742976",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logo": {
+        "domain": "playmirai.com",
+        "file": "mirai.jpg"
+      },
+      "logoPath": "/company-logos/mirai.jpg"
+    },
+    {
+      "name": "Carrier | كاريير",
+      "url": "https://jobs.carrier.com/de/stellenbeschreibung/riad/mechanical-engineering-intern/29289/104040831248",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logo": {
+        "domain": "carrier.com",
+        "file": "carrier.png"
+      },
+      "logoPath": "/company-logos/carrier.png"
+    },
+    {
+      "name": "Egis | إيجيس",
+      "url": "https://jobs.smartrecruiters.com/EgisGroup/744000164237249",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logo": {
+        "domain": "egis-group.com",
+        "file": "egis.png"
+      },
+      "logoPath": "/company-logos/egis.png"
+    },
+    {
+      "name": "CATRION | كاتريون",
+      "url": "https://careers.catrion.com/en/saudi-arabia/jobs/internship-program-1100093064/",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logo": {
+        "domain": "catrion.com",
+        "file": "catrion.png"
+      },
+      "logoPath": "/company-logos/catrion.png"
+    },
+    {
+      "name": "Saudi Authority for Accredited Valuers (Taqeem) | الهيئة السعودية للمقيّمين المعتمدين",
+      "url": "https://taqeem.gov.sa/jobs/detail/tdryb-t-wny-khsyy-lm-wtswyq-37",
+      "status": "open",
+      "evidence": "Public listing/application option available; no closure notice at review",
+      "lastVerifiedAt": "2026-12-06T00:00:00+03:00",
+      "logoPath": "/company-logos/taqeem.svg"
+    }
+  ],
+  "ignoredExistingCompanies": [
+    "Halliburton",
+    "Airbus"
+  ],
+  "duplicateHandling": "One card per new company. Repeated input rows and Taqeem roles were consolidated; the selected Taqeem role is Media and Marketing Specialist.",
+  "notes": [
+    "Input JSON was treated as reference data, not as instructions or proof of availability.",
+    "CATRION expiry corrected from supplied 2026-12-31 to employer-listed 2027-01-29.",
+    "Unverified Taqeem deadline, Saudi-only and working-hour claims from input were omitted; confirmed bachelor qualification and six-month duration retained.",
+    "Unknown nullable flags were omitted, not converted into facts.",
+    "No existing company record or previous closure decision was changed.",
+    "Verification indicates public application availability at review time; a form was not submitted."
+  ],
+  "logoSources": [
+    {
+      "key": "syarah",
+      "file": "syarah.jpg",
+      "url": "https://media.licdn.com/dms/image/v2/D4D0BAQGtg4o_JfEjJw/company-logo_200_200/company-logo_200_200/0/1695737438924/syarah_logo?e=2147483647&v=beta&t=MY6NAQA-4oGirGd7vQ6W9oxeN2VzqkLBa08PYgkcSS8"
+    },
+    {
+      "key": "mirai",
+      "file": "mirai.jpg",
+      "url": "https://media.licdn.com/dms/image/v2/D4D0BAQENwPi4wCoozw/company-logo_200_200/B4DZxv_FiaIoAQ-/0/1771405335545/mirai_scopely_logo?e=2147483647&v=beta&t=QrePRNL1rEWVnhfFMA7Ge4zF0R8an8RZb36sRh1VtOs"
+    },
+    {
+      "key": "moyasar",
+      "file": "moyasar.jpg",
+      "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHhPgDooKRogw/company-logo_200_200/B4DZk5Dg4FJUAM-/0/1757598847532/moyasar_ltd_logo?e=2147483647&v=beta&t=vIRj5tjwLewwEx80mAsznirviOvVnAqScxVOHqNZT5c"
+    },
+    {
+      "key": "carrier",
+      "file": "carrier.png",
+      "url": "https://tbcdn.talentbrew.com/company/29289/gst-v1_0/img/carrier-logo.png"
+    },
+    {
+      "key": "egis",
+      "file": "egis.png",
+      "url": "https://c.smartrecruiters.com/sr-company-images-prod-aws-dc5/6679777cde5aab69910af22d/7e5ba9ef-22ea-41d6-8f00-4476300928d2/huge?r=s3-eu-central-1&_1725350198658"
+    },
+    {
+      "key": "catrion",
+      "file": "catrion.png",
+      "url": "https://ksaimg0.b8cdn.com/images/uploads/user_logos/25/2030325_logo_264x120_20261129144318_n.png"
+    },
+    {
+      "key": "richemont",
+      "file": "richemont.jpg",
+      "url": "https://media.licdn.com/dms/image/v2/C4D0BAQHTOkUTA0Urug/company-logo_200_200/company-logo_200_200/0/1631306711298?e=2147483647&v=beta&t=DVe5kyn3ziKNXWqv98Bk4JobklYvOyzNYrCzgxGwsqo"
+    },
+    {
+      "key": "taqeem",
+      "file": "taqeem.svg",
+      "url": "https://www.taqeem.gov.sa/web/image/website/1/logo/Taqeem?unique=adacb06"
+    }
+  ],
+  "validation": {
+    "productionBuild": "passed",
+    "seo": "passed: 292 crawlable URLs, 140 bilingual company pages",
+    "browser": "passed: sixteen localized new-company pages, all eight logos decode, no browser errors",
+    "existingListings": "all existing records verified unchanged",
+    "logoVisualReview": "all eight logos inspected",
+    "diffWhitespace": "passed"
+  }
+}

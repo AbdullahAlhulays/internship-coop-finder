@@ -1,0 +1,176 @@
+{
+  "reviewedAt": "2026-12-06",
+  "criterion": "Editorial interpretation of popular: well-established major national or multinational employers, and major public institutions. Smaller agencies, startups and placement providers are removed under the user instruction. This is an editorial judgment, not a measured popularity ranking.",
+  "closed": [
+    {
+      "name": "Alkhorayef Water & Power Technologies | الخريف لتقنية المياه والطاقة",
+      "applicationLink": "https://docs.google.com/forms/d/e/1FAIpQLSdte2jeSOCjiYLcdTwShwNcT7SRbAR8zVprE0nPjfNXkTsM5w/viewform",
+      "previouslyExplicitlyClosed": true
+    },
+    {
+      "name": "General Authority for Statistics | الهيئة العامة للإحصاء",
+      "applicationLink": "https://www.stats.gov.sa/ar/cooperative-training",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Apex Group Ltd | مجموعة أبيكس",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4441062021/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Ministry of Communications and Information Technology | وزارة الاتصالات وتقنية المعلومات",
+      "applicationLink": "https://careers.mcit.gov.sa/ar/saudi-arabia/jobs/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A-1100084333/",
+      "previouslyExplicitlyClosed": true
+    },
+    {
+      "name": "Hewlett Packard Enterprise",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4475407680/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "SAP",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4472602203/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Ecolab",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4478323750/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "NOV",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4471752604/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "KAPSARC | مركز الملك عبدالله للدراسات والبحوث البترولية",
+      "applicationLink": "https://careers.kapsarc.org/job/Co-op-Training-%28Internship%29-Spring-2027-Riya/1368490923/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Airbus",
+      "applicationLink": "https://ag.wd3.myworkdayjobs.com/Airbus/job/Riyadh/Finance-COOP-internship_JR10415602?utm_source=chatgpt.com",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Coca-Cola",
+      "applicationLink": "https://forms.cloud.microsoft/r/ARfGu96wNW?origin=QRCode",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Deloitte",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4490696805/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Knight Frank Middle East",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4493991866/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Panda Retail Company",
+      "applicationLink": "https://sa.linkedin.com/jobs/view/4490411127",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Kuehne+Nagel",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4492063632/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Beiersdorf",
+      "applicationLink": "https://sa.linkedin.com/jobs/view/4485075772",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Hitachi Energy",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4484204483/",
+      "previouslyExplicitlyClosed": false
+    },
+    {
+      "name": "Olayan Saudi Holding Company",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4492356303/",
+      "previouslyExplicitlyClosed": false
+    }
+  ],
+  "removed": [
+    {
+      "name": "KFM",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4478681004/",
+      "pageSlug": "kfm"
+    },
+    {
+      "name": "Moneymoon",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4486048820",
+      "pageSlug": "moneymoon-2"
+    },
+    {
+      "name": "Olo",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4489528844",
+      "pageSlug": "olo"
+    },
+    {
+      "name": "Recruitable",
+      "applicationLink": "https://www.linkedin.com/jobs/view/4491834120/",
+      "pageSlug": "recruitable"
+    },
+    {
+      "name": "theInterna",
+      "applicationLink": "https://sa.linkedin.com/jobs/view/4491329761",
+      "pageSlug": "theinterna"
+    }
+  ],
+  "unmatched": [
+    {
+      "name": "R House",
+      "requestedUrl": "https://www.linkedin.com/jobs/view/4488222560/",
+      "result": "Already absent from current website data; matched identity from existing pipeline evidence. Public vacancy returns 404."
+    },
+    {
+      "requestedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf1El7P9f4v57Tut5lyfxq_cdOWPhCrk_tOWvY0uwoKlzOHLQ/viewform?usp=send_form",
+      "result": "Returns 404; no exact match in website data or local opportunity records. No unrelated listing changed."
+    }
+  ],
+  "aliases": [
+    {
+      "requestedUrl": "https://lnkd.in/duj3RhFe",
+      "resolvedUrl": "https://awpt-coop-2027.pages.dev/",
+      "matchedCompany": "Alkhorayef Water & Power Technologies"
+    },
+    {
+      "requestedUrl": "https://www.linkedin.com/jobs/view/4426852775/",
+      "matchedCompany": "Panda Retail Company",
+      "currentUrl": "https://sa.linkedin.com/jobs/view/4490411127",
+      "reason": "Earlier duplicate was removed in prior cleanup; apply company-level closure to retained listing."
+    },
+    {
+      "requestedUrl": "https://careers.mcit.gov.sa/",
+      "matchedCompany": "Ministry of Communications and Information Technology"
+    }
+  ],
+  "classificationSources": [
+    "https://www.apexgroup.com/locations/",
+    "https://www.knightfrank.com/about",
+    "https://awpt.com.sa/our-company/",
+    "https://moneymoon.sa/en/about-us/",
+    "https://www.linkedin.com/company/khoshfkramedia",
+    "https://www.linkedin.com/jobs/view/4491834120/",
+    "https://theinterna.com/"
+  ],
+  "summary": {
+    "before": 194,
+    "after": 189,
+    "closed": 18,
+    "newlyMarkedClosed": 16,
+    "removed": 5,
+    "unmatched": 2
+  },
+  "validation": {
+    "productionBuild": "passed",
+    "seo": "passed: 276 crawlable URLs, 132 bilingual company pages",
+    "requestedClosures": "all 18 retained listings explicitly closed",
+    "requestedRemovals": "all five listings and their generated English/Arabic pages absent",
+    "scope": "all unrelated company records verified unchanged",
+    "diffWhitespace": "passed"
+  }
+}

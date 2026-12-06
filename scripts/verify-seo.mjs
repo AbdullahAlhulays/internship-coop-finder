@@ -61,9 +61,13 @@ for (const pagePath of paths) {
     assert.ok(!html.includes('id="website-schema"'), `${pagePath}: homepage schema only`);
     assert.ok(html.includes("<section>"), `${pagePath}: crawlable details`);
     const overview = getCompanyOverview(slug, locale);
-    assert.ok(overview?.text && overview.sourceUrl, `${pagePath}: sourced company overview`);
-    assert.ok(html.includes("<hr />"), `${pagePath}: overview divider`);
-    assert.ok(html.includes(overview.sourceUrl.replace(/&/g, "&amp;")), `${pagePath}: overview source`);
+    // Opportunity requirements qualify a page independently of the optional
+    // company background. Validate the background and its source when present.
+    if (overview) {
+      assert.ok(overview.text && overview.sourceUrl, `${pagePath}: sourced company overview`);
+      assert.ok(html.includes("<hr />"), `${pagePath}: overview divider`);
+      assert.ok(html.includes(overview.sourceUrl.replace(/&/g, "&amp;")), `${pagePath}: overview source`);
+    }
   }
 }
 

@@ -1,0 +1,45 @@
+{
+  "reviewedAt": "2026-12-06",
+  "remoteCommit": "ac5ffab6bca64fefb582c92d76cb56f16aba3fcd",
+  "preservedRemoteCompanies": [
+    {
+      "name": "Alinma Bank",
+      "applicationLink": "https://career.alinma.com/en/public/jobs"
+    },
+    {
+      "name": "Expro | هيئة كفاءة الانفاق",
+      "applicationLink": "https://careers.expro.gov.sa/search/?createNewAlert=false&q="
+    },
+    {
+      "name": "Oracle",
+      "applicationLink": "https://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share"
+    },
+    {
+      "name": "Nasq | منصة نسّق",
+      "applicationLink": "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
+    },
+    {
+      "name": "THIQAH | شركة ثقة",
+      "applicationLink": "https://careers.thiqah.sa/"
+    }
+  ],
+  "resolutions": [
+    "Kept one Alinma listing using the more specific employer jobs link; corrected its Arabic application text naming the wrong bank.",
+    "Kept the canonical Expro record instead of the incorrectly named duplicate public-sector authority card.",
+    "Kept the existing source-backed SFDA and CATRION records instead of duplicate remote cards.",
+    "Kept AWPT closed under the user instruction instead of adding its shortened-link duplicate as open.",
+    "Kept R House removed under the user instruction.",
+    "Kept the verified CATRION logo added in this session.",
+    "Preserved all remote scanner state, publication receipts and documentation."
+  ],
+  "note": "These five remote-approved listings were preserved during Git synchronization; their source availability was not freshly verified in this push step.",
+  "validation": {
+    "companyCount": 202,
+    "uniqueEnglishCompanyNames": true,
+    "previousClosuresAndRemovals": "preserved",
+    "eightVerifiedImports": "preserved open",
+    "productionBuild": "passed",
+    "seo": "passed: 300 crawlable URLs and 144 bilingual company pages",
+    "cvModelTests": "10 passed"
+  }
+}

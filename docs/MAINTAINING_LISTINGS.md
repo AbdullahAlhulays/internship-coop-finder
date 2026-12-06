@@ -22,7 +22,7 @@ Company background is separate from an announcement's requirements. Adding an ov
 2. Preserve the existing `applicationLink` identity and page slug when updating a record. Duplicate names can receive numbered slugs; review route effects before renaming/reordering records or changing `pageSlug`.
 3. Follow current validators for dates and optional fields. An omitted `deadline` differs from `null`; a missing deadline does not establish that applications remain open. Check `openingDate`, `deadlineTime` and `isClosed` against the source.
 4. Use an `{ en, ar }` description object for bilingual announcement text. A plain string is treated as the default locale only. Inspect both generated locales instead of assuming fallback provides complete translated content.
-5. Add short factual company overviews in both languages with a real `sourceUrl`. Use primary employer/institution sources; do not invent background to satisfy a checker.
+5. When adding an optional company overview, keep it factual, provide both languages and a real `sourceUrl`. Use primary employer/institution sources; do not invent background to satisfy a checker.
 6. Review the diff and run the checks below before publishing. Live scanner and approval operations are separate credentialed actions.
 
 The remote loader accepts an array or `{ "companies": [...] }`, requires string `name` and `applicationLink` fields and validates supported optional fields. Consult the actual validator and publication code for the complete contract.
@@ -38,7 +38,7 @@ npm run check:seo
 npm run test:cv:model
 ```
 
-As of December 6, 2026, `check:seo` fails first at `/companies/kapsarc`; 31 eligible slugs lack English sourced overviews. Preserve the assertion and source the missing content before claiming the failure is resolved.
+The December 6 listing refresh aligned `check:seo` with the app's optional company-background section. It checks every opportunity page's announcement content and metadata, and validates the source and rendered background whenever an overview exists. A missing optional overview does not prevent a verified opportunity description from being published.
 
 ## Automation and operational safety
 

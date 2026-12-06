@@ -129,6 +129,9 @@ const WEBP_LOGO_KEYS = new Set(["sami", "sami-autonomous"]);
 const PNG_LOGO_KEYS = new Set(["taibah-valley"]);
 
 const COMPANY_LOGO_OVERRIDES = {
+  "Saudi Authority for Accredited Valuers (Taqeem)": { domain: "taqeem.gov.sa", key: "taqeem", extension: "svg" },
+  Trigoria: { domain: "trigorias.com", key: "trigoria", extension: "svg" },
+  "Najma Al-Mada'in": { domain: "linkedin.com", key: "najma-al-mada-in", extension: "jpg" },
   "AlAhli Bank": { domain: "alahli.com", key: "saudi-national-bank-snb", extension: "jpg" },
   "Atkins Réalis": { domain: "atkinsrealis.com", key: "atkinsre-alis", extension: "jpg" },
   "النهدي_الطبية": { domain: "nahdi.sa", key: "nahdi-medical", extension: "jpg" },

@@ -124,6 +124,7 @@ function formatLastUpdated(locale, companyRecords) {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Riyadh",
   }).format(date);
 }
 
