@@ -18,7 +18,12 @@ Local proposal: classify only this recognized generation code as retryable, with
 
 Use mocked provider responses to cover 429, credential errors, JSON-generation errors and malformed successful output. Run existing parser/extraction/state/delivery tests without real secrets. Do not dispatch the production scanner, send Telegram cards, rotate credentials or alter quotas merely to investigate. A live run should be deliberately scheduled after reviewing the local patch and provider account limits.
 
-## Checks during portfolio review
+## Final portfolio recheck — December 6, 2026
 
-Production build and all ten CV model tests passed. The SEO checker failed at /companies/kapsarc because a sourced company overview was missing. This is a separate content-completeness issue; no company facts were fabricated to bypass it. The proposed Python patch is not deployed or tested: a usable Python interpreter was unavailable in this session.
+The latest inspected failed run is [47638712362](https://github.com/AbdullahAlhulays/internship-coop-finder/actions/runs/47638712362), commit `c0eaf6ae8c3cad397adb575351e87fe78ad93c1b`. Its log again reports HTTP 400 with `json_validate_failed`, classified as a blocked provider. This confirms that the historical classification problem remains relevant; it does not establish that retrying alone would resolve it. The five recent scheduled runs inspected are failures.
 
+All 12 existing Python test scripts passed with credentials removed and socket network access disabled. These cover parsing, extraction/state/delivery and approval/publication logic with mocks, not actual Groq reliability or Telegram delivery. The frontend build and ten CV model tests also passed.
+
+The SEO checker still fails first at `/companies/kapsarc`. A read-only inventory found 31 publishable company slugs without an English sourced overview; this is broader than one missing description. Do not invent company facts, remove assertions or hide failing status to claim a green check. Source and review the missing localized content, then rerun build and SEO validation.
+
+The code and provider settings were not changed during this final presentation review. A bounded error-classification patch, provider-budget review and a deliberately controlled live validation remain separate operational work. No scanner, approval dispatch, provider request, Telegram message or production configuration change was performed by this recheck.
