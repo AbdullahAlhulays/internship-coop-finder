@@ -9510,8 +9510,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-07T01:55:13+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-07T01:56:27+00:00",
+      "status": "sent",
+      "telegram_message_id": 706
     },
     "extracted": {
       "company": "Saudi Authority for Accredited Residents | الهيئة السعودية للمقيمين المعتمدين (تقييم)",
@@ -9556,8 +9557,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-07T01:55:30+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-07T01:56:28+00:00",
+      "status": "sent",
+      "telegram_message_id": 707
     },
     "extracted": {
       "company": "CATRION",
@@ -9602,8 +9604,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-07T01:55:53+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-07T01:56:28+00:00",
+      "status": "sent",
+      "telegram_message_id": 708
     },
     "extracted": {
       "company": "المركز الوطني للوقاية من الآفات النباتية والأمراض الحيوانية ومكافحتها",
