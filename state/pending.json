@@ -9391,7 +9391,7 @@
       "is_opportunity": true,
       "location": "Riyadh, Saudi Arabia",
       "reason_excluded": null,
-      "requires_letter": false,
+      "requires_letter": true,
       "title": "برنامج التدريب التعاوني",
       "type": "coop",
       "url": "https://sa.linkedin.com/jobs/view/coop-program-dec2026-jan2027-at-lean-business-services-4494827574?utm_source=chatgpt.com"
