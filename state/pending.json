@@ -9391,7 +9391,7 @@
       "is_opportunity": true,
       "location": "Riyadh, Saudi Arabia",
       "reason_excluded": null,
-      "requires_letter": false,
+      "requires_letter": true,
       "title": "برنامج التدريب التعاوني لعام 2027م",
       "type": "coop",
       "url": "https://ats.2p.com.sa/careers/open-apply?event=13"
