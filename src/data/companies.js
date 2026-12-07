@@ -1687,7 +1687,16 @@ const companyRecords = [
     description: {"ar":"التخصصات:\n• علوم الحاسب وتقنية المعلومات ونظم المعلومات.\n• المالية والمحاسبة.\n• الموارد البشرية.\n• التسويق.\n• القانون.\n• إدارة المشاريع.\n\nالمتطلبات:\n• سعودي الجنسية.\n• طالب في جامعة أو كلية معتمدة.\n• التدريب متطلب للتخرج.\n• معدل لا يقل عن 2.75 من 4 أو 3.5 من 5.\n• التفرغ الكامل للتدريب الحضوري في الرياض.\n• إجادة اللغة الإنجليزية ميزة إضافية.\n\nمدة التدريب: 6 أشهر.\n\nمواعيد الدفعات: يناير، يونيو، أغسطس 2027.\n\nآخر موعد للتقديم: 3 ديسمبر 2026.","en":"Specialisations:\n• Computer Science, Information Technology and Information Systems.\n• Finance and Accounting.\n• Human Resources.\n• Marketing.\n• Law.\n• Project Management.\n\nRequirements:\n• Saudi national.\n• A student at an accredited university or college.\n• Internship is a graduation requirement.\n• A GPA of at least 2.75 out of 4 or 3.5 out of 5.\n• Full-time availability for in-person training in Riyadh.\n• Proficiency in English is an advantage.\n\nThe internship duration is 6 months. \n\nPayment dates: January, June, August 2027.\n\nApplication deadline: 3 December 2026."},
     addedAt: "2026-12-03T10:43:08+03:00",
   },
-];
+
+  {
+    name: "Saudi Water Authority | الهيئة السعودية للمياه",
+    logo: {"domain": "swa.gov.sa", "file": "saudi-water-authority.jpg"},
+    applicationLink: "https://www.swa.gov.sa/ar/services/request-service/request-coop-training-program",
+    deadline: "2026-12-14",
+    description: {"ar": "التخصصات الموجوده بالموقع\n\n١. التخصصات الهندسية والفنية\n• الهندسة المدنية\n• الهندسة الكهربائية\n• الهندسة الميكانيكية\n• الهندسة الصناعية\n• الهندسة الكيميائية وهندسة المياه والبيئة\n\n2. التخصصات التقنية والبيانات\n• تقنية المعلومات وعلوم الحاسب\n• الذكاء الاصطناعي وعلوم البيانات\n• الأمن السيبراني\n• التحول الرقمي وهندسة البرمجيات\n\n3. التخصصات الإدارية والمالية والقانونية\n\n• إدارة الأعمال وإدارة المشاريع\n• الإدارة المالية والمحاسبة\n• إدارة الموارد البشرية (رأس المال البشري)\n• الأنظمة والتشريعات (القانون)\n• التواصل المؤسسي والتسويق\n• الاستراتيجية والتخطيط\n\nللتقديمـــــــــــــــــــــــ", "en": "Specialisations available on the website\n\n1. Engineering and Technical Disciplines\n• Civil Engineering\n• Electrical Engineering\n• Mechanical Engineering\n• Industrial Engineering\n• Chemical Engineering, Water and Environmental Engineering\n\n2. Technical and Data Disciplines\n• Information Technology and Computer Science\n• Artificial Intelligence and Data Science\n• Cybersecurity\n• Digital Transformation and Software Engineering\n\n3. Administrative, Financial and Legal Disciplines\n\n• Business Administration and Project Management\n• Financial Management and Accounting\n• Human Resource Management (Human Capital)\n• Regulations and Legislation (Law)\n• Corporate Communications and Marketing\n• Strategy and Planning\n\nFor Submission"},
+    requiresLetter: true,
+    addedAt: "2026-12-07T18:11:31+03:00",
+  },];
 
 export const companies = companyRecords.map((company) => {
   const description =
