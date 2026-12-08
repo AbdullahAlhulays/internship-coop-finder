@@ -4406,8 +4406,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-08T02:12:11+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-08T02:16:22+00:00",
+      "status": "sent",
+      "telegram_message_id": 713
     },
     "extracted": {
       "company": "مركز وقاء (مركز حكومي)",
@@ -4453,8 +4454,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-08T02:12:12+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-08T02:16:22+00:00",
+      "status": "sent",
+      "telegram_message_id": 714
     },
     "extracted": {
       "company": "Katrion | كاتريون للتموين",
@@ -4500,8 +4502,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-08T02:12:39+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-08T02:16:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 715
     },
     "extracted": {
       "company": "لامودا للهدايا والزهور",
@@ -4552,8 +4555,9 @@
       "reason": "existing card is missing verified details this post provides"
     },
     "delivery": {
-      "queued_at": "2026-12-08T02:12:56+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-08T02:16:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 716
     },
     "extracted": {
       "company": "هيئة كفاءة الإنفاق والمشروعات الحكومية",
@@ -4599,8 +4603,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-08T02:13:26+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-08T02:16:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 717
     },
     "extracted": {
       "company": "HAKA",
@@ -4646,8 +4651,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-08T02:14:18+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-08T02:16:24+00:00",
+      "status": "sent",
+      "telegram_message_id": 718
     },
     "extracted": {
       "company": "معهد تاسيس العالي للتدريب",
@@ -4692,8 +4698,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-08T02:15:27+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-08T02:16:24+00:00",
+      "status": "sent",
+      "telegram_message_id": 719
     },
     "extracted": {
       "company": "مركز وقاء",
