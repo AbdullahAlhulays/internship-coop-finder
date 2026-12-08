@@ -4398,6 +4398,338 @@
       "text": "🟡الفرصة رقم ٢٩٣١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n📢 فتح باب التقديم على التدريب التعاوني – منصة نسّق\n\nتعلن منصة نسّق – المنطقة الشرقية (الأحساء) عن فتح باب التقديم على شواغر التدريب التعاوني، لطلاب وطالبات الجامعات الراغبين في تطوير مهاراتهم واكتساب خبرة عملية في بيئة ريادية محفزة.\n\nالمسارات المتاحة:\n- مهندس برمجيات\n- مطور واجهات تطبيقات ومواقع\n- مهندس ذكاء اصطناعي\n- محلل بيانات\n- vibe coder\n- محلل قواعد بيانات\n\nآلية القبول:\n١. تعبئة نموذج التقديم وإرفاق السيرة الذاتية\n٢. فرز الطلبات والتواصل مع المرشحين\n٣. مقابلة مع المهندس أو المختص التقني\n٤. فترة تجربة عملية داخل المنصة\n\n📍 الدوام حضوري في الأحساء\n\n🔗 رابط التقديم:\nhttps://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor"
     }
   },
+  "SALTRAI:6169": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-08T02:12:11+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "مركز وقاء (مركز حكومي)",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "مركز حكومي يعلن برنامج التدريب التعاوني لمرحلة البكالوريوس بمختلف مناطق المملكة:\n\n📍 الرياض.\n📍 مكة المكرمة.\n📍 المدينة المنورة.\n📍 القصيم.\n📍 الشرقية.\n📍 عسير.\n📍 تبوك.\n📍 حائل.\n📍 الحدود الشمالية.\n📍 جازان.\n📍 نجران.\n📍 الباحة.\n📍 الجوف."
+      },
+      "evidence": {
+        "company": "مركز وقاء (مركز حكومي)",
+        "deadline": null,
+        "description": "مركز حكومي يعلن برنامج التدريب التعاوني لمرحلة البكالوريوس بمختلف مناطق المملكة:",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني لمرحلة البكالوريوس",
+      "type": "coop",
+      "url": "https://lik.ad/r2j29"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://lik.ad/r2j29",
+        "https://x.com/WeqaaCenter/status/2128125216207638746"
+      ],
+      "message_id": 6169,
+      "permalink": "https://t.me/SALTRAI/6169",
+      "posted_at": "2026-12-07T11:47:36+00:00",
+      "text": "(🔴) مركز وقاء (مركز حكومي) يعلن برنامج التدريب التعاوني لمرحلة البكالوريوس بمختلف مناطق المملكة:\n\n📍 الرياض.\n📍 مكة المكرمة.\n📍 المدينة المنورة.\n📍 القصيم.\n📍 الشرقية.\n📍 عسير.\n📍 تبوك.\n📍 حائل.\n📍 الحدود الشمالية.\n📍 جازان.\n📍 نجران.\n📍 الباحة.\n📍 الجوف.\n\n✅ رابط التقديم المباشر لدى المركز: https://lik.ad/r2j29\n\nالمصدر: https://x.com/WeqaaCenter/status/2128125216207638746"
+    }
+  },
+  "SALTRAI:6170": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-08T02:12:12+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Katrion | كاتريون للتموين",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تفتح برنامج التدريب لطلاب السنة الأخيرة السعوديين بمعدل مرتفع"
+      },
+      "evidence": {
+        "company": "كاتريون للتموين",
+        "deadline": null,
+        "description": "تفتح برنامج التدريب لطلاب السنة الأخيرة السعوديين بمعدل مرتفع",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب",
+      "type": "internship_or_coop",
+      "url": "https://www.saudiemp.com/job/8146?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8146?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6170,
+      "permalink": "https://t.me/SALTRAI/6170",
+      "posted_at": "2026-12-07T11:47:36+00:00",
+      "text": "كاتريون للتموين تفتح برنامج التدريب لطلاب السنة الأخيرة السعوديين بمعدل مرتفع\nhttps://www.saudiemp.com/job/8146?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6175": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-08T02:12:39+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "لامودا للهدايا والزهور",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "التخصص المطلوب: تسويق"
+      },
+      "evidence": {
+        "company": "لامودا للهدايا والزهور",
+        "deadline": null,
+        "description": "التخصص المطلوب: تسويق",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://forms.gle/AoPoGQAmuCYLGpFf9"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://forms.gle/AoPoGQAmuCYLGpFf9"
+      ],
+      "message_id": 6175,
+      "permalink": "https://t.me/SALTRAI/6175",
+      "posted_at": "2026-12-07T11:47:36+00:00",
+      "text": "🟡الفرصة رقم ٢٩٤٧\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nالسلام عليكم ورحمة الله وبركاته\n\nتعلن لامودا للهدايا والزهور عن فرص تدريب وتدريب تعاوني في مقرها بالرياض.\n\nالتخصص المطلوب: تسويق\n\nللتقديم عبّ الفورم وارفع سيرتك الذاتية: https://forms.gle/AoPoGQAmuCYLGpFf9"
+    }
+  },
+  "SALTRAI:6178": {
+    "decision": {
+      "action": "update",
+      "changes": {
+        "deadline": "2026-12-06",
+        "description": {
+          "ar": "✅ يشمل 10 مجالات وتخصصات متنوعة.\n✅ اكتساب الخبرات العملية والمهنية.\n✅ تطوير المهارات والقدرات.\n✅ التدريب في جهة حكومية.\n✅ مدة التدريب من 4 إلى 6 أشهر."
+        }
+      },
+      "existing_index": 198,
+      "reason": "existing card is missing verified details this post provides"
+    },
+    "delivery": {
+      "queued_at": "2026-12-08T02:12:56+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "هيئة كفاءة الإنفاق والمشروعات الحكومية",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2026-12-06",
+      "deadline_raw": "6 ديسمبر 2026م",
+      "description": {
+        "ar": "✅ يشمل 10 مجالات وتخصصات متنوعة.\n✅ اكتساب الخبرات العملية والمهنية.\n✅ تطوير المهارات والقدرات.\n✅ التدريب في جهة حكومية.\n✅ مدة التدريب من 4 إلى 6 أشهر."
+      },
+      "evidence": {
+        "company": "هيئة كفاءة الإنفاق والمشروعات الحكومية",
+        "deadline": "6 ديسمبر 2026م",
+        "description": "✅ يشمل 10 مجالات وتخصصات متنوعة.\n✅ اكتساب الخبرات العملية والمهنية.\n✅ تطوير المهارات والقدرات.\n✅ التدريب في جهة حكومية.\n✅ مدة التدريب من 4 إلى 6 أشهر.",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "صنّاع المستقبل",
+      "type": "coop",
+      "url": "https://careers.expro.gov.sa/search/?createNewAlert=false&q="
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://careers.expro.gov.sa/search/?createNewAlert=false&q="
+      ],
+      "message_id": 6178,
+      "permalink": "https://t.me/SALTRAI/6178",
+      "posted_at": "2026-12-07T11:47:36+00:00",
+      "text": "🟡الفرصة رقم ٢٩٦٣\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nفرصة تدريبية مميزة للطلاب والطالبات الجامعيين!\n\nتعلن هيئة كفاءة الإنفاق والمشروعات الحكومية عن فتح التقديم في برنامج «صنّاع المستقبل» للتدريب التعاوني.\n\n✅ يشمل 10 مجالات وتخصصات متنوعة.\n✅ اكتساب الخبرات العملية والمهنية.\n✅ تطوير المهارات والقدرات.\n✅ التدريب في جهة حكومية.\n✅ مدة التدريب من 4 إلى 6 أشهر.\n\n📍 مقر التدريب: الرياض.\n\n❌❌ 📅 آخر موعد للتقديم: 6 ديسمبر 2026م.❌❌\n\nhttps://careers.expro.gov.sa/search/?createNewAlert=false&q="
+    }
+  },
+  "SALTRAI:6179": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-08T02:13:26+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "HAKA",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة HAKA، المتخصصة في الاستشارات الإدارية وحلول الأعمال والموارد البشرية، عن توفر فرص تدريب تعاوني للطلاب والطالبات السعوديين، بهدف اكتساب الخبرة العملية وتطوير المهارات المهنية وتطبيق المعرفة الأكاديمية في بيئة عمل احترافية.\n\nالتخصصات المطلوبة:\n• الموارد البشرية.\n• إدارة الأعمال.\n• التخصصات الإدارية وما يرتبط بها.\n\nالشروط والمتطلبات:\n• سعودي الجنسية.\n• أن يكون المتقدم طالبًا في إحدى الجامعات السعودية.\n• أن يكون التدريب التعاوني أحد متطلبات الجامعة.\n• امتلاك مهارات تواصل جيدة.\n• الرغبة في التعلم والعمل ضمن فريق.\n• يفضل إجادة استخدام برامج Microsoft Office.\n\nالمستندات المطلوبة للتقديم:\n• السيرة الذاتية.\n• الهوية الوطنية.\n• خطاب التدريب التعاوني من الجامعة."
+      },
+      "evidence": {
+        "company": "شركة HAKA",
+        "deadline": null,
+        "description": "تعلن شركة HAKA، المتخصصة في الاستشارات الإدارية وحلول الأعمال والموارد البشرية، عن توفر فرص تدريب تعاوني للطلاب والطالبات السعوديين، بهدف اكتساب الخبرة العملية وتطوير المهارات المهنية وتطبيق المعرفة الأكاديمية في بيئة عمل احترافية.\n\nالتخصصات المطلوبة:\n• الموارد البشرية.\n• إدارة الأعمال.\n• التخصصات الإدارية وما يرتبط بها.\n\nالشروط والمتطلبات:\n• سعودي الجنسية.\n• أن يكون المتقدم طالبًا في إحدى الجامعات السعودية.\n• أن يكون التدريب التعاوني أحد متطلبات الجامعة.\n• امتلاك مهارات تواصل جيدة.\n• الرغبة في التعلم والعمل ضمن فريق.\n• يفضل إجادة استخدام برامج Microsoft Office.\n\nالمستندات المطلوبة للتقديم:\n• السيرة الذاتية.\n• الهوية الوطنية.\n• خطاب التدريب التعاوني من الجامعة.",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": true,
+      "title": "برنامج التدريب التعاوني (Co-op)",
+      "type": "coop",
+      "url": "https://hakacommunity.com/ar/careers/"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://hakacommunity.com/ar/careers/"
+      ],
+      "message_id": 6179,
+      "permalink": "https://t.me/SALTRAI/6179",
+      "posted_at": "2026-12-07T11:47:36+00:00",
+      "text": "🟡الفرصة رقم ٢٩٦٤\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nشركة HAKA تعلن عن فتح باب التقديم لبرنامج التدريب التعاوني (Co-op)\n\nتعلن شركة HAKA، المتخصصة في الاستشارات الإدارية وحلول الأعمال والموارد البشرية، عن توفر فرص تدريب تعاوني للطلاب والطالبات السعوديين، بهدف اكتساب الخبرة العملية وتطوير المهارات المهنية وتطبيق المعرفة الأكاديمية في بيئة عمل احترافية.\n\nالتخصصات المطلوبة:\n• الموارد البشرية.\n• إدارة الأعمال.\n• التخصصات الإدارية وما يرتبط بها.\n\nالشروط والمتطلبات:\n• سعودي الجنسية.\n• أن يكون المتقدم طالبًا في إحدى الجامعات السعودية.\n• أن يكون التدريب التعاوني أحد متطلبات الجامعة.\n• امتلاك مهارات تواصل جيدة.\n• الرغبة في التعلم والعمل ضمن فريق.\n• يفضل إجادة استخدام برامج Microsoft Office.\n\nالمستندات المطلوبة للتقديم:\n• السيرة الذاتية.\n• الهوية الوطنية.\n• خطاب التدريب التعاوني من الجامعة.\nhttps://hakacommunity.com/ar/careers/"
+    }
+  },
+  "SALTRAI:6181": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-08T02:14:18+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "معهد تاسيس العالي للتدريب",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "يعلن معهد تاسيس العالي للتدريب عن فتح باب التسجيل مجددًا لبرنامج التدريب التعاوني في التخصصات التالية:\n\n• إدارة الأعمال\n• الموارد البشرية\n• الإدارة المكتبية\n• الإدارة العامة\n• إدارة المشاريع\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات المهنية في بيئة عمل احترافية."
+      },
+      "evidence": {
+        "company": "معهد تاسيس العالي للتدريب",
+        "deadline": null,
+        "description": "يعلن معهد تاسيس العالي للتدريب عن فتح باب التسجيل مجددًا لبرنامج التدريب التعاوني في التخصصات التالية:\n\n• إدارة الأعمال\n• الموارد البشرية\n• الإدارة المكتبية\n• الإدارة العامة\n• إدارة المشاريع\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات المهنية في بيئة عمل احترافية.",
+        "location": "الرياض – حي العريجاء"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "فرص تدريب تعاوني | الترم الثاني",
+      "type": "coop",
+      "url": "https://forms.gle/mKxdH8JScLMaUrQL6"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://forms.gle/mKxdH8JScLMaUrQL6"
+      ],
+      "message_id": 6181,
+      "permalink": "https://t.me/SALTRAI/6181",
+      "posted_at": "2026-12-07T11:47:36+00:00",
+      "text": "📢 فرص تدريب تعاوني | الترم الثاني\n\nيعلن معهد تاسيس العالي للتدريب عن فتح باب التسجيل مجددًا لبرنامج التدريب التعاوني في التخصصات التالية:\n\n• إدارة الأعمال\n• الموارد البشرية\n• الإدارة المكتبية\n• الإدارة العامة\n• إدارة المشاريع\n\n📍 الموقع: الرياض – حي العريجاء.\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات المهنية في بيئة عمل احترافية.\n\n🔗 للتقديم:\nhttps://forms.gle/mKxdH8JScLMaUrQL6\n\nنتطلع لانضمامكم إلى فريقنا!"
+    }
+  },
+  "SALTRAI:6185": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-08T02:15:27+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "مركز وقاء",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "يعلن برنامج التدريب التعاوني لمرحلة البكالوريوس بمختلف مناطق المملكة"
+      },
+      "evidence": {
+        "company": "مركز وقاء",
+        "deadline": null,
+        "description": "يعلن برنامج التدريب التعاوني لمرحلة البكالوريوس بمختلف مناطق المملكة",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني لمرحلة البكالوريوس",
+      "type": "coop",
+      "url": "https://eservices.weqaa.gov.sa/en/survey/99f6e461-8248-4163-823d-21cfd814a313/61983a1a-9ac8-4317-bedd-0a7828e820fa"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://eservices.weqaa.gov.sa/en/survey/99f6e461-8248-4163-823d-21cfd814a313/61983a1a-9ac8-4317-bedd-0a7828e820fa"
+      ],
+      "message_id": 6185,
+      "permalink": "https://t.me/SALTRAI/6185",
+      "posted_at": "2026-12-07T11:47:58+00:00",
+      "text": "(🔴) مركز وقاء (مركز حكومي) يعلن برنامج التدريب التعاوني لمرحلة البكالوريوس بمختلف مناطق المملكة:\n\n📍 الرياض.\n📍 مكة المكرمة.\n📍 المدينة المنورة.\n📍 القصيم.\n📍 الشرقية.\n📍 عسير.\n📍 تبوك.\n📍 حائل.\n📍 الحدود الشمالية.\n📍 جازان.\n📍 نجران.\n📍 الباحة.\n📍 الجوف.\n\n✅ رابط التقديم المباشر لدى المركز:\n\nhttps://eservices.weqaa.gov.sa/en/survey/99f6e461-8248-4163-823d-21cfd814a313/61983a1a-9ac8-4317-bedd-0a7828e820fa"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
