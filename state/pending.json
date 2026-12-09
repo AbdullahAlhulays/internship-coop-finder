@@ -4839,8 +4839,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:52:43+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:15+00:00",
+      "status": "sent",
+      "telegram_message_id": 722
     },
     "extracted": {
       "company": "Saudi Health Specialties Authority | الهيئة السعودية للتخصصات الصحية",
@@ -4886,8 +4887,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:52:44+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:16+00:00",
+      "status": "sent",
+      "telegram_message_id": 723
     },
     "extracted": {
       "company": "Tasees Al-Aali Training Institute | معهد تاسيس العالي للتدريب",
@@ -4933,8 +4935,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:53:22+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:17+00:00",
+      "status": "sent",
+      "telegram_message_id": 724
     },
     "extracted": {
       "company": "National Water Company | شركة المياه الوطنية",
@@ -4984,8 +4987,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:53:44+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:17+00:00",
+      "status": "sent",
+      "telegram_message_id": 725
     },
     "extracted": {
       "company": "عزم الإنجاز",
@@ -5030,8 +5034,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:54:03+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:18+00:00",
+      "status": "sent",
+      "telegram_message_id": 726
     },
     "extracted": {
       "company": "المشتري الرئيس",
@@ -5077,8 +5082,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:54:25+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:18+00:00",
+      "status": "sent",
+      "telegram_message_id": 727
     },
     "extracted": {
       "company": "مصرف الإنماء",
@@ -5124,8 +5130,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:54:45+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:19+00:00",
+      "status": "sent",
+      "telegram_message_id": 728
     },
     "extracted": {
       "company": "Balaconah",
@@ -5168,8 +5175,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-09T12:55:08+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-09T12:56:22+00:00",
+      "status": "sent",
+      "telegram_message_id": 729
     },
     "extracted": {
       "company": "Toyota",
