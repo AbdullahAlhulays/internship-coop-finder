@@ -4831,6 +4831,381 @@
       "text": "(🔴) مركز وقاء (مركز حكومي) يعلن برنامج التدريب التعاوني لمرحلة البكالوريوس بمختلف مناطق المملكة:\n\n📍 الرياض.\n📍 مكة المكرمة.\n📍 المدينة المنورة.\n📍 القصيم.\n📍 الشرقية.\n📍 عسير.\n📍 تبوك.\n📍 حائل.\n📍 الحدود الشمالية.\n📍 جازان.\n📍 نجران.\n📍 الباحة.\n📍 الجوف.\n\n✅ رابط التقديم المباشر لدى المركز:\n\nhttps://eservices.weqaa.gov.sa/en/survey/99f6e461-8248-4163-823d-21cfd814a313/61983a1a-9ac8-4317-bedd-0a7828e820fa"
     }
   },
+  "SALTRAI:6188": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:52:43+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Saudi Health Specialties Authority | الهيئة السعودية للتخصصات الصحية",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2026-12-09",
+      "deadline_raw": "9 ديسمبر",
+      "description": {
+        "ar": "الهيئة السعودية للتخصصات الصحية تفتح التدريب التعاوني في 14 تخصصًا بالرياض حتى 9 ديسمبر"
+      },
+      "evidence": {
+        "company": "الهيئة السعودية للتخصصات الصحية",
+        "deadline": "9 ديسمبر",
+        "description": "الهيئة السعودية للتخصصات الصحية تفتح التدريب التعاوني في 14 تخصصًا بالرياض حتى 9 ديسمبر",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني في 14 تخصصًا",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8235?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8235?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6188,
+      "permalink": "https://t.me/SALTRAI/6188",
+      "posted_at": "2026-12-09T11:56:50+00:00",
+      "text": "الهيئة السعودية للتخصصات الصحية تفتح التدريب التعاوني في 14 تخصصًا بالرياض حتى 9 ديسمبر\nhttps://www.saudiemp.com/job/8235?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6189": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:52:44+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Tasees Al-Aali Training Institute | معهد تاسيس العالي للتدريب",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "يعلن معهد تاسيس العالي للتدريب عن فتح باب التسجيل مجددًا لبرنامج التدريب التعاوني في التخصصات التالية:\n\n• إدارة الأعمال\n• الموارد البشرية\n• الإدارة المكتبية\n• الإدارة العامة\n• إدارة المشاريع\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات المهنية في بيئة عمل احترافية."
+      },
+      "evidence": {
+        "company": "معهد تاسيس العالي للتدريب",
+        "deadline": null,
+        "description": "يعلن معهد تاسيس العالي للتدريب عن فتح باب التسجيل مجددًا لبرنامج التدريب التعاوني في التخصصات التالية:\n\n• إدارة الأعمال\n• الموارد البشرية\n• الإدارة المكتبية\n• الإدارة العامة\n• إدارة المشاريع\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات المهنية في بيئة عمل احترافية.",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني | الترم الثاني",
+      "type": "coop",
+      "url": "https://forms.gle/mKxdH8JScLMaUrQL6"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://forms.gle/mKxdH8JScLMaUrQL6"
+      ],
+      "message_id": 6189,
+      "permalink": "https://t.me/SALTRAI/6189",
+      "posted_at": "2026-12-09T11:56:50+00:00",
+      "text": "🟡الفرصة رقم ٢٩٦٥\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n📢 فرص تدريب تعاوني | الترم الثاني\n\nيعلن معهد تاسيس العالي للتدريب عن فتح باب التسجيل مجددًا لبرنامج التدريب التعاوني في التخصصات التالية:\n\n• إدارة الأعمال\n• الموارد البشرية\n• الإدارة المكتبية\n• الإدارة العامة\n• إدارة المشاريع\n\n📍 الموقع: الرياض – حي العريجاء.\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات المهنية في بيئة عمل احترافية.\n\n🔗 للتقديم:\nhttps://forms.gle/mKxdH8JScLMaUrQL6\n\nنتطلع لانضمامكم إلى فريقنا!"
+    }
+  },
+  "SALTRAI:6191": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:53:22+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "National Water Company | شركة المياه الوطنية",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2026-12-20",
+      "deadline_raw": "20 ديسمبر",
+      "description": {
+        "ar": "لطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة"
+      },
+      "evidence": {
+        "company": "شركة المياه الوطنية",
+        "deadline": "20 ديسمبر",
+        "description": "لطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة",
+        "location": "المركز الرئيسي بالرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني 2027",
+      "type": "coop",
+      "url": "https://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/"
+      ],
+      "message_id": 6191,
+      "permalink": "https://t.me/SALTRAI/6191",
+      "posted_at": "2026-12-09T11:56:50+00:00",
+      "text": "🟡الفرصة رقم ٢٩٧١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n\nشركة المياه الوطنية تفتح التدريب التعاوني 2027 💧\n\nلطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة\nآخر موعد: 20 ديسمبر\n\nhttps://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/"
+    }
+  },
+  "SALTRAI:6193": {
+    "decision": {
+      "action": "update",
+      "changes": {
+        "description": {
+          "ar": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق."
+        }
+      },
+      "existing_index": 119,
+      "reason": "existing card has no description, this post provides verified details"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:53:44+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "عزم الإنجاز",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق."
+      },
+      "evidence": {
+        "company": "شركة عزم الإنجاز",
+        "deadline": null,
+        "description": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق.",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني | التسويق",
+      "type": "coop",
+      "url": "https://forms.gle/ToZpPYQyiYpmEGFp7"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://forms.gle/ToZpPYQyiYpmEGFp7"
+      ],
+      "message_id": 6193,
+      "permalink": "https://t.me/SALTRAI/6193",
+      "posted_at": "2026-12-09T11:56:50+00:00",
+      "text": "📢 فرصة تدريب تعاوني | التسويق\nتعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق.\n📍 الموقع: الرياض\nشروط التقديم:\nأن يكون المتقدم/ـة متاحًا للبدء حاليًا مع إمكانية المباشرة الفورية.\nللمهتمين، يرجى تعبئة نموذج التقديم وإرفاق السيرة الذاتية من خلال الرابط:\nhttps://forms.gle/ToZpPYQyiYpmEGFp7\n✨ انضم لفريقنا واكتسب خبرة عملية حقيقية"
+    }
+  },
+  "SALTRAI:6195": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:54:03+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "المشتري الرئيس",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "المشتري الرئيس يفتح التدريب التعاوني لطلاب الهندسة والإدارة والقانون والتقنية بالرياض"
+      },
+      "evidence": {
+        "company": "المشتري الرئيس",
+        "deadline": null,
+        "description": "المشتري الرئيس يفتح التدريب التعاوني لطلاب الهندسة والإدارة والقانون والتقنية بالرياض",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8261?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8261?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6195,
+      "permalink": "https://t.me/SALTRAI/6195",
+      "posted_at": "2026-12-09T11:56:50+00:00",
+      "text": "المشتري الرئيس يفتح التدريب التعاوني لطلاب الهندسة والإدارة والقانون والتقنية بالرياض\nhttps://www.saudiemp.com/job/8261?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6196": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:54:25+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "مصرف الإنماء",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "مصرف الإنماء يفتح التدريب التعاوني للفصل الثاني 2027 في 19 مساراً بمدينة الرياض"
+      },
+      "evidence": {
+        "company": "مصرف الإنماء",
+        "deadline": null,
+        "description": "مصرف الإنماء يفتح التدريب التعاوني للفصل الثاني 2027 في 19 مساراً بمدينة الرياض",
+        "location": "مدينة الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8010?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8010?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6196,
+      "permalink": "https://t.me/SALTRAI/6196",
+      "posted_at": "2026-12-09T11:56:50+00:00",
+      "text": "مصرف الإنماء يفتح التدريب التعاوني للفصل الثاني 2027 في 19 مساراً بمدينة الرياض\nhttps://www.saudiemp.com/job/8010?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6198": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:54:45+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Balaconah",
+      "confidence": 0.6,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "balaconah.com",
+        "deadline": null,
+        "description": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://www.balaconah.com/jobs"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://www.balaconah.com/jobs"
+      ],
+      "message_id": 6198,
+      "permalink": "https://t.me/SALTRAI/6198",
+      "posted_at": "2026-12-09T11:57:41+00:00",
+      "text": "#وظيفة #تدريب #تدريب_تعاوني\n\nhttps://www.balaconah.com/jobs"
+    }
+  },
+  "SALTRAI:6199": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-09T12:55:08+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Toyota",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2027-02-01",
+      "deadline_raw": "1 فبراير",
+      "description": {
+        "ar": "3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه"
+      },
+      "evidence": {
+        "company": "تويوتا",
+        "deadline": "1 فبراير",
+        "description": "3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه",
+        "location": "طوكيو"
+      },
+      "is_opportunity": true,
+      "location": "Tokyo, Japan",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تويوتا تفتح تدريب 2027 في طوكيو",
+      "type": "coop",
+      "url": "https://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027"
+      ],
+      "message_id": 6199,
+      "permalink": "https://t.me/SALTRAI/6199",
+      "posted_at": "2026-12-09T11:58:51+00:00",
+      "text": "#تدريب_تعاوني #تدريب\n\nتويوتا تفتح تدريب 2027 في طوكيو 🇯🇵\n\n3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\n\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه\n\nقدّم قبل 1 فبراير 👇\n\nالتفاصيل والتقديم:\n\nhttps://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
