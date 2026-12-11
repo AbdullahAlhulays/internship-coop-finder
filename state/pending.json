@@ -10326,8 +10326,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-11T10:21:19+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-11T10:24:08+00:00",
+      "status": "sent",
+      "telegram_message_id": 730
     },
     "extracted": {
       "company": "SASO",
@@ -10372,8 +10373,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-11T10:21:42+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-11T10:24:08+00:00",
+      "status": "sent",
+      "telegram_message_id": 731
     },
     "extracted": {
       "company": "Principal Buyer | شركة المشتري الرئيس",
@@ -10418,8 +10420,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-11T10:22:06+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-11T10:24:09+00:00",
+      "status": "sent",
+      "telegram_message_id": 732
     },
     "extracted": {
       "company": "National Water Company | شركة المياه الوطنية",
@@ -10464,8 +10467,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-11T10:22:27+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-11T10:24:09+00:00",
+      "status": "sent",
+      "telegram_message_id": 733
     },
     "extracted": {
       "company": "Syarah | شركة سيارة",
@@ -10510,8 +10514,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-11T10:22:56+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-11T10:24:14+00:00",
+      "status": "sent",
+      "telegram_message_id": 734
     },
     "extracted": {
       "company": "Soum | سوم",
@@ -10556,8 +10561,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-11T10:23:21+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-11T10:24:14+00:00",
+      "status": "sent",
+      "telegram_message_id": 735
     },
     "extracted": {
       "company": "Saudi Professional League Association | رابطة الدوري السعودي للمحترفين",
@@ -10602,8 +10608,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-11T10:23:44+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-11T10:24:15+00:00",
+      "status": "sent",
+      "telegram_message_id": 736
     },
     "extracted": {
       "company": "شركة في مجال التقنية العقارية",
