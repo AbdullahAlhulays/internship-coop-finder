@@ -5214,6 +5214,241 @@
       "text": "#تدريب_تعاوني #تدريب\n\nتويوتا تفتح تدريب 2027 في طوكيو 🇯🇵\n\n3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\n\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه\n\nقدّم قبل 1 فبراير 👇\n\nالتفاصيل والتقديم:\n\nhttps://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027"
     }
   },
+  "SALTRAI:6203": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-12T04:17:21+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Saudi Ground Services | الخدمات الأرضية السعودية",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة"
+      },
+      "evidence": {
+        "company": "الخدمات الأرضية السعودية",
+        "deadline": null,
+        "description": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة",
+        "location": "جدة"
+      },
+      "is_opportunity": true,
+      "location": "Jeddah, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني 2027",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6203,
+      "permalink": "https://t.me/SALTRAI/6203",
+      "posted_at": "2026-12-11T16:45:52+00:00",
+      "text": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة\nhttps://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6205": {
+    "decision": {
+      "action": "update",
+      "changes": {
+        "description": {
+          "ar": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق.\nيشترط أن يكون المتقدم لديه تدريب تعاوني خلال الفترة الحالية، مع إمكانية المباشرة فورًا."
+        }
+      },
+      "existing_index": 119,
+      "reason": "existing card has no description, this post provides verified details"
+    },
+    "delivery": {
+      "queued_at": "2026-12-12T04:17:41+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "عزم الإنجاز",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق.\nيشترط أن يكون المتقدم لديه تدريب تعاوني خلال الفترة الحالية، مع إمكانية المباشرة فورًا."
+      },
+      "evidence": {
+        "company": "شركة عزم الإنجاز",
+        "deadline": null,
+        "description": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق.\nيشترط أن يكون المتقدم لديه تدريب تعاوني خلال الفترة الحالية، مع إمكانية المباشرة فورًا.",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "فرصة تدريب تعاوني | التسويق ، ادارة وتشغيل المتجر الإكتروني",
+      "type": "coop",
+      "url": "https://forms.gle/ToZpPYQyiYpmEGFp7"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://forms.gle/ToZpPYQyiYpmEGFp7"
+      ],
+      "message_id": 6205,
+      "permalink": "https://t.me/SALTRAI/6205",
+      "posted_at": "2026-12-11T16:45:52+00:00",
+      "text": "📢 فرصة تدريب تعاوني | التسويق ، ادارة وتشغيل المتجر الإكتروني\n\nتعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني لطلاب وطالبات الجامعات المهتمين بمجال التسويق.\n\n📍 الموقع: الرياض\n\nيشترط:\nأن يكون المتقدم لديه تدريب تعاوني خلال الفترة الحالية، مع إمكانية المباشرة فورًا.\n\nللتقديم، يرجى تعبئة النموذج وإرفاق السيرة الذاتية من خلال الرابط:\nhttps://forms.gle/ToZpPYQyiYpmEGFp7\n\n✨ انضم لفريقنا واكتسب خبرة عملية حقيقية."
+    }
+  },
+  "SALTRAI:6208": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-12T04:18:26+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "رابطة الدوري السعودي للمحترفين",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "رابطة الدوري السعودي للمحترفين تفتح التدريب التعاوني لطلاب وطالبات البكالوريوس بالرياض"
+      },
+      "evidence": {
+        "company": "رابطة الدوري السعودي للمحترفين",
+        "deadline": null,
+        "description": "رابطة الدوري السعودي للمحترفين تفتح التدريب التعاوني لطلاب وطالبات البكالوريوس بالرياض",
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني لطلاب وطالبات البكالوريوس",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8287?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8287?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6208,
+      "permalink": "https://t.me/SALTRAI/6208",
+      "posted_at": "2026-12-11T16:45:53+00:00",
+      "text": "رابطة الدوري السعودي للمحترفين تفتح التدريب التعاوني لطلاب وطالبات البكالوريوس بالرياض\nhttps://www.saudiemp.com/job/8287?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6210": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-12T04:18:50+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Latham & Watkins",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "لاثام آند واتكنز (شركة محاماة عالمية)",
+        "deadline": null,
+        "description": null,
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج تدريب الخريجين والتدريب التعاوني لطلاب القانون",
+      "type": "internship_or_coop",
+      "url": "https://www.saudiemp.com/job/8301?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8301?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+      ],
+      "message_id": 6210,
+      "permalink": "https://t.me/SALTRAI/6210",
+      "posted_at": "2026-12-11T16:45:53+00:00",
+      "text": "لاثام آند واتكنز (شركة محاماة عالمية) تفتح برنامج تدريب الخريجين والتدريب التعاوني لطلاب القانون بالرياض\nhttps://www.saudiemp.com/job/8301?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
+    }
+  },
+  "SALTRAI:6215": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-12T04:19:43+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "شركة النهدي الطبية",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة النهدي الطبية عن توفر فرص تدريب لطلاب وطالبات تخصص التسويق في مدينة جدة عبر منصة NKTA.\n📍 الموقع: طريق الملك عبدالعزيز (حضوري)\n🕐 مدة التدريب: 24 أسبوعًا\n💰 المكافأة: 4,000 ريال شهريًا\nيشترط استيفاء المتطلبات الموضحة في المنصة."
+      },
+      "evidence": {
+        "company": "شركة النهدي الطبية",
+        "deadline": null,
+        "description": "تعلن شركة النهدي الطبية عن توفر فرص تدريب لطلاب وطالبات تخصص التسويق في مدينة جدة عبر منصة NKTA.\n📍 الموقع: طريق الملك عبدالعزيز (حضوري)\n🕐 مدة التدريب: 24 أسبوعًا\n💰 المكافأة: 4,000 ريال شهريًا\nيشترط استيفاء المتطلبات الموضحة في المنصة.",
+        "location": "مدينة جدة"
+      },
+      "is_opportunity": true,
+      "location": "Jeddah, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "فرصة تدريب – التسويق",
+      "type": "internship_or_coop",
+      "url": "https://nktaksa.com/student/register"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://nktaksa.com/student/register"
+      ],
+      "message_id": 6215,
+      "permalink": "https://t.me/SALTRAI/6215",
+      "posted_at": "2026-12-11T16:45:53+00:00",
+      "text": "📢 فرصة تدريب – التسويق\n\nتعلن شركة النهدي الطبية عن توفر فرص تدريب لطلاب وطالبات تخصص التسويق في مدينة جدة عبر منصة NKTA.\n\n📍 الموقع: طريق الملك عبدالعزيز (حضوري)\n🕐 مدة التدريب: 24 أسبوعًا\n💰 المكافأة: 4,000 ريال شهريًا\n\nيشترط استيفاء المتطلبات الموضحة في المنصة.\n\n📩 للتقديم:\nالتسجيل بالبريد الجامعي والتقديم على الفرصة عبر منصة NKTA:\nhttps://nktaksa.com/student/register\n\nفالكم التوفيق."
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
@@ -10316,6 +10551,52 @@
       "permalink": "https://t.me/nobthacv1/2341",
       "posted_at": "2026-12-05T00:05:58+00:00",
       "text": "🎓 #التدريب_التعاوني |\n\nالمدن: الرياض، مكة المكرمة، المدينة المنورة، القصيم، الشرقية، عسير، تبوك، حائل، الحدود الشمالية، جازان، نجران، الباحة، الجوف.\n\nالمركز الوطني للوقاية من الآفات النباتية والأمراض الحيوانية ومكافحتها – وقاء عن فتح باب التقديم في برنامج التدريب التعاوني لعام 2027م للطلاب والطالبات، بهدف تأهيل الكفاءات الوطنية وتنمية قدراتهم المعرفية والمهنية وإكسابهم الخبرة العملية.\n\nالتخصصات:\nوقاية النبات والإنتاج النباتي.\nالكيمياء والأحياء.\nالطب البيطري.\nالقانون.\nتقنية المعلومات.\nالمحاسبة.\nعلوم البيانات.\nالتصميم الجرافيكي.\nالإعلام والعلاقات العامة.\nإدارة الأعمال.\n\nالمتطلبات:\nأن يكون المتقدم سعودي الجنسية.\nألا يتجاوز العمر 26 عاماً.\nطالب بكالوريوس ومتوقع تخرجه خلال العام الدراسي 2026–2027م.\nمعدل تراكمي لا يقل عن 3.75 من 5 أو 2.75 من 4.\nإجادة اللغة الإنجليزية.\nأن يكون التدريب التعاوني متطلباً للتخرج.\nاجتياز المقابلة الشخصية.\n\nالوثائق المطلوبة:\nخطاب جامعي معتمد يوضح فترة التدريب.\nالسجل الأكاديمي.\nالسيرة الذاتية.\n\nموعد التقديم:\nمن 2 إلى 9 ديسمبر 2026م.\n\nالتقديم:\nتفاصيل الإعلان ورابط التقديم – وقاء"
+    }
+  },
+  "nobthacv1:2345": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-12T04:19:58+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "STEPS",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "ترحب شركة STEPS، المتخصصة في إدارة وتنظيم الفعاليات وتقديم الحلول في المعارض والمؤتمرات، بطلبات الانضمام إلى برنامج التدريب التعاوني، وذلك لإتاحة الفرصة للطلاب والطالبات لاكتساب الخبرة العملية وتطوير مهاراتهم المهنية من خلال العمل ضمن بيئة احترافية والمشاركة في مشاريع ومهام واقعية.\n\nالتخصصات المستهدفة:\nالمحاسبة والمالية.\nالعلاقات العامة.\nالعلوم السياسية.\nالتسويق."
+      },
+      "evidence": {
+        "company": "شركة STEPS",
+        "deadline": null,
+        "description": "ترحب شركة STEPS، المتخصصة في إدارة وتنظيم الفعاليات وتقديم الحلول في المعارض والمؤتمرات، بطلبات الانضمام إلى برنامج التدريب التعاوني، وذلك لإتاحة الفرصة للطلاب والطالبات لاكتساب الخبرة العملية وتطوير مهاراتهم المهنية من خلال العمل ضمن بيئة احترافية والمشاركة في مشاريع ومهام واقعية.\n\nالتخصصات المستهدفة:\nالمحاسبة والمالية.\nالعلاقات العامة.\nالعلوم السياسية.\nالتسويق.",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeXGB5NKxyE5GncwcDAVij9PEYX8MEz49JoSEJLG2gkN7YvJA/viewform"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSeXGB5NKxyE5GncwcDAVij9PEYX8MEz49JoSEJLG2gkN7YvJA/viewform"
+      ],
+      "message_id": 2345,
+      "permalink": "https://t.me/nobthacv1/2345",
+      "posted_at": "2026-12-05T00:14:11+00:00",
+      "text": "🎓 #التدريب_التعاوني |\n\nترحب شركة STEPS، المتخصصة في إدارة وتنظيم الفعاليات وتقديم الحلول في المعارض والمؤتمرات، بطلبات الانضمام إلى برنامج التدريب التعاوني، وذلك لإتاحة الفرصة للطلاب والطالبات لاكتساب الخبرة العملية وتطوير مهاراتهم المهنية من خلال العمل ضمن بيئة احترافية والمشاركة في مشاريع ومهام واقعية.\n\nالتخصصات المستهدفة:\nالمحاسبة والمالية.\nالعلاقات العامة.\nالعلوم السياسية.\nالتسويق.\n\nنشكر لك اهتمامك بالتدريب لدى شركة STEPS، ونقدّر رغبتك في أن تكون جزءاً من فريقنا."
     }
   },
   "nobthacv1:2351": {
