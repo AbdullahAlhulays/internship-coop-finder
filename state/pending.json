@@ -5361,6 +5361,52 @@
       "text": "رابطة الدوري السعودي للمحترفين تفتح التدريب التعاوني لطلاب وطالبات البكالوريوس بالرياض\nhttps://www.saudiemp.com/job/8287?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
     }
   },
+  "SALTRAI:6209": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-12T20:49:42+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "النهدي",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تخصص تسويق و مكافأة شهرية 4000 ريال"
+      },
+      "evidence": {
+        "company": "النهدي",
+        "deadline": null,
+        "description": "تخصص تسويق و مكافأة شهرية 4000 ريال",
+        "location": "جدة"
+      },
+      "is_opportunity": true,
+      "location": "Jeddah, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "internship_or_coop",
+      "url": "https://nktaksa.com/"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://nktaksa.com/"
+      ],
+      "message_id": 6209,
+      "permalink": "https://t.me/SALTRAI/6209",
+      "posted_at": "2026-12-11T16:45:53+00:00",
+      "text": "للي لسى مهتم بفرصة تدريب مع النهدي في جدة، تخصص تسويق و مكافأة شهرية ٤٠٠٠ ريال\n\nيسجل فالرابط وفالكم التوفيق\n\nhttps://nktaksa.com/"
+    }
+  },
   "SALTRAI:6210": {
     "decision": {
       "action": "add",
