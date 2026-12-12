@@ -5222,8 +5222,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-12T04:17:21+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-12T04:20:09+00:00",
+      "status": "sent",
+      "telegram_message_id": 737
     },
     "extracted": {
       "company": "Saudi Ground Services | الخدمات الأرضية السعودية",
@@ -5273,8 +5274,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-12T04:17:41+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-12T04:20:10+00:00",
+      "status": "sent",
+      "telegram_message_id": 738
     },
     "extracted": {
       "company": "عزم الإنجاز",
@@ -5319,8 +5321,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-12T04:18:26+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-12T04:20:10+00:00",
+      "status": "sent",
+      "telegram_message_id": 739
     },
     "extracted": {
       "company": "رابطة الدوري السعودي للمحترفين",
@@ -5366,8 +5369,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-12T04:18:50+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-12T04:20:10+00:00",
+      "status": "sent",
+      "telegram_message_id": 740
     },
     "extracted": {
       "company": "Latham & Watkins",
@@ -5411,8 +5415,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-12T04:19:43+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-12T04:20:11+00:00",
+      "status": "sent",
+      "telegram_message_id": 741
     },
     "extracted": {
       "company": "شركة النهدي الطبية",
@@ -10561,8 +10566,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-12T04:19:58+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-12T04:20:12+00:00",
+      "status": "sent",
+      "telegram_message_id": 742
     },
     "extracted": {
       "company": "STEPS",
