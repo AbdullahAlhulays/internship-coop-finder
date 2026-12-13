@@ -1730,6 +1730,14 @@ const companyRecords = [
     description: {"ar": "مسار التدريب\n*********************************\n- التدريب على برامج البدر بور للمبيعات أحد اشهر البرامج لإدارة الانشطه التجارية فى السوق السعودى .\n- التعرف على أساسيات بيع وتسويق الأنظمة البرمجية.\n- بناء خطط التسويق الرقمي .\n- الاعلان على منصات التواصل الأجتماعى .\n- مهارات التفاوض مع العملاء .\n- إعداد العروض الفنية والمالية .\n- وإدارة علاقات العملاء (CRM).", "en": "Training Programme\n*********************************\n- Training on Al-Badr Power Sales Software, one of the most popular software programmes for managing commercial activities in the Saudi market.\n- Learning the fundamentals of selling and marketing software systems.\n- Developing digital marketing plans.\n- Advertising on social media platforms.\n- Negotiation skills with clients.\n- Preparing technical and financial proposals.\n- Customer Relationship Management (CRM)."},
     requiresLetter: true,
     addedAt: "2026-12-13T03:12:52+03:00",
+  },
+  {
+    name: "National Water Company | شركة المياه الوطنية",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/",
+    deadline: "2026-12-20",
+    description: {"ar": "لطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة", "en": "For undergraduate students in Engineering, Business Administration, Information Technology and Finance\nTraining at the main centre in Riyadh and in 6 sectors across the Kingdom"},
+    addedAt: "2026-12-13T03:13:10+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

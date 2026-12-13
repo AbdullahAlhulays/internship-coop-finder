@@ -4832,54 +4832,6 @@
       "text": "🟡الفرصة رقم ٢٩٦٥\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n📢 فرص تدريب تعاوني | الترم الثاني\n\nيعلن معهد تاسيس العالي للتدريب عن فتح باب التسجيل مجددًا لبرنامج التدريب التعاوني في التخصصات التالية:\n\n• إدارة الأعمال\n• الموارد البشرية\n• الإدارة المكتبية\n• الإدارة العامة\n• إدارة المشاريع\n\n📍 الموقع: الرياض – حي العريجاء.\n\nفرصة لاكتساب الخبرة العملية وتطوير المهارات المهنية في بيئة عمل احترافية.\n\n🔗 للتقديم:\nhttps://forms.gle/mKxdH8JScLMaUrQL6\n\nنتطلع لانضمامكم إلى فريقنا!"
     }
   },
-  "SALTRAI:6191": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-09T12:56:17+00:00",
-      "status": "sent",
-      "telegram_message_id": 724
-    },
-    "extracted": {
-      "company": "National Water Company | شركة المياه الوطنية",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": "2026-12-20",
-      "deadline_raw": "20 ديسمبر",
-      "description": {
-        "ar": "لطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة"
-      },
-      "evidence": {
-        "company": "شركة المياه الوطنية",
-        "deadline": "20 ديسمبر",
-        "description": "لطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة",
-        "location": "المركز الرئيسي بالرياض"
-      },
-      "is_opportunity": true,
-      "location": "Riyadh, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "تدريب تعاوني 2027",
-      "type": "coop",
-      "url": "https://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "https://t.me/cooptraning_inksa",
-        "https://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/"
-      ],
-      "message_id": 6191,
-      "permalink": "https://t.me/SALTRAI/6191",
-      "posted_at": "2026-12-09T11:56:50+00:00",
-      "text": "🟡الفرصة رقم ٢٩٧١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n\nشركة المياه الوطنية تفتح التدريب التعاوني 2027 💧\n\nلطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة\nآخر موعد: 20 ديسمبر\n\nhttps://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/"
-    }
-  },
   "SALTRAI:6193": {
     "decision": {
       "action": "update",
