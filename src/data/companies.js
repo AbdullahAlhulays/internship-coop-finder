@@ -1721,6 +1721,15 @@ const companyRecords = [
     description: {"ar": "تعلن شركة HAKA، المتخصصة في الاستشارات الإدارية وحلول الأعمال والموارد البشرية، عن توفر فرص تدريب تعاوني للطلاب والطالبات السعوديين، بهدف اكتساب الخبرة العملية وتطوير المهارات المهنية وتطبيق المعرفة الأكاديمية في بيئة عمل احترافية.\n\nالتخصصات المطلوبة:\n• الموارد البشرية.\n• إدارة الأعمال.\n• التخصصات الإدارية وما يرتبط بها.\n\nالشروط والمتطلبات:\n• سعودي الجنسية.\n• أن يكون المتقدم طالبًا في إحدى الجامعات السعودية.\n• أن يكون التدريب التعاوني أحد متطلبات الجامعة.\n• امتلاك مهارات تواصل جيدة.\n• الرغبة في التعلم والعمل ضمن فريق.\n• يفضل إجادة استخدام برامج Microsoft Office.\n\nالمستندات المطلوبة للتقديم:\n• السيرة الذاتية.\n• الهوية الوطنية.\n• خطاب التدريب التعاوني من الجامعة.", "en": "HAKA, a company specialising in management consulting, business solutions and human resources, announces the availability of cooperative training opportunities for Saudi male and female students, with the aim of gaining practical experience, developing professional skills and applying academic knowledge in a professional work environment.\n\nRequired Disciplines:\n• Human Resources.\n• Business Administration.\n• Administrative disciplines and related fields.\n\nConditions and Requirements:\n• Saudi national.\n• The applicant must be a student at a Saudi university.\n• The cooperative training must be one of the university's requirements.\n• Possess good communication skills.\n• Willingness to learn and work as part of a team.\n• Proficiency in using Microsoft Office programmes is preferred.\n\nDocuments required for the application:\n• Curriculum Vitae.\n• National ID.\n• Cooperative training letter from the university."},
     requiresLetter: true,
     addedAt: "2026-12-13T03:12:32+03:00",
+  },
+  {
+    name: "Al-Bader Digital | البدر ديجيتال",
+    location: "Remote",
+    applicationLink: "https://forms.gle/SzRQSgoJMzkJfoFAA",
+    deadline: "2026-12-20",
+    description: {"ar": "مسار التدريب\n*********************************\n- التدريب على برامج البدر بور للمبيعات أحد اشهر البرامج لإدارة الانشطه التجارية فى السوق السعودى .\n- التعرف على أساسيات بيع وتسويق الأنظمة البرمجية.\n- بناء خطط التسويق الرقمي .\n- الاعلان على منصات التواصل الأجتماعى .\n- مهارات التفاوض مع العملاء .\n- إعداد العروض الفنية والمالية .\n- وإدارة علاقات العملاء (CRM).", "en": "Training Programme\n*********************************\n- Training on Al-Badr Power Sales Software, one of the most popular software programmes for managing commercial activities in the Saudi market.\n- Learning the fundamentals of selling and marketing software systems.\n- Developing digital marketing plans.\n- Advertising on social media platforms.\n- Negotiation skills with clients.\n- Preparing technical and financial proposals.\n- Customer Relationship Management (CRM)."},
+    requiresLetter: true,
+    addedAt: "2026-12-13T03:12:52+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
