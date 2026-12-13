@@ -5024,54 +5024,6 @@
       "text": "#وظيفة #تدريب #تدريب_تعاوني\n\nhttps://www.balaconah.com/jobs"
     }
   },
-  "SALTRAI:6203": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-12T04:20:09+00:00",
-      "status": "sent",
-      "telegram_message_id": 737
-    },
-    "extracted": {
-      "company": "Saudi Ground Services | الخدمات الأرضية السعودية",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة"
-      },
-      "evidence": {
-        "company": "الخدمات الأرضية السعودية",
-        "deadline": null,
-        "description": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة",
-        "location": "جدة"
-      },
-      "is_opportunity": true,
-      "location": "Jeddah, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "التدريب التعاوني 2027",
-      "type": "coop",
-      "url": "https://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": false,
-      "links": [
-        "https://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share",
-        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
-      ],
-      "message_id": 6203,
-      "permalink": "https://t.me/SALTRAI/6203",
-      "posted_at": "2026-12-11T16:45:52+00:00",
-      "text": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة\nhttps://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون: https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8"
-    }
-  },
   "SALTRAI:6205": {
     "decision": {
       "action": "update",
