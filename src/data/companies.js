@@ -1755,6 +1755,15 @@ const companyRecords = [
     applicationLink: "https://apply.workable.com/syarah/j/F85D285030",
     description: {"ar": "التخصصات:\nالموارد البشرية.\nإدارة الأعمال.\nالإدارة.\nأو تخصص ذو صلة.\n\nالمتطلبات:\nأن يكون المتقدم ملتحقًا حاليًا ببرنامج بكالوريوس في أحد التخصصات ذات الصلة.\nأن يكون التدريب التعاوني متطلبًا من متطلبات التخرج الجامعي.\nامتلاك مهارات قوية في التواصل والتعامل مع الآخرين.\nمهارات جيدة في التنظيم وإدارة الوقت.\nمعرفة أساسية ببرامج Microsoft Office (Word, Excel, PowerPoint).\nالاهتمام بالتفاصيل والرغبة في التعلم.\nالقدرة على العمل ضمن فريق.", "en": "Specialisations:\nHuman Resources.\nBusiness Administration.\nManagement.\nOr a related discipline.\n\nRequirements:\nThe applicant must currently be enrolled in a bachelor's degree programme in a relevant discipline.\nThe cooperative training must be a requirement for university graduation.\nPossess strong communication and interpersonal skills.\nGood organisational and time management skills.\nBasic knowledge of Microsoft Office programs (Word, Excel, PowerPoint).\nAttention to detail and a willingness to learn.\nThe ability to work as part of a team."},
     addedAt: "2026-12-13T03:13:51+03:00",
+  },
+  {
+    name: "Principal Buyer | شركة المشتري الرئيس",
+    logo: {"domain": "careers.pb.com.sa", "file": "principal-buyer.png"},
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://careers.pb.com.sa/en/job-search-results/?keyword=coop&sort=22,d&page=1",
+    description: {"ar": "تعلن شركة المشتري الرئيس (Principal Buyer) عن فتح باب التقديم في برنامج التدريب التعاوني «Future Power» التابع للشركة السعودية لشراء الطاقة (SPPC)، وذلك لإتاحة فرص تدريب عملي للطلاب والطالبات وتأهيلهم لسوق العمل في قطاع الطاقة.\n\nالتخصصات:\nإدارة الأعمال (الموارد البشرية، المشتريات، المالية أو تخصص ذو صلة).\nالقانون.\nتقنية المعلومات والأمن السيبراني.\nالهندسة.\n\nالمتطلبات:\nأن يكون المتقدم طالب بكالوريوس في السنة الأكاديمية الأخيرة.\nمعدل تراكمي لا يقل عن 2.5 من 4 أو 3.5 من 5.\nإجادة اللغتين العربية والإنجليزية.\nتقديم طلب تدريب تعاوني معتمد وساري من جهة تعليمية معتمدة.", "en": "Principal Buyer announces the opening of applications for the \"Future Power\" Cooperative Training Programme of the Saudi Power Procurement Company (SPPC), to provide practical training opportunities for male and female students and prepare them for the labour market in the energy sector.\n\nSpecialisations:\nBusiness Administration (Human Resources, Procurement, Finance or a related discipline).\nLaw.\nInformation Technology and Cybersecurity.\nEngineering.\n\nRequirements:\nThe applicant must be a bachelor's degree student in the final academic year.\nA GPA of at least 2.5 out of 4 or 3.5 out of 5.\nProficiency in both Arabic and English.\nSubmission of an approved and valid cooperative training application from an accredited educational institution."},
+    requiresLetter: true,
+    addedAt: "2026-12-13T03:14:07+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
