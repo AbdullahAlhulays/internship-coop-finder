@@ -5024,53 +5024,6 @@
       "text": "#وظيفة #تدريب #تدريب_تعاوني\n\nhttps://www.balaconah.com/jobs"
     }
   },
-  "SALTRAI:6199": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-09T12:56:22+00:00",
-      "status": "sent",
-      "telegram_message_id": 729
-    },
-    "extracted": {
-      "company": "Toyota",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": "2027-02-01",
-      "deadline_raw": "1 فبراير",
-      "description": {
-        "ar": "3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه"
-      },
-      "evidence": {
-        "company": "تويوتا",
-        "deadline": "1 فبراير",
-        "description": "3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه",
-        "location": "طوكيو"
-      },
-      "is_opportunity": true,
-      "location": "Tokyo, Japan",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "تويوتا تفتح تدريب 2027 في طوكيو",
-      "type": "coop",
-      "url": "https://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "https://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027"
-      ],
-      "message_id": 6199,
-      "permalink": "https://t.me/SALTRAI/6199",
-      "posted_at": "2026-12-09T11:58:51+00:00",
-      "text": "#تدريب_تعاوني #تدريب\n\nتويوتا تفتح تدريب 2027 في طوكيو 🇯🇵\n\n3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\n\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه\n\nقدّم قبل 1 فبراير 👇\n\nالتفاصيل والتقديم:\n\nhttps://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027"
-    }
-  },
   "SALTRAI:6203": {
     "decision": {
       "action": "add",

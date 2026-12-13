@@ -1738,6 +1738,15 @@ const companyRecords = [
     deadline: "2026-12-20",
     description: {"ar": "لطلاب البكالوريوس في الهندسة وإدارة الأعمال وتقنية المعلومات والمالية\nالتدريب في المركز الرئيسي بالرياض و6 قطاعات حول المملكة", "en": "For undergraduate students in Engineering, Business Administration, Information Technology and Finance\nTraining at the main centre in Riyadh and in 6 sectors across the Kingdom"},
     addedAt: "2026-12-13T03:13:10+03:00",
+  },
+  {
+    name: "Toyota",
+    logo: {"domain": "siham.sa", "file": "toyota.png"},
+    location: "Tokyo, Japan",
+    applicationLink: "https://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027",
+    deadline: "2027-02-01",
+    description: {"ar": "3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه", "en": "3 months at Woven by Toyota\n✈️ They cover the ticket, visa, and accommodation\n🎓 For male and female students pursuing diploma, bachelor's, master's, and doctoral degrees\nVisa requirement: It must be included in your studies (co-op or credit hours), or you must be a master's or doctoral student."},
+    addedAt: "2026-12-13T03:13:28+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
