@@ -1747,6 +1747,14 @@ const companyRecords = [
     deadline: "2027-02-01",
     description: {"ar": "3 شهور في Woven by Toyota\n✈️ التذكرة والفيزا والسكن عليهم\n🎓 لطلاب الدبلوم والبكالوريوس والماجستير والدكتوراه من الجنسين\nشرط الفيزا: يكون محسوب في دراستك (تعاوني أو ساعات)، أو تكون طالب ماجستير أو دكتوراه", "en": "3 months at Woven by Toyota\n✈️ They cover the ticket, visa, and accommodation\n🎓 For male and female students pursuing diploma, bachelor's, master's, and doctoral degrees\nVisa requirement: It must be included in your studies (co-op or credit hours), or you must be a master's or doctoral student."},
     addedAt: "2026-12-13T03:13:28+03:00",
+  },
+  {
+    name: "Syarah | شركة سيارة",
+    logo: {"domain": "apply.workable.com", "file": "syarah.jpg"},
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://apply.workable.com/syarah/j/F85D285030",
+    description: {"ar": "التخصصات:\nالموارد البشرية.\nإدارة الأعمال.\nالإدارة.\nأو تخصص ذو صلة.\n\nالمتطلبات:\nأن يكون المتقدم ملتحقًا حاليًا ببرنامج بكالوريوس في أحد التخصصات ذات الصلة.\nأن يكون التدريب التعاوني متطلبًا من متطلبات التخرج الجامعي.\nامتلاك مهارات قوية في التواصل والتعامل مع الآخرين.\nمهارات جيدة في التنظيم وإدارة الوقت.\nمعرفة أساسية ببرامج Microsoft Office (Word, Excel, PowerPoint).\nالاهتمام بالتفاصيل والرغبة في التعلم.\nالقدرة على العمل ضمن فريق.", "en": "Specialisations:\nHuman Resources.\nBusiness Administration.\nManagement.\nOr a related discipline.\n\nRequirements:\nThe applicant must currently be enrolled in a bachelor's degree programme in a relevant discipline.\nThe cooperative training must be a requirement for university graduation.\nPossess strong communication and interpersonal skills.\nGood organisational and time management skills.\nBasic knowledge of Microsoft Office programs (Word, Excel, PowerPoint).\nAttention to detail and a willingness to learn.\nThe ability to work as part of a team."},
+    addedAt: "2026-12-13T03:13:51+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
