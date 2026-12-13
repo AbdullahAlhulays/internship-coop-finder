@@ -1772,6 +1772,14 @@ const companyRecords = [
     applicationLink: "https://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share",
     description: {"ar": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة", "en": "Saudi Ground Services opens Cooperative Training 2027 in 12 specialisations at its headquarters in Jeddah"},
     addedAt: "2026-12-13T03:14:20+03:00",
+  },
+  {
+    name: "SASO",
+    applicationLink: "https://www.saso.gov.sa/ar/QualitySign/info/Pages/default.aspx?utm_source=chatgpt.com",
+    deadline: "2026-12-17",
+    description: {"ar": "تعلن عن فتح باب التسجيل في برنامج التدريب التعاوني للفصل التدريبي الثاني لعام 2026م، بهدف تمكين الطلاب والطالبات من تطبيق تخصصاتهم العلمية عملياً، وتأهيلهم لسوق العمل وإكسابهم الخبرات والمهارات اللازمة.\n\nالمتطلبات:\n- أن يكون المتقدم سعودي الجنسية.\n- أن يكون المؤهل العلمي بكالوريوس.\n- ألا يقل المعدل التراكمي عن 3.75 من 5 أو 2.8 من 4.\n- إرفاق السجل الأكاديمي.\n- إرفاق خطاب من الجهة التعليمية موجّه إلى الهيئة.\n- إكمال الساعات التدريبية المعتمدة من الجهة التعليمية والهيئة.", "en": "Registration for the Cooperative Training Programme for the second training semester of 2026 is now open. The aim is to enable students to apply their academic disciplines in practice, prepare them for the job market, and equip them with the necessary experience and skills.\n\nRequirements:\n- The applicant must be a Saudi national.\n- The academic qualification must be a Bachelor's degree.\n- The cumulative GPA must be at least 3.75 out of 5 or 2.8 out of 4.\n- Attach the academic transcript.\n- Attach a letter from the educational institution addressed to the Authority.\n- Completion of the training hours approved by the educational institution and the Authority."},
+    requiresLetter: true,
+    addedAt: "2026-12-13T03:14:35+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
