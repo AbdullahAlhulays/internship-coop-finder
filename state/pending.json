@@ -10636,7 +10636,7 @@
       "is_opportunity": true,
       "location": "Jeddah, Saudi Arabia",
       "reason_excluded": null,
-      "requires_letter": false,
+      "requires_letter": true,
       "title": "برنامج التدريب التعاوني (COOP Program)",
       "type": "coop",
       "url": "https://175102.jobs2web.com/job/Jeddah-%28Headquarter%29-COOP-Program-1-0/794146502/"
