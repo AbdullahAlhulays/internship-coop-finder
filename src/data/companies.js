@@ -165,12 +165,12 @@ const companyRecords = [
   },
   {
     logo: {"domain": "175102.jobs2web.com", "file": "sgs.jpg"},
-    description: {"ar":"التخصصات المستهدفة:\n\nإدارة الموارد البشرية\nنظم المعلومات الإدارية\nإدارة الأعمال\nالمالية\nالهندسة\nتقنية المعلومات\nالتصميم الجرافيكي والإعلان\n\nالمتطلبات:\n\nأن يكون التدريب التعاوني متطلبًا للتخرج من جامعة أو كلية معتمدة\nمعدل تراكمي لا يقل عن 2.5 من 4 أو 3.5 من 5\nإجادة اللغتين العربية والإنجليزية تحدثًا وكتابة\nمهارات ممتازة في التواصل والعمل الجماعي\nالرغبة في التعلم والتطور\n\nللتفديم_________________","en":"Targeted specializations:\n\nHuman resources management\nManagement information systems\nBusiness Administration\nFinance\nEngineering\nInformation technology\nGraphic design and advertising\n\nRequirements:\n\nCooperative training must be a requirement for graduation from an accredited university or college\nA cumulative GPA of at least 2.5 out of 4 or 3.5 out of 5\nProficiency in Arabic and English, spoken and written\nExcellent communication and teamwork skills\nDesire to learn and develop"},
+    description: {"ar": "التخصصات:\n• إدارة الموارد البشرية.\n• نظم المعلومات الإدارية.\n• علوم البيانات.\n• علوم الحاسب.\n• إدارة الأعمال.\n• الذكاء الاصطناعي.\n• المالية.\n• المحاسبة.\n• الهندسة.\n• تقنية المعلومات.\n• الأدب الإنجليزي والترجمة.\n• التصميم الجرافيكي والإعلان.\n\nالمتطلبات:\n• أن يكون التدريب التعاوني متطلبًا للتخرج من جامعة أو كلية معتمدة.\n• معدل تراكمي لا يقل عن 2.5 من 4 أو 3.5 من 5.\n• إجادة اللغتين العربية والإنجليزية تحدثًا وكتابةً.\n• امتلاك مهارات التواصل والعمل الجماعي والرغبة في التعلم والتطوير.", "en": "Specialisations:\n• Human Resources Management.\n• Management Information Systems.\n• Data Science.\n• Computer Science.\n• Business Administration.\n• Artificial Intelligence.\n• Finance.\n• Accounting.\n• Engineering.\n• Information Technology.\n• English Literature and Translation.\n• Graphic Design and Advertising.\n\nRequirements:\n• The cooperative training must be a requirement for graduation from an accredited university or college.\n• A GPA of at least 2.5 out of 4 or 3.5 out of 5.\n• Proficiency in both Arabic and English, both spoken and written.\n• Possession of communication and teamwork skills, as well as a desire to learn and develop."},
     name: "SGS | إس جي إس",
     location: "Jeddah, Saudi Arabia",
     applicationLink: "https://175102.jobs2web.com/job/Jeddah-%28Headquarter%29-COOP-Program-1-0/794146502/",
     requiresLetter: true,
-    contentUpdatedAt: "2026-12-06T00:00:00+03:00",
+    contentUpdatedAt: "2026-12-14T14:51:57+03:00",
   },
   {
     name: "Petro Rabigh | بترورابغ",
