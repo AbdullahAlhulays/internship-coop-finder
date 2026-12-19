@@ -1805,6 +1805,13 @@ const companyRecords = [
     description: {"ar": "🎓 #التدريب_التعاوني | #جدة\n\nتعلن شركة عبداللطيف جميل للسيارات عن فتح باب التقديم في برنامج التدريب التعاوني (COOP Training)، لإتاحة الفرصة للطلاب والطالبات لاكتساب الخبرة العملية في بيئة عمل احترافية.\n\nالتخصصات:\n• إدارة الأعمال.\n• الموارد البشرية.\n• الهندسة الصناعية.\n• المحاسبة.\n• المالية.\n• إدارة سلاسل الإمداد.\n• الإحصاء.\n• إدارة الفعاليات.\n• المبيعات.\n\nالمستندات المطلوبة:\n• خطاب التدريب من الجامعة.\n• السيرة الذاتية.\n\nللتقديم________________م", "en": "🎓 #Cooperative_Training | #Jeddah\n\nAbdul Latif Jameel Motors announces the opening of applications for the Cooperative Training Programme (COOP Training), providing students with the opportunity to gain practical experience in a professional work environment.\n\nSpecialisations:\n• Business Administration.\n• Human Resources.\n• Industrial Engineering.\n• Accounting.\n• Finance.\n• Supply Chain Management.\n• Statistics.\n• Event Management.\n• Sales.\n\nRequired Documents:\n• Internship letter from the university.\n• Curriculum Vitae.\n\nTo be submitted by________________M"},
     requiresLetter: true,
     addedAt: "2026-12-19T17:58:50+03:00",
+  },
+  {
+    name: "Moyasar",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://www.linkedin.com/jobs/view/4494844979/",
+    description: {"ar": "تعلن شركة ميسّر (Moyasar) عن فتح باب التقديم في برنامج التدريب التعاوني، لإتاحة الفرصة لطلاب وطالبات الجامعات لاكتساب الخبرة العملية في قطاع التقنية المالية والمدفوعات الرقمية.\n\nالتخصصات:\n• تستقبل الشركة طلبات الطلاب من مختلف التخصصات الأكاديمية.\n• يتم توجيه المتدرب إلى الإدارة المناسبة وفق تخصصه واهتماماته ومساره المهني.\n\nالمتطلبات:\n• الاهتمام بالتعلم والمبادرة.\n• القدرة على العمل ضمن فريق.\n• مهارات تواصل جيدة باللغتين العربية والإنجليزية.\n• الرغبة في تطوير المهارات المهنية والتحليلية.\n\nللتقديم_____________", "en": "Moyasar announces the opening of applications for the Cooperative Training Programme, providing university students with the opportunity to gain practical experience in the fintech and digital payments sector.\n\nSpecialisations:\n• The company accepts applications from students of various academic disciplines.\n• The trainee is assigned to the appropriate department based on their specialisation, interests and career path.\n\nRequirements:\n• Interest in learning and initiative.\n• Ability to work as part of a team.\n• Good communication skills in both Arabic and English.\n• A desire to develop professional and analytical skills.\n\nTo Apply"},
+    addedAt: "2026-12-19T17:59:15+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
