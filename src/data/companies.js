@@ -1786,6 +1786,16 @@ const companyRecords = [
     applicationLink: "http://wkf.ms/45hicwB",
     description: {"ar": "برنامج الجيل الإبداعي القادم 2027 من PCG برنامج تدريبي لطلاب التدريب التعاوني والخريجين.\n\nيحتوي على أكثر من 13 مسار منها: الذكاء الاصطناعي، الإنتاج، التصميم، كتابة المحتوى الإبداعي، الاستراتيجية، وغيرها….\n\nبتشتغل مع فرقنا على مشاريع حقيقية، وتتعلّم من مختصين كيف توظّف الذكاء الاصطناعي في شغلك", "en": "The PCG Next Generation of Innovators Programme 2027 is a training programme for cooperative training students and graduates.\n\nIt offers over 13 courses, including: Artificial Intelligence, Production, Design, Creative Content Writing, Strategy, and more...\n\nYou will work with our teams on real projects and learn from experts how to use artificial intelligence in your work."},
     addedAt: "2026-12-19T17:57:57+03:00",
+  },
+  {
+    name: "Saudi National Guard | الحرس الوطني",
+    logo: {"domain": "careers.mngha.med.sa", "file": "saudi-national-guard.png"},
+    location: "Taif, Saudi Arabia",
+    applicationLink: "https://careers.mngha.med.sa/en/saudi-arabia/jobs/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A-%D9%84%D9%84%D8%AA%D8%B1%D9%85-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%84%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A9-1100093639/",
+    deadline: "2026-12-20",
+    description: {"ar": "فرصة تدريب تعاوني لطلاب وطالبات الجامعات في الشؤون الصحية بوزارة الحرس الوطني!\n\nتعلن الشؤون الصحية بالحرس الوطني عن فتح التقديم على برنامج التدريب التعاوني للفصل الدراسي الثاني في الطائف، للتخصصات الإدارية والتقنية.\n\n🎓 شروط التقديم:\n▪️ أن يكون المتقدم سعودي الجنسية ومقبلًا على التخرج.\n▪️ معدل تراكمي لا يقل عن 2 من 4 أو ما يعادله.\n▪️ إجادة اللغة الإنجليزية واجتياز المقابلة الشخصية.\n\n📄 المستندات المطلوبة: خطاب التدريب، السيرة الذاتية، والسجل الأكاديمي.\n\n⏳ آخر موعد للتقديم: 20 ديسمبر 2026.", "en": "A cooperative training opportunity for male and female university students in Health Affairs at the Ministry of the National Guard!\n\nThe Health Affairs Department of the National Guard announces the opening of applications for the Cooperative Training Programme for the second semester in Taif, for administrative and technical specialisations.\n\n🎓 Application Requirements:\n▪️ The applicant must be a Saudi national and about to graduate.\n▪️ A cumulative GPA of at least 2 out of 4 or its equivalent.\n▪️ Proficiency in English and successful completion of the interview.\n\n📄 Required documents: Internship letter, CV, and academic transcript.\n\n⏳ Application deadline: 20 December 2026."},
+    requiresLetter: true,
+    addedAt: "2026-12-19T17:58:26+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
