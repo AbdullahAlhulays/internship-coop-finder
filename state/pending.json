@@ -6520,8 +6520,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:21:35+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:36+00:00",
+      "status": "sent",
+      "telegram_message_id": 759
     },
     "extracted": {
       "company": "معهد تاسيس العالي للتدريب",
@@ -6570,8 +6571,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:21:36+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:37+00:00",
+      "status": "sent",
+      "telegram_message_id": 760
     },
     "extracted": {
       "company": "البدر ديجيتال",
@@ -6616,8 +6618,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:22:05+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:37+00:00",
+      "status": "sent",
+      "telegram_message_id": 761
     },
     "extracted": {
       "company": "فلك القابضة",
@@ -6662,8 +6665,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:22:05+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:38+00:00",
+      "status": "sent",
+      "telegram_message_id": 762
     },
     "extracted": {
       "company": "Social Insurance Organization | المؤسسة العامة للتأمينات الاجتماعية",
@@ -6708,8 +6712,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:22:37+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:38+00:00",
+      "status": "sent",
+      "telegram_message_id": 763
     },
     "extracted": {
       "company": "تكامل ثلاثي",
@@ -6754,8 +6759,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:22:38+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:39+00:00",
+      "status": "sent",
+      "telegram_message_id": 764
     },
     "extracted": {
       "company": "Ektis | شركة استشارات سعودية متخصصة في الخدمات المالية",
@@ -6800,8 +6806,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:22:38+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:39+00:00",
+      "status": "sent",
+      "telegram_message_id": 765
     },
     "extracted": {
       "company": "Lamoda",
@@ -6846,8 +6853,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:23:18+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:40+00:00",
+      "status": "sent",
+      "telegram_message_id": 766
     },
     "extracted": {
       "company": "AtkinsRéalis",
@@ -6892,8 +6900,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:23:19+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:40+00:00",
+      "status": "sent",
+      "telegram_message_id": 767
     },
     "extracted": {
       "company": "PCG",
@@ -6938,8 +6947,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:23:33+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:41+00:00",
+      "status": "sent",
+      "telegram_message_id": 768
     },
     "extracted": {
       "company": "Saudi National Guard | الحرس الوطني",
@@ -6988,8 +6998,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:23:34+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:41+00:00",
+      "status": "sent",
+      "telegram_message_id": 769
     },
     "extracted": {
       "company": "الشركة السعودية للخدمات الأرضية",
@@ -11218,8 +11229,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:19:20+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:42+00:00",
+      "status": "sent",
+      "telegram_message_id": 770
     },
     "extracted": {
       "company": "النهدي الطبية",
@@ -11263,8 +11275,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:19:21+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:42+00:00",
+      "status": "sent",
+      "telegram_message_id": 771
     },
     "extracted": {
       "company": "الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي",
@@ -11308,8 +11321,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:19:41+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:43+00:00",
+      "status": "sent",
+      "telegram_message_id": 772
     },
     "extracted": {
       "company": "Smart Technology Solutions",
@@ -11353,8 +11367,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:19:41+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:43+00:00",
+      "status": "sent",
+      "telegram_message_id": 773
     },
     "extracted": {
       "company": "CLEAR Engineering Consultants",
@@ -11398,8 +11413,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:19:42+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:44+00:00",
+      "status": "sent",
+      "telegram_message_id": 774
     },
     "extracted": {
       "company": "Abdul Latif Jameel Cars | شركة عبداللطيف جميل للسيارات",
@@ -11443,8 +11459,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:19:43+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:44+00:00",
+      "status": "sent",
+      "telegram_message_id": 775
     },
     "extracted": {
       "company": "My Clinic | My Clinic",
@@ -11489,8 +11506,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:19:49+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:45+00:00",
+      "status": "sent",
+      "telegram_message_id": 776
     },
     "extracted": {
       "company": "Moyasar",
@@ -11534,8 +11552,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:20:29+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:45+00:00",
+      "status": "sent",
+      "telegram_message_id": 777
     },
     "extracted": {
       "company": "إمداد التابعة لشركة علم",
@@ -11579,8 +11598,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:20:29+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:46+00:00",
+      "status": "sent",
+      "telegram_message_id": 778
     },
     "extracted": {
       "company": "Innovative Solutions",
@@ -11624,8 +11644,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:20:30+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:46+00:00",
+      "status": "sent",
+      "telegram_message_id": 779
     },
     "extracted": {
       "company": "إتقان الجودة لحلول الأعمال",
@@ -11669,8 +11690,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:20:45+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:47+00:00",
+      "status": "sent",
+      "telegram_message_id": 780
     },
     "extracted": {
       "company": "SADAFC | الشركة السعودية لمنتجات الألبان والأغذية",
@@ -11714,8 +11736,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:20:48+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:47+00:00",
+      "status": "sent",
+      "telegram_message_id": 781
     },
     "extracted": {
       "company": "Ministry of National Guard | وزارة الحرس الوطني",
@@ -11759,8 +11782,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:20:56+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:48+00:00",
+      "status": "sent",
+      "telegram_message_id": 782
     },
     "extracted": {
       "company": "شركة النخبة الاستشارية",
@@ -11804,8 +11828,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:21:01+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:48+00:00",
+      "status": "sent",
+      "telegram_message_id": 783
     },
     "extracted": {
       "company": "لامودا",
@@ -11849,8 +11874,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-19T13:21:06+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-19T13:23:49+00:00",
+      "status": "sent",
+      "telegram_message_id": 784
     },
     "extracted": {
       "company": "PCG – Prime Creative Group",
