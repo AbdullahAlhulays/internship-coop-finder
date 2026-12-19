@@ -95,6 +95,10 @@ jobs:
                 echo "Provider configuration failed; preserving scan state and skipping remaining channels." >&2
                 break
               fi
+              if [ "$(jq -r '.rate_limited // false' "$summary_json")" = "true" ]; then
+                echo "Provider rate limit exhausted across retries; preserving scan state and skipping remaining channels for this hour." >&2
+                break
+              fi
             done
 
             sort -u "$CREATED_IDS_FILE" -o "$CREATED_IDS_FILE"

@@ -329,6 +329,82 @@ with tempfile.TemporaryDirectory() as tmp:
     check("both posts remain eligible after the key is fixed", load_seen(tmpp / "s.json") == {})
 
 
+print("\nrun: per-post json_validate_failed does not block subsequent posts")
+with tempfile.TemporaryDirectory() as tmp:
+    tmpp = Path(tmp)
+    companies = write_companies(tmpp)
+    model_calls = []
+    sent = []
+
+    def flaky_json_model(prompt):
+        model_calls.append(prompt)
+        if "poison post" in prompt:
+            raise ModelError(
+                "Groq returned HTTP 400 (json_validate_failed): model output did not validate as JSON.",
+                retryable=True,
+                status_code=400,
+                error_code="json_validate_failed",
+            )
+        return json.dumps(opportunity_json(company="Healthy Co"), ensure_ascii=False)
+
+    summary = run(
+        "@nobthacv1",
+        [
+            {**POST, "channel": "@nobthacv1", "message_id": 2368, "text": "poison post"},
+            {**POST, "channel": "@nobthacv1", "message_id": 2369, "text": "good post"},
+        ],
+        str(companies),
+        pending_path=str(tmpp / "p.json"), ledger_path=str(tmpp / "l.json"), seen_path=str(tmpp / "s.json"),
+        model_fn=flaky_json_model,
+        send_fn=lambda extracted, cid, post=None: sent.append(cid),
+        extraction_attempts=2,
+    )
+    check("poison post retried twice then skipped without blocking provider", not summary["provider_blocked"] and summary["failed"] == 1)
+    check("subsequent post was still extracted and sent", summary["sent"] == 1 and sent == ["nobthacv1:2369"])
+    check("only the succeeded post is marked seen", load_seen(tmpp / "s.json") == {"nobthacv1": [2369]})
+
+
+print("\nrun: repeated 429 exhaustion trips rate-limit circuit breaker while preserving earlier progress")
+with tempfile.TemporaryDirectory() as tmp:
+    tmpp = Path(tmp)
+    companies = write_companies(tmpp)
+    model_calls = []
+    sent = []
+
+    def rate_limited_after_first(prompt):
+        model_calls.append(prompt)
+        if "first post" in prompt:
+            return json.dumps(opportunity_json(company="First Co"), ensure_ascii=False)
+        raise ModelError(
+            "Rate limit hit.",
+            retry_after_seconds=10,
+            retryable=True,
+            status_code=429,
+            error_code="rate_limit_exceeded",
+        )
+
+    posts = [
+        {**POST, "message_id": 1, "text": "first post"},
+        {**POST, "message_id": 2, "text": "second post"},
+        {**POST, "message_id": 3, "text": "third post"},
+        {**POST, "message_id": 4, "text": "fourth post"},
+    ]
+    summary = run(
+        "@SALTRAI",
+        posts,
+        str(companies),
+        pending_path=str(tmpp / "p.json"), ledger_path=str(tmpp / "l.json"), seen_path=str(tmpp / "s.json"),
+        model_fn=rate_limited_after_first,
+        send_fn=lambda extracted, cid, post=None: sent.append(cid),
+        extraction_attempts=2,
+        max_consecutive_rate_limit_failures=2,
+    )
+    check("first post still succeeded and was sent", summary["sent"] == 1 and sent == ["SALTRAI:1"])
+    check("circuit breaker tripped after 2 consecutive 429 failures", summary["rate_limited"] and not summary["provider_blocked"])
+    check("fourth post was never attempted after circuit breaker tripped", len(model_calls) == 1 + 2 + 2)
+    check("first post is marked seen while rate-limited posts stay unseen", load_seen(tmpp / "s.json") == {"SALTRAI": [1]})
+
+
 print("\nrun: consistently missing an essential company field is handled once, not retried forever")
 with tempfile.TemporaryDirectory() as tmp:
     tmpp = Path(tmp)

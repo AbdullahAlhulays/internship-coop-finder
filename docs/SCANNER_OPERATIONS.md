@@ -27,3 +27,16 @@ All 12 existing Python test scripts passed with credentials removed and socket n
 The SEO checker still fails first at `/companies/kapsarc`. A read-only inventory found 31 publishable company slugs without an English sourced overview; this is broader than one missing description. Do not invent company facts, remove assertions or hide failing status to claim a green check. Source and review the missing localized content, then rerun build and SEO validation.
 
 The code and provider settings were not changed during this final presentation review. A bounded error-classification patch, provider-budget review and a deliberately controlled live validation remain separate operational work. No scanner, approval dispatch, provider request, Telegram message or production configuration change was performed by this recheck.
+
+## Remediation — December 19, 2026
+
+Inspected failing scheduled runs through [50453897965](https://github.com/AbdullahAlhulays/internship-coop-finder/actions/runs/50453897965) (`0867aae`) and live channel feeds (`SALTRAI`, `nobthacv1`, `cooptraning_inksa`):
+
+- Every hourly run since December 13/14 aborted in ~5 seconds on the first unseen post (`nobthacv1:2368`, a ~1,900-character multi-track Arabic post).
+- On `openai/gpt-oss-20b`, duplicating the full post body into both `description` and `evidence.description` alongside default `reasoning_effort` (`medium`) and no explicit `max_completion_tokens` triggered Groq HTTP 400 `json_validate_failed`.
+- Because `agent/extract.py` marked HTTP 400 non-retryable, `agent/run.py` flagged `provider_blocked=true` and aborted the rest of `nobthacv1` (`2369`–`2387`) and skipped `cooptraning_inksa` (`4680`–`4699`) on every run, creating a head-of-line freeze.
+
+Implemented fixes:
+- `agent/extract.py`: classify HTTP 400 `json_validate_failed` as a retryable per-post error with sanitized messaging; guard against empty/malformed 200 payloads; parse `Retry-After` text fallback from 429 JSON error bodies; set `max_completion_tokens=4096` and `reasoning_effort="low"` for `openai/gpt-oss-*` models; remove `evidence.description` from `SYSTEM_PROMPT` to stop doubling output tokens on long Arabic posts.
+- `agent/run.py` & `.github/workflows/scan-opportunities.yml`: add a consecutive 429 exhaustion circuit breaker (`rate_limited`) so sustained rate limits pause remaining channels while still committing and delivering cards extracted earlier in the run.
+- `agent/test_extract.py` & `agent/test_run.py`: added offline test coverage; all 12 Python test suites pass.

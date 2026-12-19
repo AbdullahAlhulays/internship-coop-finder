@@ -55,7 +55,7 @@ def check(label: str, condition: bool) -> None:
     results.append(condition)
 
 
-print("provider errors: invalid credentials are permanent, rate limits are retryable")
+print("provider errors: invalid credentials are permanent, rate limits and json_validate_failed are retryable")
 with patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}):
     with patch.object(extract_module.requests, "post", return_value=SimpleNamespace(status_code=401)):
         try:
@@ -68,7 +68,95 @@ with patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}):
             extract_module.call_model("test")
             check("429 raises a model error", False)
         except ModelError as exc:
-            check("429 keeps the provider retry delay", exc.retryable and exc.retry_after_seconds == 4)
+            check("429 keeps the provider retry delay", exc.retryable and exc.retry_after_seconds == 4 and exc.status_code == 429)
+
+    body_429 = SimpleNamespace(
+        status_code=429,
+        headers={},
+        ok=False,
+        json=lambda: {"error": {"code": "rate_limit_exceeded", "message": "Rate limit reached. Please try again in 1m5.5s."}},
+    )
+    with patch.object(extract_module.requests, "post", return_value=body_429):
+        try:
+            extract_module.call_model("test")
+            check("429 without header still raises a model error", False)
+        except ModelError as exc:
+            check("429 falls back to parsing retry delay from error message", exc.retryable and exc.retry_after_seconds == 65.5)
+
+    json_validate_400 = SimpleNamespace(
+        status_code=400,
+        ok=False,
+        text='{"error":{"code":"json_validate_failed","failed_generation":"SECRET_POST_LEAK"}}',
+        json=lambda: {
+            "error": {
+                "code": "json_validate_failed",
+                "message": "Failed to generate JSON.",
+                "failed_generation": "SECRET_POST_LEAK",
+            }
+        },
+    )
+    with patch.object(extract_module.requests, "post", return_value=json_validate_400):
+        try:
+            extract_module.call_model("test")
+            check("400 json_validate_failed raises a model error", False)
+        except ModelError as exc:
+            check(
+                "400 json_validate_failed is retryable and sanitized",
+                exc.retryable
+                and exc.status_code == 400
+                and exc.error_code == "json_validate_failed"
+                and "SECRET_POST_LEAK" not in str(exc),
+            )
+
+    other_400 = SimpleNamespace(
+        status_code=400,
+        ok=False,
+        text='{"error":{"code":"invalid_api_request","message":"bad param"}}',
+        json=lambda: {"error": {"code": "invalid_api_request", "message": "bad param"}},
+    )
+    with patch.object(extract_module.requests, "post", return_value=other_400):
+        try:
+            extract_module.call_model("test")
+            check("other 400 raises a model error", False)
+        except ModelError as exc:
+            check("other 400 remains non-retryable", not exc.retryable and exc.error_code == "invalid_api_request")
+
+    empty_content_200 = SimpleNamespace(
+        status_code=200,
+        ok=True,
+        json=lambda: {"choices": [{"message": {"content": None}}]},
+    )
+    with patch.object(extract_module.requests, "post", return_value=empty_content_200):
+        try:
+            extract_module.call_model("test")
+            check("empty 200 content raises retryable ModelError", False)
+        except ModelError as exc:
+            check("empty 200 content becomes a retryable ModelError", exc.retryable)
+
+    captured_payloads = []
+    ok_200 = SimpleNamespace(
+        status_code=200,
+        ok=True,
+        json=lambda: {"choices": [{"message": {"content": "{}"}}]},
+    )
+    def capture_post(_url, **kwargs):
+        captured_payloads.append(kwargs["json"])
+        return ok_200
+
+    with patch.object(extract_module.requests, "post", side_effect=capture_post):
+        with patch.object(extract_module, "DEFAULT_MODEL", "openai/gpt-oss-20b"):
+            extract_module.call_model("test")
+        with patch.object(extract_module, "DEFAULT_MODEL", "llama-3.3-70b-versatile"):
+            extract_module.call_model("test")
+    check(
+        "gpt-oss requests set max_completion_tokens and low reasoning_effort",
+        captured_payloads[0]["max_completion_tokens"] >= 2048
+        and captured_payloads[0].get("reasoning_effort") == "low",
+    )
+    check(
+        "non-gpt-oss models omit reasoning_effort",
+        "reasoning_effort" not in captured_payloads[1],
+    )
 
 
 print("description contract — extraction returns source text in one language only")
@@ -76,6 +164,11 @@ check(
     "prompt reserves translation for the approval stage",
     "Return only ONE language" in extract_module.SYSTEM_PROMPT
     and "do not translate the missing" in extract_module.SYSTEM_PROMPT,
+)
+check(
+    "prompt does not duplicate full descriptions inside evidence",
+    '"description": string or null}\n' not in extract_module.SYSTEM_PROMPT
+    and "do not repeat description inside evidence" in extract_module.SYSTEM_PROMPT,
 )
 
 

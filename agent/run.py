@@ -39,10 +39,17 @@ use_utf8_stdout()
 
 FETCH_TIMEOUT = 60
 MAX_PROVIDER_RETRY_DELAY_SECONDS = 60
+MAX_CONSECUTIVE_RATE_LIMIT_FAILURES = 2
 
 
 class RunError(RuntimeError):
     ...
+
+
+def is_rate_limit_error(exc: Exception) -> bool:
+    return isinstance(exc, ModelError) and (
+        exc.status_code == 429 or exc.error_code == "rate_limit_exceeded"
+    )
 
 
 def retry_delay_seconds(exc: Exception, extraction_attempt: int) -> float:
@@ -126,6 +133,7 @@ def run(
     mark_delivery_fn=mark_delivery_sent,
     defer_send: bool = False,
     extraction_attempts: int = 3,
+    max_consecutive_rate_limit_failures: int = MAX_CONSECUTIVE_RATE_LIMIT_FAILURES,
 ) -> dict:
     existing = read_companies(companies_path)
     ledger = load_ledger(ledger_path)
@@ -134,11 +142,15 @@ def run(
 
     if extraction_attempts < 1:
         raise ValueError("extraction_attempts must be at least 1")
+    if max_consecutive_rate_limit_failures < 1:
+        raise ValueError("max_consecutive_rate_limit_failures must be at least 1")
 
     summary = {"read": len(posts), "skipped_seen": 0, "skipped_no_link": 0, "not_opportunity": 0,
                "unpublishable": 0, "duplicate": 0, "failed": 0,
-               "queued": 0, "sent": 0, "candidate_ids": [], "provider_blocked": False}
+               "queued": 0, "sent": 0, "candidate_ids": [], "provider_blocked": False,
+               "rate_limited": False}
     processed_ids: list[int] = []
+    consecutive_rate_limit_failures = 0
 
     for post in posts:
         message_id = post.get("message_id")
@@ -206,13 +218,27 @@ def run(
                 print(f"  [skip]    {candidate_id}: consistently unpublishable; marked handled")
                 summary["unpublishable"] += 1
                 processed_ids.append(message_id)
+                consecutive_rate_limit_failures = 0
                 continue
 
             summary["failed"] += 1
+            if extraction_errors and all(is_rate_limit_error(exc) for exc in extraction_errors):
+                consecutive_rate_limit_failures += 1
+                if consecutive_rate_limit_failures >= max_consecutive_rate_limit_failures:
+                    print(
+                        f"  [rate-limit] {candidate_id}: {consecutive_rate_limit_failures} consecutive "
+                        "post(s) exhausted retries due to Groq 429; pausing this scan to preserve progress"
+                    )
+                    summary["rate_limited"] = True
+                    break
+            else:
+                consecutive_rate_limit_failures = 0
             # Do NOT mark provider failures or malformed model replies as
             # seen. A later hourly run must retry transient failures rather
             # than silently discard a real opportunity forever.
             continue
+
+        consecutive_rate_limit_failures = 0
 
         if not extracted.is_opportunity:
             print(f"  [not an opportunity] {candidate_id}: {extracted.reason_excluded}")

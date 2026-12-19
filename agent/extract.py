@@ -58,7 +58,56 @@ CATALOG_URL = "https://api.groq.com/openai/v1/models"
 # openai/gpt-oss-20b supports the JSON response mode used by the extractor.
 # If it stops working, run: python extract.py --list-models
 DEFAULT_MODEL = os.environ.get("EXTRACT_MODEL", "openai/gpt-oss-20b")
+DEFAULT_MAX_COMPLETION_TOKENS = int(os.environ.get("EXTRACT_MAX_COMPLETION_TOKENS", "4096"))
+DEFAULT_REASONING_EFFORT = os.environ.get("EXTRACT_REASONING_EFFORT", "low").strip()
 REQUEST_TIMEOUT = 30
+RETRY_AFTER_TEXT_RE = re.compile(
+    r"try again in\s+(?:(?P<minutes>\d+)m)?(?P<seconds>\d+(?:\.\d+)?)s",
+    re.IGNORECASE,
+)
+
+
+def _supports_reasoning_effort(model: str) -> bool:
+    return model.startswith("openai/gpt-oss-")
+
+
+def _extract_error_info(response: Any) -> tuple[str | None, str | None]:
+    """Return (error_code, error_message) from a Groq JSON error body."""
+    json_fn = getattr(response, "json", None)
+    if not callable(json_fn):
+        return None, None
+    try:
+        payload = json_fn()
+    except ValueError:
+        return None, None
+    if not isinstance(payload, dict):
+        return None, None
+    error = payload.get("error")
+    if not isinstance(error, dict):
+        return None, None
+    code = error.get("code")
+    message = error.get("message")
+    return (
+        code if isinstance(code, str) and code else None,
+        message if isinstance(message, str) and message else None,
+    )
+
+
+def _parse_retry_after(response: Any, error_message: str | None = None) -> float | None:
+    headers = getattr(response, "headers", None) or {}
+    try:
+        retry_after = float(headers.get("retry-after", ""))
+        if retry_after >= 0:
+            return retry_after
+    except (TypeError, ValueError):
+        pass
+    if error_message:
+        match = RETRY_AFTER_TEXT_RE.search(error_message)
+        if match:
+            minutes = int(match.group("minutes") or 0)
+            seconds = float(match.group("seconds"))
+            return minutes * 60 + seconds
+    return None
 
 
 class ModelError(RuntimeError):
@@ -67,10 +116,15 @@ class ModelError(RuntimeError):
     def __init__(
         self, message: str, retry_after_seconds: float | None = None,
         retryable: bool = True,
+        *,
+        status_code: int | None = None,
+        error_code: str | None = None,
     ):
         super().__init__(message)
         self.retry_after_seconds = retry_after_seconds
         self.retryable = retryable
+        self.status_code = status_code
+        self.error_code = error_code
 
 
 def _auth_headers() -> dict:
@@ -92,19 +146,24 @@ def call_model(prompt: str, *, system_prompt: str | None = None) -> str:
     providers again later means rewriting this one function and
     list_models() below, nothing else.
     """
+    body: dict[str, Any] = {
+        "model": DEFAULT_MODEL,
+        "temperature": 0,
+        "max_completion_tokens": DEFAULT_MAX_COMPLETION_TOKENS,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": system_prompt or SYSTEM_PROMPT},
+            {"role": "user", "content": prompt},
+        ],
+    }
+    if _supports_reasoning_effort(DEFAULT_MODEL) and DEFAULT_REASONING_EFFORT:
+        body["reasoning_effort"] = DEFAULT_REASONING_EFFORT
+
     try:
         response = requests.post(
             CHAT_URL,
             headers=_auth_headers(),
-            json={
-                "model": DEFAULT_MODEL,
-                "temperature": 0,
-                "response_format": {"type": "json_object"},
-                "messages": [
-                    {"role": "system", "content": system_prompt or SYSTEM_PROMPT},
-                    {"role": "user", "content": prompt},
-                ],
-            },
+            json=body,
             timeout=REQUEST_TIMEOUT,
         )
     except requests.RequestException as exc:
@@ -114,22 +173,25 @@ def call_model(prompt: str, *, system_prompt: str | None = None) -> str:
         raise ModelError(
             "Groq rejected GROQ_API_KEY (HTTP 401). Replace the repository secret with a valid key.",
             retryable=False,
+            status_code=401,
         )
     if response.status_code == 403:
-        raise ModelError("Groq denied access (HTTP 403). Check the API key and account permissions.", retryable=False)
+        raise ModelError(
+            "Groq denied access (HTTP 403). Check the API key and account permissions.",
+            retryable=False,
+            status_code=403,
+        )
     if response.status_code == 429:
-        retry_after = None
-        try:
-            retry_after = float(response.headers.get("retry-after", ""))
-            if retry_after < 0:
-                retry_after = None
-        except (TypeError, ValueError):
-            retry_after = None
+        error_code, error_message = _extract_error_info(response)
+        retry_after = _parse_retry_after(response, error_message)
         delay_text = f" Retry after {retry_after:g} seconds." if retry_after is not None else ""
         raise ModelError(
             "Rate limit hit. Groq's free tier is generous but not infinite."
             f"{delay_text}",
             retry_after_seconds=retry_after,
+            retryable=True,
+            status_code=429,
+            error_code=error_code or "rate_limit_exceeded",
         )
     if response.status_code in (404, 410):
         raise ModelError(
@@ -138,15 +200,41 @@ def call_model(prompt: str, *, system_prompt: str | None = None) -> str:
             "    python extract.py --list-models\n"
             'Then: $env:EXTRACT_MODEL = "the-id-you-found"',
             retryable=False,
+            status_code=response.status_code,
         )
     if not response.ok:
+        error_code, _ = _extract_error_info(response)
+        if response.status_code == 400 and error_code == "json_validate_failed":
+            raise ModelError(
+                "Groq returned HTTP 400 (json_validate_failed): model output did not validate as JSON.",
+                retryable=True,
+                status_code=400,
+                error_code="json_validate_failed",
+            )
+        detail = f" ({error_code})" if error_code else f": {getattr(response, 'text', '')[:300]}"
         raise ModelError(
-            f"Groq returned HTTP {response.status_code}: {response.text[:300]}",
+            f"Groq returned HTTP {response.status_code}{detail}",
             retryable=response.status_code >= 500 or response.status_code == 408,
+            status_code=response.status_code,
+            error_code=error_code,
         )
 
-    data = response.json()
-    return data["choices"][0]["message"]["content"]
+    try:
+        data = response.json()
+        content = data["choices"][0]["message"]["content"]
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise ModelError(
+            f"Groq returned an unexpected response payload ({type(exc).__name__}).",
+            retryable=True,
+            status_code=response.status_code,
+        ) from exc
+    if not isinstance(content, str) or not content.strip():
+        raise ModelError(
+            "Groq returned empty message content.",
+            retryable=True,
+            status_code=response.status_code,
+        )
+    return content
 
 
 def list_models() -> None:
@@ -204,7 +292,7 @@ Return ONLY a single JSON object, no other text, matching this shape:
   "deadline_raw": string or null,
   "location": string or null,
   "confidence": number,
-  "evidence": {"company": string or null, "deadline": string or null, "location": string or null, "description": string or null}
+  "evidence": {"company": string or null, "deadline": string or null, "location": string or null}
 }
 
 Rules, in order of importance:
@@ -319,8 +407,9 @@ Rules, in order of importance:
    everywhere, including inside deadline_raw.
 
 12. confidence is your own estimate, 0 to 1, of how complete and
-   certain the extracted fields are. evidence holds the exact
-   substring each field came from, or null if the field is null.
+   certain the extracted fields are. evidence holds the exact short
+   substring each of company, deadline, and location came from, or null
+   if that field is null (do not repeat description inside evidence).
 
 Output valid JSON only. No markdown fences, no commentary."""
 
