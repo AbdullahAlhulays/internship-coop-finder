@@ -6892,53 +6892,6 @@
       "text": "🟡الفرصة رقم ٢٩٨٠\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nتعلن شركة AtkinsRéalis عن فرصة تدريب تعاوني لطلاب وطالبات الجامعات السعودية، للعمل ضمن فريق مشروع حديقة الملك سلمان واكتساب خبرة عملية في بيئة عمل احترافية.\n\nالتخصصات المطلوبة:\n\nالهندسة المدنية والميكانيكية والإنشائية.\nالهندسة المعمارية.\nتقنية المعلومات.\nالمالية.\nإدارة الأعمال.\n\nتفاصيل الفرصة:\n\nمكان التدريب: الرياض.\nمدة التدريب: شهران، من يناير إلى فبراير 2027.\nالمكافأة: 3,500 ريال شهرياً.\nالمعدل المطلوب: 3.75 من 5 أو 2.75 من 4.\nيشترط أن يكون المتقدم سعودي الجنسية، وأن يدرس أو يكون حديث التخرج من جامعة مقرها الرياض.\n\nرابط التقديم:\n\nhttps://careers.atkinsrealis.com/en/jobs/intern-r-172401"
     }
   },
-  "cooptraning_inksa:4697": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-19T13:23:40+00:00",
-      "status": "sent",
-      "telegram_message_id": 767
-    },
-    "extracted": {
-      "company": "PCG",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "برنامج الجيل الإبداعي القادم 2027 من PCG برنامج تدريبي لطلاب التدريب التعاوني والخريجين.\n\nيحتوي على أكثر من 13 مسار منها: الذكاء الاصطناعي، الإنتاج، التصميم، كتابة المحتوى الإبداعي، الاستراتيجية، وغيرها….\n\nبتشتغل مع فرقنا على مشاريع حقيقية، وتتعلّم من مختصين كيف توظّف الذكاء الاصطناعي في شغلك"
-      },
-      "evidence": {
-        "company": "PCG",
-        "deadline": null,
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "برنامج الجيل الإبداعي القادم 2027",
-      "type": "coop",
-      "url": "http://wkf.ms/45hicwB"
-    },
-    "post": {
-      "channel": "cooptraning_inksa",
-      "has_media": true,
-      "links": [
-        "https://t.me/cooptraning_inksa",
-        "http://wkf.ms/45hicwB"
-      ],
-      "message_id": 4697,
-      "permalink": "https://t.me/cooptraning_inksa/4697",
-      "posted_at": "2026-12-15T15:05:30+00:00",
-      "text": "🟡الفرصة رقم ٢٩٨٢\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nطموحك يستاهل أحد يؤمن فيه…، وPCG تفتح لك الباب.\n\nبرنامج الجيل الإبداعي القادم 2027 من PCG برنامج تدريبي لطلاب التدريب التعاوني والخريجين.\n\nيحتوي على أكثر من 13 مسار منها: الذكاء الاصطناعي، الإنتاج، التصميم، كتابة المحتوى الإبداعي، الاستراتيجية، وغيرها….\n\nبتشتغل مع فرقنا على مشاريع حقيقية، وتتعلّم من مختصين كيف توظّف الذكاء الاصطناعي في شغلك\n\nجاهز تبدأ ؟ سجّل من هنا:\n⁦ wkf.ms/45hicwB⁩"
-    }
-  },
   "cooptraning_inksa:4698": {
     "decision": {
       "action": "add",

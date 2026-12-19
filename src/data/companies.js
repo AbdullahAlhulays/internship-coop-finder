@@ -1780,6 +1780,12 @@ const companyRecords = [
     description: {"ar": "تعلن عن فتح باب التسجيل في برنامج التدريب التعاوني للفصل التدريبي الثاني لعام 2026م، بهدف تمكين الطلاب والطالبات من تطبيق تخصصاتهم العلمية عملياً، وتأهيلهم لسوق العمل وإكسابهم الخبرات والمهارات اللازمة.\n\nالمتطلبات:\n- أن يكون المتقدم سعودي الجنسية.\n- أن يكون المؤهل العلمي بكالوريوس.\n- ألا يقل المعدل التراكمي عن 3.75 من 5 أو 2.8 من 4.\n- إرفاق السجل الأكاديمي.\n- إرفاق خطاب من الجهة التعليمية موجّه إلى الهيئة.\n- إكمال الساعات التدريبية المعتمدة من الجهة التعليمية والهيئة.", "en": "Registration for the Cooperative Training Programme for the second training semester of 2026 is now open. The aim is to enable students to apply their academic disciplines in practice, prepare them for the job market, and equip them with the necessary experience and skills.\n\nRequirements:\n- The applicant must be a Saudi national.\n- The academic qualification must be a Bachelor's degree.\n- The cumulative GPA must be at least 3.75 out of 5 or 2.8 out of 4.\n- Attach the academic transcript.\n- Attach a letter from the educational institution addressed to the Authority.\n- Completion of the training hours approved by the educational institution and the Authority."},
     requiresLetter: true,
     addedAt: "2026-12-13T03:14:35+03:00",
+  },
+  {
+    name: "PCG",
+    applicationLink: "http://wkf.ms/45hicwB",
+    description: {"ar": "برنامج الجيل الإبداعي القادم 2027 من PCG برنامج تدريبي لطلاب التدريب التعاوني والخريجين.\n\nيحتوي على أكثر من 13 مسار منها: الذكاء الاصطناعي، الإنتاج، التصميم، كتابة المحتوى الإبداعي، الاستراتيجية، وغيرها….\n\nبتشتغل مع فرقنا على مشاريع حقيقية، وتتعلّم من مختصين كيف توظّف الذكاء الاصطناعي في شغلك", "en": "The PCG Next Generation of Innovators Programme 2027 is a training programme for cooperative training students and graduates.\n\nIt offers over 13 courses, including: Artificial Intelligence, Production, Design, Creative Content Writing, Strategy, and more...\n\nYou will work with our teams on real projects and learn from experts how to use artificial intelligence in your work."},
+    addedAt: "2026-12-19T17:57:57+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
