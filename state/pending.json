@@ -11311,53 +11311,6 @@
       "text": "🎓 #التدريب_التعاوني | #الرياض\n\nتعلن شركة CLEAR Engineering Consultants عن فتح باب التقديم على فرصة تدريب تعاوني في مجال الموارد البشرية (Human Resources Trainee).\n\nالتخصصات:\n• الموارد البشرية.\n• إدارة الأعمال.\n• أو تخصص ذو صلة.\n\nالمتطلبات:\n• أن يكون المتقدم طالب بكالوريوس في الموارد البشرية أو إدارة الأعمال أو تخصص ذي صلة.\n• أن يكون مؤهلًا للتدريب التعاوني.\n• إجادة اللغتين العربية والإنجليزية.\n• إجادة استخدام برامج Microsoft Office.\n• امتلاك مهارات التواصل والتنظيم.\n• الاهتمام بالتفاصيل والمحافظة على سرية المعلومات.\n• الرغبة في التعلم والتطوير المهني.\n\nالتقديم_____________"
     }
   },
-  "nobthacv1:2373": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-19T13:23:44+00:00",
-      "status": "sent",
-      "telegram_message_id": 775
-    },
-    "extracted": {
-      "company": "My Clinic | My Clinic",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "🎓 #التدريب_التعاوني | #جدة | #الرياض\n\nتعلن مجموعة My Clinic عن توفر فرص تدريب تعاوني لطلاب وطالبات الجامعات، بهدف اكتساب الخبرة العملية وتطوير المهارات المهنية في قطاع الرعاية الصحية.\n\nالتخصصات:\n• الهندسة الصناعية.\n• نظم المعلومات الإدارية (MIS).\n• إدارة الأعمال أو تخصص ذو صلة.\n\nالمتطلبات:\n• أن يكون المتقدم سعودي الجنسية.\n• ألا يكون على رأس العمل.\n• إجادة اللغة الإنجليزية.\n• إجادة استخدام برامج Microsoft Office.\n\nتقديم جدة__________\n\nتقديم الرياض_________"
-      },
-      "evidence": {
-        "company": "My Clinic",
-        "deadline": null,
-        "location": "#جدة"
-      },
-      "is_opportunity": true,
-      "location": "Jeddah, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": null,
-      "type": "coop",
-      "url": "https://www.linkedin.com/jobs/view/4498084969/"
-    },
-    "post": {
-      "channel": "nobthacv1",
-      "has_media": false,
-      "links": [
-        "https://www.linkedin.com/jobs/view/4498084969/",
-        "https://www.linkedin.com/jobs/view/4498409001/"
-      ],
-      "message_id": 2373,
-      "permalink": "https://t.me/nobthacv1/2373",
-      "posted_at": "2026-12-14T05:52:12+00:00",
-      "text": "🎓 #التدريب_التعاوني | #جدة | #الرياض\n\nتعلن مجموعة My Clinic عن توفر فرص تدريب تعاوني لطلاب وطالبات الجامعات، بهدف اكتساب الخبرة العملية وتطوير المهارات المهنية في قطاع الرعاية الصحية.\n\nالتخصصات:\n• الهندسة الصناعية.\n• نظم المعلومات الإدارية (MIS).\n• إدارة الأعمال أو تخصص ذو صلة.\n\nالمتطلبات:\n• أن يكون المتقدم سعودي الجنسية.\n• ألا يكون على رأس العمل.\n• إجادة اللغة الإنجليزية.\n• إجادة استخدام برامج Microsoft Office.\n\nتقديم جدة__________\n\nتقديم الرياض_________"
-    }
-  },
   "nobthacv1:2376": {
     "decision": {
       "action": "add",
