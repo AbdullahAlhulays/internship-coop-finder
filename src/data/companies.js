@@ -1796,6 +1796,15 @@ const companyRecords = [
     description: {"ar": "فرصة تدريب تعاوني لطلاب وطالبات الجامعات في الشؤون الصحية بوزارة الحرس الوطني!\n\nتعلن الشؤون الصحية بالحرس الوطني عن فتح التقديم على برنامج التدريب التعاوني للفصل الدراسي الثاني في الطائف، للتخصصات الإدارية والتقنية.\n\n🎓 شروط التقديم:\n▪️ أن يكون المتقدم سعودي الجنسية ومقبلًا على التخرج.\n▪️ معدل تراكمي لا يقل عن 2 من 4 أو ما يعادله.\n▪️ إجادة اللغة الإنجليزية واجتياز المقابلة الشخصية.\n\n📄 المستندات المطلوبة: خطاب التدريب، السيرة الذاتية، والسجل الأكاديمي.\n\n⏳ آخر موعد للتقديم: 20 ديسمبر 2026.", "en": "A cooperative training opportunity for male and female university students in Health Affairs at the Ministry of the National Guard!\n\nThe Health Affairs Department of the National Guard announces the opening of applications for the Cooperative Training Programme for the second semester in Taif, for administrative and technical specialisations.\n\n🎓 Application Requirements:\n▪️ The applicant must be a Saudi national and about to graduate.\n▪️ A cumulative GPA of at least 2 out of 4 or its equivalent.\n▪️ Proficiency in English and successful completion of the interview.\n\n📄 Required documents: Internship letter, CV, and academic transcript.\n\n⏳ Application deadline: 20 December 2026."},
     requiresLetter: true,
     addedAt: "2026-12-19T17:58:26+03:00",
+  },
+  {
+    name: "Abdul Latif Jameel Cars | شركة عبداللطيف جميل للسيارات",
+    logo: {"domain": "careers.alj.com", "file": "abdul-latif-jameel-cars.png"},
+    location: "Jeddah, Saudi Arabia",
+    applicationLink: "https://careers.alj.com/Mobility/job/Jeddah-COOP-Jeddah/1368575523/",
+    description: {"ar": "🎓 #التدريب_التعاوني | #جدة\n\nتعلن شركة عبداللطيف جميل للسيارات عن فتح باب التقديم في برنامج التدريب التعاوني (COOP Training)، لإتاحة الفرصة للطلاب والطالبات لاكتساب الخبرة العملية في بيئة عمل احترافية.\n\nالتخصصات:\n• إدارة الأعمال.\n• الموارد البشرية.\n• الهندسة الصناعية.\n• المحاسبة.\n• المالية.\n• إدارة سلاسل الإمداد.\n• الإحصاء.\n• إدارة الفعاليات.\n• المبيعات.\n\nالمستندات المطلوبة:\n• خطاب التدريب من الجامعة.\n• السيرة الذاتية.\n\nللتقديم________________م", "en": "🎓 #Cooperative_Training | #Jeddah\n\nAbdul Latif Jameel Motors announces the opening of applications for the Cooperative Training Programme (COOP Training), providing students with the opportunity to gain practical experience in a professional work environment.\n\nSpecialisations:\n• Business Administration.\n• Human Resources.\n• Industrial Engineering.\n• Accounting.\n• Finance.\n• Supply Chain Management.\n• Statistics.\n• Event Management.\n• Sales.\n\nRequired Documents:\n• Internship letter from the university.\n• Curriculum Vitae.\n\nTo be submitted by________________M"},
+    requiresLetter: true,
+    addedAt: "2026-12-19T17:58:50+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
