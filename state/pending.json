@@ -11935,8 +11935,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-20T13:28:35+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-20T13:28:38+00:00",
+      "status": "sent",
+      "telegram_message_id": 800
     },
     "extracted": {
       "company": "Derayah Financial | دراية المالية",
