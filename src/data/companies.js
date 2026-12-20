@@ -1144,10 +1144,12 @@ const companyRecords = [
     addedAt: "2026-11-04T01:23:36+03:00",
   },
   {
+    contentUpdatedAt: "2026-12-20T22:24:01+03:00",
+    location: "Riyadh, Saudi Arabia",
     name: "INVENU",
-    logo: {"domain": "invenu.com", "file": "invenu.png"},
+    logo: {"domain": "invenu-hr.com", "file": "invenu.png"},
     applicationLink: "https://invenu-hr.com/j/n58s2qkn",
-    description: {"ar": "المسارات المتاحة\nالتسويق\nالتصميم الجرافيكي\nالموارد البشرية\nتطوير الأعمال\nكتابة المحتوى\n\nماذا تتوقع من التدريب معنا؟ العمل على مشاريع فعلية، إرشاد وتوجيه من خبراء، وبيئة عمل احترافية تدعم الابتكار", "en": "Available Routes\nMarketing\nGraphic Design\nHuman Resources\nBusiness Development\nContent Writing\n\nWhat do you expect from training with us? Work on actual projects, expert guidance, and a professional work environment that supports innovation"},
+    description: {"ar": "تدرس تصميم وتدوّر جهة تتدرب فيها على شغل حقيقي؟ مكانك معنا 🎨\n\nفي قسم التصميم بتشتغل على:\n▪️ الهويات البصرية وتطبيقاتها\n▪️ تصاميم السوشال ميديا ومواد الحملات\n▪️ العروض التقديمية والمطبوعات\n\nجهّز معرض أعمالك (Portfolio) ومشروع تخرجك، ويلزمك أساس في Photoshop أو Illustrator.\n\nوالتقديم مفتوح أيضًا في:\n▪️ التسويق\n▪️ كتابة المحتوى\n▪️ الموارد البشرية\n▪️ تطوير الأعمال\n▪️ العلاقات العامة\n▪️ الخدمات المشتركة\n\n✅ مشاريع فعلية مع الفريق\n✅ مشرف مخصص يتابعك\n✅ شهادة إتمام التدريب\n\n📌 لطلاب وطالبات الجامعات في الرياض، ممن التدريب التعاوني متطلب لتخرجهم. التدريب حضوري وبدوام كامل.\n\nللتقديم، اختر القسم من النموذج:", "en": "Do you study design and are looking for an internship where you can work on real projects? Your place is with us. 🎨\n\nIn the Design Department, you will work on:\n▪️ Visual identities and their applications\n▪️ Social media designs and campaign materials\n▪️ Presentations and printed materials\n\nPrepare your portfolio and final project. A basic knowledge of Photoshop or Illustrator is required.\n\nApplications are also open for:\n▪️ Marketing\n▪️ Content Writing\n▪️ Human Resources\n▪️ Business Development\n▪️ Public Relations\n▪️ Shared Services\n\n✅ Real projects with the team\n✅ A dedicated supervisor to monitor your progress\n✅ Certificate of Training Completion\n\n📌 For male and female university students in Riyadh, for whom cooperative training is a requirement for graduation. The internship is in-person and full-time.\n\nTo submit, select the section from the form:"},
     addedAt: "2026-11-04T01:24:44+03:00",
   },
   {
