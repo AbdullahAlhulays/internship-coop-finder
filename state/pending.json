@@ -7044,53 +7044,6 @@
       "text": "🟡الفرصة رقم ٢٩٩١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n🎓 فرص تدريب تعاوني في الرياض، التقديم مفتوح عبر منصة كالا\n\n1️⃣ الإعلام والتسويق، Sniper\nالتخصص: التسويق أو التصميم والفنون | 3 أشهر | مقعد واحد | آخر موعد 19 ديسمبر 2026\nhttps://kala-ksa.com/opportunities/107\n\n2️⃣ تقنية المعلومات والاتصالات، codelink (للطالبات)\nالتخصص: التسويق | 10 أسابيع | مقعدان | آخر موعد 31 ديسمبر 2026\nhttps://kala-ksa.com/opportunities/106\n\n3️⃣ المبيعات، منصة كابتن هب (حضوري وعن بُعد)\nالتخصص: التسويق أو التجارة الإلكترونية | 3 أشهر | مقعدان | آخر موعد 31 ديسمبر 2026\nhttps://kala-ksa.com/opportunities/104\n\n4️⃣ الجودة وسلامة المرضى، مجمع عيادات كيو\n6 أشهر | 3 مقاعد | آخر موعد 13 مايو 2027\nhttps://kala-ksa.com/opportunities/41\n\n5️⃣ طب الأسنان، مجمع عيادات كيو\nالتخصص: التخصصات الطبية | 6 أشهر | 3 مقاعد | آخر موعد 12 أغسطس 2027\nhttps://kala-ksa.com/opportunities/37\n\n💼 جميع الفرص بلا مكافأة. التقديم من رابط كل فرصة."
     }
   },
-  "cooptraning_inksa:4707": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-20T06:30:25+00:00",
-      "status": "sent",
-      "telegram_message_id": 798
-    },
-    "extracted": {
-      "company": "النهدي الطبية",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "تعلن شركة النهدي الطبية عن توفر فرص تدريب لطلاب وطالبات تخصص الهندسة الصناعية وإدارة التجزئة في مدينة جدة عبر منصة NKTA.\n\n📍 الموقع: طريق الملك عبدالعزيز (حضوري)\n\n🕐 مدة التدريب: 26 أسبوعًا\n\n💰 المكافأة: 4,000–5,000 ريال شهريًا\n\nيشترط استيفاء المتطلبات الموضحة في المنصة.\n\n📩 للتقديم:\nالتسجيل بالبريد الجامعي\nوالتقديم على الفرصة عبر منصة\n\nNKTA:\nhttps://nktaksa.com/student/register\n\nفالكم التوفيق."
-      },
-      "evidence": {
-        "company": "شركة النهدي الطبية",
-        "deadline": null,
-        "location": "مدينة جدة"
-      },
-      "is_opportunity": true,
-      "location": "Jeddah, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "فرصة تدريب – الهندسة الصناعية وإدارة التجزئة",
-      "type": "internship",
-      "url": "https://nktaksa.com/student/register"
-    },
-    "post": {
-      "channel": "cooptraning_inksa",
-      "has_media": false,
-      "links": [
-        "https://t.me/cooptraning_inksa",
-        "https://nktaksa.com/"
-      ],
-      "message_id": 4707,
-      "permalink": "https://t.me/cooptraning_inksa/4707",
-      "posted_at": "2026-12-20T05:38:08+00:00",
-      "text": "🟡الفرصة رقم ٢٩٩٢\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\n📢 فرصة تدريب – الهندسة\nالصناعية وإدارة التجزئة\n\nتعلن شركة النهدي الطبية عن توفر فرص تدريب لطلاب وطالبات تخصص الهندسة الصناعية وإدارة التجزئة في مدينة جدة عبر منصة NKTA.\n\n📍 الموقع: طريق الملك عبدالعزيز (حضوري)\n\n🕐 مدة التدريب: 26 أسبوعًا\n\n💰 المكافأة: 4,000–5,000 ريال شهريًا\n\nيشترط استيفاء المتطلبات الموضحة في المنصة.\n\n📩 للتقديم:\nالتسجيل بالبريد الجامعي\nوالتقديم على الفرصة عبر منصة\n\nNKTA:\nhttps://nktaksa.com/\nstudent/register\n\nفالكم التوفيق."
-    }
-  },
   "cooptraning_inksa:4709": {
     "decision": {
       "action": "add",
