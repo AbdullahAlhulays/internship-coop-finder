@@ -6956,8 +6956,9 @@
       "reason": "a newer repost of this exact posting has different details"
     },
     "delivery": {
-      "queued_at": "2026-12-20T06:29:54+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-20T06:30:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 795
     },
     "extracted": {
       "company": "INVENU | إنفينو",
@@ -7002,8 +7003,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-20T06:30:01+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-20T06:30:24+00:00",
+      "status": "sent",
+      "telegram_message_id": 796
     },
     "extracted": {
       "company": "Adra | أدرى",
@@ -7051,8 +7053,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-20T06:30:10+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-20T06:30:24+00:00",
+      "status": "sent",
+      "telegram_message_id": 797
     },
     "extracted": {
       "company": "Sniper",
@@ -7101,8 +7104,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-20T06:30:15+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-20T06:30:25+00:00",
+      "status": "sent",
+      "telegram_message_id": 798
     },
     "extracted": {
       "company": "النهدي الطبية",
@@ -7147,8 +7151,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-20T06:30:19+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-20T06:30:25+00:00",
+      "status": "sent",
+      "telegram_message_id": 799
     },
     "extracted": {
       "company": "فريق الاستدامة الوطنية التطوعي",
