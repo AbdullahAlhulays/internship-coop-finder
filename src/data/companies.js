@@ -437,6 +437,7 @@ const companyRecords = [
   name: "King Fahd Armed Forces Hospital | مستشفى الملك فهد للقوات المسلحة ",
   location: "Jeddah, Saudi Arabia",
   applicationLink: "https://gen.kfafh.med.sa/training/",
+  isClosed: true,
 },
 {
   name: "Peaks | بيكس",
@@ -612,14 +613,6 @@ const companyRecords = [
     contentUpdatedAt: "2026-12-06T00:00:00+03:00",
   },
   {
-    name: "شركة مقاولات",
-    location: "Riyadh, Saudi Arabia",
-    applicationLink: "https://forms.gle/KpvJcVDXpBEoqai66",
-    description: {"ar":"تعلن شركة مقاولات في الرياض عن توفر فرص تدريب تعاوني للطلاب والطالبات في التخصصات التالية:\n\nالموارد البشرية\n\nالمتطلبات:\n\n• أن يكون التدريب التعاوني متطلبًا من متطلبات التخرج.\n• ⁠بكالريوس\n• أن يكون المتقدم/ـة طالبًا على رأس الدراسة.\n• الالتزام والجدية وتحمل المسؤولية.\n• مهارات جيدة في التواصل والعمل ضمن فريق.\n• إجادة استخدام برامج Microsoft Office.\n• يشترط توفر جهاز لابتوب شخصي لدى المتقدم/ـة.\n\nالموقع: الرياض\nالقطاع: المقاولات\nمدة التدريب: حسب متطلبات الجامعة","en":"A contracting company in Riyadh announces the availability of cooperative training opportunities for male and female students in the following specializations:\n\nHuman resources\n\nRequirements:\n\n• Cooperative training must be a graduation requirement.\n• ⁠Bachelor’s degree\n• The applicant must be a current student.\n• Commitment, seriousness and responsibility.\n• Good skills in communication and working within a team.\n• Proficiency in using Microsoft Office programs.\n• The applicant must have a personal laptop.\n\nLocation: Riyadh\nSector: Contracting\nTraining duration: According to university requirements"},
-    addedAt: "2026-08-24T16:59:37+03:00",
-    contentUpdatedAt: "2026-12-06T00:00:00+03:00",
-  },
-  {
     name: "Nexo",
     logo: { domain: "linkedin.com", file: "nexo.jpg" },
     applicationLink: "https://forms.gle/7ApEmV9eDjhJ5S1i6",
@@ -761,6 +754,7 @@ const companyRecords = [
     location: "Riyadh, Saudi Arabia",
     applicationLink: "https://sa.linkedin.com/jobs/view/coop-trainee-for-current-students-second-semester-coop-starting-in-january-2027-at-visa-4464024283",
     description: {"ar": "Visa تعلن عن برنامج التدريب التعاوني للطلاب السعوديين، ويبدأ في يناير 2027.\n\nالتخصصات المستهدفة:\n\nالاقتصاد / الاقتصاد المالي\nالتسويق\nإدارة الأعمال\nالمالية\nتقنية المعلومات / MIS\nالهندسة\n\nالمتطلبات:\n\nطالب بكالوريوس حالي.\nمتوقع التخرج في 2027.\nمتاح للتدريب التعاوني بدوام كامل ابتداءً من يناير 2027.\nسعودي الجنسية.\nسجل أكاديمي ممتاز.\nإجادة Excel وWord وPowerPoint.\nمعرفة واهتمام بأدوات الذكاء الاصطناعي.\nالتدريب يتطلب الحضور للمكتب 3 أيام على الأقل أسبوعيًا.\n\nمجالات التدريب:\n\nالاستشارات\nتطوير الأعمال\nالمالية\nالتسويق", "en": "Visa announces Cooperative Internship Program for Saudi students, starting in January 2027.\n\nTarget disciplines:\n\nEconomy /Financial Economy\nMarketing\nBusiness Administration\nFinance\nIT / MIS\nEngineering\n\nPrerequisite:\n\nA current bachelor's student.\nExpected to graduate in 2027.\nAvailable for full-time cooperative training starting January 2027.\nSaudi National.\nExcellent academic record.\nExcel, Word and PowerPoint proficiency.\nKnowledge and interest in AI tools.\nTraining requires office attendance at least 3 days per week.\n\n: MT/8419 Urgent Fax\n\nConsulting\nBusiness Development\nFinance\nMarketing"},
+    isClosed: true,
     addedAt: "2026-09-14T09:53:58+03:00",
   },
   {
@@ -874,6 +868,7 @@ const companyRecords = [
     logo: {"domain": "career5.successfactors.eu", "file": "alfanar.jpg"},
     applicationLink: "https://career5.successfactors.eu/sfcareer/jobreqcareerpvt?jobId=30557&company=AlFanarP&st=5A82677C52E835DA6435BB36583AC1C9668C9A58",
     description: {"en":"Program\nCO-OP training for senior students; duration follows university requirements.\n\nRequirements\n• Minimum GPA 3/4 or 4/5.\n• University training letter.\n• Spoken and written English proficiency.\n\nMajors\nElectrical, Mechanical and Industrial Engineering; Human Resources, Accounting and Marketing.","ar":"البرنامج\nتدريب تعاوني لطلاب السنوات الأخيرة، وتحدد المدة بحسب متطلبات الجامعة.\n\nالمتطلبات\n• معدل لا يقل عن 3 من 4 أو 4 من 5.\n• خطاب تدريب من الجامعة.\n• إجادة الإنجليزية تحدثًا وكتابة.\n\nالتخصصات\nالهندسة الكهربائية والميكانيكية والصناعية والموارد البشرية والمحاسبة والتسويق."},
+    isClosed: true,
     addedAt: "2026-10-15T15:42:46+03:00",
     requiresLetter: true,
     contentUpdatedAt: "2026-12-06T00:00:00+03:00",
@@ -962,16 +957,6 @@ const companyRecords = [
     contentUpdatedAt: "2026-12-06T00:00:00+03:00",
   },
   {
-    name: "Impact46",
-    logo: {"domain":"linkedin.com","file":"impact46.jpg"},
-    location: "Riyadh, Saudi Arabia",
-    applicationLink: "https://www.linkedin.com/jobs/view/4456908729/",
-    description: {"ar":"تدريب تعاوني لدى Impact46، وهي شركة إدارة استثمارات مرخصة من هيئة السوق المالية في الرياض. يستهدف طلاب السنة الجامعية الأخيرة في المالية أو المحاسبة أو إدارة الأعمال أو تخصص ذي صلة، ممن لديهم اهتمام بالاستثمار وإدارة الصناديق. تتطلب الفرصة مهارات تواصل قوية وإجادة العربية والإنجليزية. يوفر البرنامج خبرة عملية على الأنظمة والأدوات المستخدمة في الاستثمار وإرشادًا من المختصين وفرصًا لتوسيع شبكة العلاقات المهنية في القطاع المالي.","en":"CO-OP Training at Impact46, a CMA-licensed investment-management firm. Intended for final-year university students in Finance, Accounting, Business Administration, or related fields who are interested in investments and fund management. Applicants should communicate strongly in both Arabic and English. The program offers practical exposure to investment systems and tools, guidance from experienced specialists, mentorship, and opportunities to build professional connections in the financial sector."},
-    requiresLetter: false,
-    isClosed: false,
-    addedAt: "2026-10-21T16:26:23.466Z",
-  },
-  {
     name: "SAP",
     location: "Riyadh, Saudi Arabia",
     applicationLink: "https://www.linkedin.com/jobs/view/4472602203/",
@@ -1041,16 +1026,6 @@ const companyRecords = [
     description: {"ar":"تعلن شركة Meituan عن فرصة تدريب بمسمى مدير منتج البحث (Search Product Manager Intern) في الرياض. تشمل المهام تحسين جودة نتائج البحث باللغتين العربية والإنجليزية، وتقييم النتائج ووضع درجات وتصنيفات لها، وإعداد تقارير تحليلية ومقترحات للتحسين، والمساهمة في تطوير معايير التقييم. تبحث الشركة عن متقدم لديه خبرة تدريبية في عمليات المنتجات لدى شركات الإنترنت، ومهارة في اللغة العربية (مع تفضيل المتحدثين بها)، ودقة في العمل وحل المشكلات، وقدرة على فهم احتياجات المستخدمين والتعاون مع الفرق. لم يُحدد الإعلان مدة التدريب أو الموعد النهائي للتقديم.","en":"Meituan offers a Search Product Manager internship in Riyadh. Interns help improve Arabic- and English-language search results, score and annotate search quality, prepare analysis reports and optimization recommendations, and improve evaluation standards. The posting seeks candidates with prior internship experience in internet-company product operations, Arabic proficiency (Arabic speakers preferred), attention to detail, problem-solving, user empathy, and collaboration skills. No internship duration or application deadline is specified."},
     requiresLetter: false,
     isClosed: true,
-    addedAt: "2026-10-21T16:30:32.336Z",
-  },
-  {
-    name: "ZainTECH",
-    logo: {"domain":"linkedin.com","file":"zaintech.jpg"},
-    location: "Riyadh, Saudi Arabia",
-    applicationLink: "https://www.linkedin.com/jobs/view/4477170450/",
-    description: {"ar":"تعلن ZainTECH عن تدريب مساعد تطوير أعمال في الرياض لدعم فرق المبيعات وإدارة الحسابات في فرص الخدمات التقنية مثل الحوسبة السحابية والأمن السيبراني والبيانات والذكاء الاصطناعي والحلول الرقمية. تشمل المهام أبحاث السوق واستكشاف العملاء المحتملين، ودعم الاجتماعات والعروض والمقترحات، وتحديث نظام إدارة علاقات العملاء (CRM) وتقارير الفرص البيعية. تستهدف الفرصة حديثي التخرج أو من لديهم خبرة مبكرة لا تتجاوز عامًا، وكذلك من يوشكون على إنهاء البكالوريوس في الأعمال أو التسويق أو التقنية أو الهندسة أو تخصص ذي صلة. تتطلب إجادة الإنجليزية تحدثًا وكتابة ومهارات التواصل والتنظيم والرغبة في تعلم المبيعات التقنية. لم يُذكر موعد نهائي للتقديم.","en":"ZainTECH is recruiting a Business Development Associate Intern in Riyadh to support sales and account management for Cloud, Cybersecurity, Data & AI, and Digital Solutions. Activities include researching target accounts, prospecting, assisting customer meetings and proposals, maintaining CRM records, and supporting sales pipeline reporting. Fresh graduates, candidates with up to one year of early-career experience, and students completing a bachelor’s degree in Business, Marketing, Technology, Engineering, or a related field are encouraged to apply. Strong written and spoken English, communication, organization, and an interest in technology sales are required. No application deadline is specified."},
-    requiresLetter: false,
-    isClosed: false,
     addedAt: "2026-10-21T16:30:32.336Z",
   },
   {
@@ -1217,6 +1192,7 @@ const companyRecords = [
     deadline: "2026-12-23",
     description: {"ar": "• صورة الهوية الوطنية\n• خطاب التدريب من الجامعة أو الكلية\n• السجل الأكاديمي", "en": "• Copy of National ID\n• Internship letter from the university or college\n• Academic Transcript"},
     requiresLetter: true,
+    isClosed: true,
     addedAt: "2026-11-11T22:29:36+03:00",
     pageSlug: "kacst-2",
   },
@@ -1392,6 +1368,7 @@ const companyRecords = [
     location: "Makkah, Saudi Arabia",
     applicationLink: "https://sa.linkedin.com/jobs/view/4490238429",
     description: {"en":"Electrical Engineering, Software Engineering, Electronics Engineering, Computer Engineering or related fields. The title targets fresh Saudi graduates, but the eligibility text specifies students currently pursuing a degree; confirm eligibility if already graduated. Problem-solving, communication and teamwork skills.","ar":"تخصصات الهندسة الكهربائية أو هندسة البرمجيات أو الإلكترونيات أو هندسة الحاسب أو تخصص ذي صلة. يستهدف عنوان الإعلان الخريجين السعوديين الجدد، بينما تنص شروط الأهلية على أن يكون المتقدم طالبًا يدرس للحصول على درجة جامعية؛ لذلك ينبغي للخريجين التحقق من أهليتهم. تُطلب مهارات حل المشكلات والتواصل والعمل الجماعي."},
+    isClosed: true,
     addedAt: "2026-11-25T20:19:00+03:00",
   },
   {
@@ -1484,19 +1461,12 @@ const companyRecords = [
     contentUpdatedAt: "2026-12-06T00:00:00+03:00",
   },
   {
-    name: "Systems Arabia",
-    logo: {"domain":"linkedin.com","file":"systems-arabia.jpg"},
-    location: "Riyadh, Saudi Arabia",
-    applicationLink: "https://www.linkedin.com/jobs/view/4491574333/",
-    description: {"en":"Final-year students or graduates within the past two years in Computer Science, Information Systems, Software Engineering, Data Science, AI or related fields. Basic Python, exposure to LLM tools/APIs or AI-assisted coding, and good Arabic and English communication skills.","ar":"تدريب في منتجات الذكاء الاصطناعي لدى Systems Arabia في الرياض لطلاب السنة الأخيرة أو من تخرجوا خلال العامين الماضيين في علوم الحاسب أو نظم المعلومات أو هندسة البرمجيات أو علوم البيانات أو الذكاء الاصطناعي أو تخصص ذي صلة. تُطلب أساسيات Python والتعرف على أدوات النماذج اللغوية أو واجهاتها أو البرمجة بمساعدة الذكاء الاصطناعي، ومهارات تواصل جيدة بالعربية والإنجليزية."},
-    addedAt: "2026-11-25T20:19:00+03:00",
-  },
-  {
     name: "GE Vernova",
     logo: {"domain":"gevernova.com","file":"ge-vernova.jpg"},
     location: "Eastern Province, Saudi Arabia",
     applicationLink: "https://sa.linkedin.com/jobs/view/4489802668",
     description: {"en":"Current bachelor’s students in Industrial, Production, Mechanical, Electrical, Electronics or Civil Engineering, Supply Chain Management, EHS, related STEM, Business Administration or related Management fields; EHS diploma students also eligible. Up to 28 weeks. English, Microsoft Office, teamwork and willingness to travel across Saudi Arabia are valued.","ar":"تدريب تعاوني لدى GE Vernova في المنطقة الشرقية لمدة تصل إلى 28 أسبوعًا. يستهدف طلاب البكالوريوس في الهندسة الصناعية أو الإنتاج أو الميكانيكية أو الكهربائية أو الإلكترونيات أو المدنية، أو إدارة سلاسل الإمداد، أو البيئة والصحة والسلامة، أو تخصصات العلوم والتقنية والهندسة والرياضيات ذات الصلة، أو إدارة الأعمال والإدارة ذات الصلة. يُقبل أيضًا طلاب دبلوم البيئة والصحة والسلامة. تُعد الإنجليزية وMicrosoft Office والعمل الجماعي والاستعداد للسفر داخل السعودية مهارات مهمة."},
+    isClosed: true,
     addedAt: "2026-11-25T20:19:00+03:00",
     pageSlug: "ge-vernova-2",
   },
@@ -1506,6 +1476,7 @@ const companyRecords = [
     location: "Saudi Arabia",
     applicationLink: "https://sa.linkedin.com/jobs/view/4489777863",
     description: {"en":"Saudi bachelor’s students or recent graduates in Computer Science, Software Engineering, Computer Engineering, Information Systems, IT or Cybersecurity. English, Microsoft Office and communication skills. HR and technical interviews. January–July 2027.","ar":"تدريب تعاوني في تقنية المعلومات لدى النهدي الطبية من يناير إلى يوليو 2027. يستهدف السعوديين الذين يدرسون البكالوريوس أو تخرجوا حديثًا في علوم الحاسب أو هندسة البرمجيات أو هندسة الحاسب أو نظم المعلومات أو تقنية المعلومات أو الأمن السيبراني. تُطلب إجادة الإنجليزية وMicrosoft Office ومهارات التواصل. تشمل إجراءات الاختيار مقابلة للموارد البشرية ومقابلة تقنية."},
+    isClosed: true,
     addedAt: "2026-11-25T20:19:00+03:00",
   },
   {
@@ -1523,6 +1494,7 @@ const companyRecords = [
     location: "Riyadh, Saudi Arabia",
     applicationLink: "https://www.linkedin.com/jobs/view/4491130871/",
     description: {"en":"Current bachelor’s students in Computer Science, IT, Software Engineering, Computer Engineering or related technical fields. Must be eligible for university co-op and available in Riyadh for 4–6 months.","ar":"تدريب تعاوني تقني لدى إمداد التابعة لعلم في الرياض لمدة 4 إلى 6 أشهر. يستهدف طلاب البكالوريوس في علوم الحاسب أو تقنية المعلومات أو هندسة البرمجيات أو هندسة الحاسب أو التخصصات التقنية ذات الصلة. يشترط أن يكون المتقدم مؤهلًا للتدريب التعاوني من خلال جامعته ومتاحًا للتدريب في الرياض."},
+    isClosed: true,
     addedAt: "2026-11-25T20:19:00+03:00",
   },
   {
@@ -1773,6 +1745,7 @@ const companyRecords = [
     location: "Jeddah, Saudi Arabia",
     applicationLink: "https://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share",
     description: {"ar": "الخدمات الأرضية السعودية تفتح التدريب التعاوني 2027 في 12 تخصصًا بمقرها في جدة", "en": "Saudi Ground Services opens Cooperative Training 2027 in 12 specialisations at its headquarters in Jeddah"},
+    isClosed: true,
     addedAt: "2026-12-13T03:14:20+03:00",
   },
   {
@@ -1816,13 +1789,6 @@ const companyRecords = [
     addedAt: "2026-12-19T17:59:15+03:00",
   },
   {
-    name: "My Clinic | My Clinic",
-    location: "Jeddah, Saudi Arabia",
-    applicationLink: "https://www.linkedin.com/jobs/view/4498084969/",
-    description: {"ar": "🎓 #التدريب_التعاوني | #جدة | #الرياض\n\nتعلن مجموعة My Clinic عن توفر فرص تدريب تعاوني لطلاب وطالبات الجامعات، بهدف اكتساب الخبرة العملية وتطوير المهارات المهنية في قطاع الرعاية الصحية.\n\nالتخصصات:\n• الهندسة الصناعية.\n• نظم المعلومات الإدارية (MIS).\n• إدارة الأعمال أو تخصص ذو صلة.\n\nالمتطلبات:\n• أن يكون المتقدم سعودي الجنسية.\n• ألا يكون على رأس العمل.\n• إجادة اللغة الإنجليزية.\n• إجادة استخدام برامج Microsoft Office.\n\nتقديم جدة__________\n\nتقديم الرياض_________", "en": "🎓 #Cooperative_Training | #Jeddah | #Riyadh\n\nMy Clinic Group announces the availability of cooperative training opportunities for university students, with the aim of gaining practical experience and developing professional skills in the healthcare sector.\n\nSpecialisations:\n• Industrial Engineering.\n• Management Information Systems (MIS).\n• Business Administration or a related discipline.\n\nRequirements:\n• The applicant must be a Saudi national.\n• Not currently employed.\n• Proficiency in English.\n• Proficiency in using Microsoft Office programs.\n\nPresentation of the grandmother__________\n\nQiddiya Investment Company_________"},
-    addedAt: "2026-12-19T17:59:33+03:00",
-  },
-  {
     name: "النهدي الطبية",
     applicationLink: "https://efan.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs?keyword=Coop&mode=location",
     deadline: "2026-12-31",
@@ -1851,7 +1817,62 @@ const companyRecords = [
     applicationLink: "http://adra.sa/",
     description: {"ar": "تعلن أدرى، منصة الذكاء العقاري، عن فتح باب التدريب للراغبين في اكتساب خبرة عملية في قطاع التقنية العقارية (PropTech).\n\nالمسارات التدريبية:\n• المبيعات وتطوير الأعمال العقارية.\n• التسويق العقاري والرقمي.\n\nالمهام والفرص:\n• دراسة السوق وتحليل الفرص العقارية.\n• التواصل مع الشركات والمطورين العقاريين.\n• استقطاب العملاء وبناء العلاقات التجارية.\n• إعداد وتنفيذ الحملات التسويقية.\n• المشاركة في تنمية أعمال منصة تقنية عقارية.\n\nنظام التدريب: عن بُعد.\nمدة التدريب: شهران.\n\nنبحث عن أشخاص مبادرين، لديهم شغف بالقطاع العقاري وريادة الأعمال، ورغبة في التعلم والمشاركة في بناء شركة تقنية ناشئة.\n\nانضموا إلينا وكونوا جزءًا من رحلة أدرى.\n\nللتواصل رقم الجوال 0566097925", "en": "Adra, the real estate intelligence platform, announces the opening of training opportunities for those wishing to gain practical experience in the PropTech sector.\n\nTraining Tracks:\n• Sales and real estate business development.\n• Real estate and digital marketing.\n\nTasks and Opportunities:\n• Conducting market research and analysing real estate opportunities.\n• Liaising with companies and real estate developers.\n• Attracting clients and building business relationships.\n• Preparing and implementing marketing campaigns.\n• Participating in the business development of a real estate technology platform.\n\nTraining System: Remote.\nDuration of training: Two months.\n\nWe are looking for proactive individuals who have a passion for the real estate sector and entrepreneurship, and a desire to learn and participate in building a start-up tech company.\n\nJoin us and be part of Adra's journey.\n\nTo contact us, please call 0566097925"},
     addedAt: "2026-12-20T22:25:09+03:00",
-  },];
+  },
+  {
+    name: "Tamara",
+    logo: {"domain": "tamara.co", "file": "tamara.jpg"},
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://www.bayt.com/ar/saudi-arabia/jobs/customer-care-advisor-tamheer-75705902/",
+    deadline: "2026-12-27",
+    description: {"en": "Customer Care Advisor (Tamheer) in Riyadh for Saudi fresh graduates eligible for Tamheer.", "ar": "فرصة مستشار رعاية عملاء (تمهير) في الرياض لحديثي التخرج السعوديين المؤهلين لبرنامج تمهير."},
+    addedAt: "2026-12-21T00:09:00+03:00",
+  },
+  {
+    name: "adidas",
+    location: "Riyadh or Jeddah, Saudi Arabia",
+    applicationLink: "https://www.wazaefsaudi.com/2026/12/adidas-jobs.html",
+    description: {"en": "Tamheer Marketing Trainee in Riyadh or Jeddah for Tamheer-eligible bachelor's graduates in Marketing, Business, or Communications.", "ar": "فرصة متدرب تسويق (تمهير) في الرياض أو جدة لحملة البكالوريوس في التسويق أو إدارة الأعمال أو الاتصال المؤهلين لبرنامج تمهير."},
+    addedAt: "2026-12-21T00:09:00+03:00",
+  },
+  {
+    name: "CLEAR Engineering",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://lnkd.in/dCgfXYZY",
+    description: {"en": "HR Trainee (CO-OP) opportunity in Riyadh.", "ar": "فرصة تدريب تعاوني في الموارد البشرية في الرياض."},
+    addedAt: "2026-12-21T00:09:00+03:00",
+  },
+  {
+    name: "Derayah Financial",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://careers.derayah.com/jobs/co-op-training-program-2?company_uuid=7957cd0e-8663-464d-b907-16220aeebdda",
+    description: {"en": "CO-OP Program 2027 in Riyadh for full-time bachelor's students with a GPA of 3.75/5 or higher across Investment, Finance, HR, Legal, Marketing, IT, AI, and Cybersecurity. Requires an official university letter confirming co-op as a graduation requirement along with duration and dates.", "ar": "برنامج التدريب التعاوني 2027 في الرياض لطلاب البكالوريوس بدوام كامل بمعدل 3.75 من 5 فأعلى في مجالات الاستثمار والمالية والموارد البشرية والقانون والتسويق وتقنية المعلومات والذكاء الاصطناعي والأمن السيبراني. يتطلب خطابًا رسميًا من الجامعة يؤكد أن التدريب التعاوني متطلب للتخرج مع المدة والتواريخ."},
+    requiresLetter: true,
+    addedAt: "2026-12-21T00:09:00+03:00",
+  },
+  {
+    name: "EY",
+    location: "Al Khobar, Saudi Arabia",
+    applicationLink: "https://jobdhow.com/jobs/ey-al-khobar-assurance-audit-coop-program-yello-khobar-934",
+    deadline: "2027-01-16",
+    description: {"en": "Assurance Audit CO-OP program in Al Khobar for Accounting and Finance students.", "ar": "برنامج التدريب التعاوني في المراجعة والتأكيد في الخبر لطلاب المحاسبة والمالية."},
+    addedAt: "2026-12-21T00:09:00+03:00",
+  },
+  {
+    name: "Innovative Solutions",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://apply.workable.com/innovativesolutions/j/C4E3F8BBD8/",
+    deadline: "2026-12-30",
+    description: {"en": "CO-OP 2027 program in Riyadh for students and recent graduates with a minimum GPA of 3.0, lasting 3–6 months.", "ar": "برنامج التدريب التعاوني 2027 في الرياض للطلاب وحديثي التخرج بمعدل لا يقل عن 3.0 لمدة 3 إلى 6 أشهر."},
+    addedAt: "2026-12-21T00:09:00+03:00",
+  },
+  {
+    name: "SDM",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://careers.sdm.sa",
+    description: {"en": "CO-OP Training in Riyadh across AI, DevOps, and Full-Stack tracks for Computer Science, Software Engineering, and Data Science students.", "ar": "تدريب تعاوني في الرياض في مسارات الذكاء الاصطناعي وDevOps وتطوير Full-Stack لطلاب علوم الحاسب وهندسة البرمجيات وعلم البيانات."},
+    addedAt: "2026-12-21T00:09:00+03:00",
+  },
+];
 
 export const companies = companyRecords.map((company) => {
   const description =
