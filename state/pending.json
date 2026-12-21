@@ -11868,5 +11868,95 @@
       "posted_at": "2026-12-20T23:11:26+00:00",
       "text": "🎓 #التدريب_التعاوني | المكان ماحددو\n\nتعلن وزارة النقل والخدمات اللوجستية عن فتح باب التقديم على برنامج التدريب التعاوني للفصل الدراسي الثاني لعام 1448هـ، لطلاب وطالبات الجامعات والكليات المعتمدة، بهدف إكسابهم الخبرة العملية وربط الجانب الأكاديمي بالتطبيق الميداني.\n\nالفئة المستهدفة\nطلاب وطالبات الجامعات والكليات المعتمدة.\n\nعن البرنامج\nيهدف البرنامج إلى:\n\n• اكتساب الخبرة العملية في بيئة العمل.\n• ربط المعرفة الأكاديمية بالتطبيق العملي.\n• تطوير المهارات المهنية وتعزيز الجاهزية لسوق العمل.\n\nموعد التقديم\nمن 20 إلى 24 ديسمبر 2026م.\n\nالتقديم\n\nhttps://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776"
     }
+  },
+  "nobthacv1:2394": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-21T19:07:46+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Enhance Training Institute | معهد تعزيز للتدريب",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2027-12-18",
+      "deadline_raw": "آخر موعد للتقديم 18 ديسمبر",
+      "description": {
+        "ar": "يعلن معهد تعزيز للتدريب (Enhance Training Institute) عن فتح باب التقديم في برنامج التدريب التعاوني للفصل الدراسي الثاني، لإتاحة الفرصة للطلاب والطالبات للعمل على مشاريع فعلية واكتساب خبرة عملية قبل التخرج.\nالمسارات التدريبية\nالتسويق والعلاقات العامة والإعلان.\nالإدارة والموارد البشرية.\nمدة التدريب\nمن 4 إلى 6 أشهر.\nمقر التدريب\nالدمام.\nموعد التقديم\nآخر موعد للتقديم 18 ديسمبر.\nالتقديم"
+      },
+      "evidence": {
+        "company": "معهد تعزيز للتدريب (Enhance Training Institute)",
+        "deadline": "آخر موعد للتقديم 18 ديسمبر",
+        "location": "#الدمام"
+      },
+      "is_opportunity": true,
+      "location": "Dammam, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني للفصل الدراسي الثاني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeIpJy89gGmg1rLJjVPi0p2I8MXvVJt-scNWFfW9CarTNH55A/viewform"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSeIpJy89gGmg1rLJjVPi0p2I8MXvVJt-scNWFfW9CarTNH55A/viewform"
+      ],
+      "message_id": 2394,
+      "permalink": "https://t.me/nobthacv1/2394",
+      "posted_at": "2026-12-21T10:24:24+00:00",
+      "text": "🎓 #التدريب_التعاوني | #الدمام\nيعلن معهد تعزيز للتدريب (Enhance Training Institute) عن فتح باب التقديم في برنامج التدريب التعاوني للفصل الدراسي الثاني، لإتاحة الفرصة للطلاب والطالبات للعمل على مشاريع فعلية واكتساب خبرة عملية قبل التخرج.\nالمسارات التدريبية\nالتسويق والعلاقات العامة والإعلان.\nالإدارة والموارد البشرية.\nمدة التدريب\nمن 4 إلى 6 أشهر.\nمقر التدريب\nالدمام.\nموعد التقديم\nآخر موعد للتقديم 18 ديسمبر.\nالتقديم\nhttps://docs.google.com/forms/d/e/1FAIpQLSeIpJy89gGmg1rLJjVPi0p2I8MXvVJt-scNWFfW9CarTNH55A/viewform"
+    }
+  },
+  "nobthacv1:2395": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-21T19:07:46+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Golf Saudi | جولف السعودية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "الشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه Sport Management أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:"
+      },
+      "evidence": {
+        "company": "Golf Saudi (جولف السعودية)",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "Co-op Training",
+      "type": "coop",
+      "url": "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": false,
+      "links": [
+        "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109"
+      ],
+      "message_id": 2395,
+      "permalink": "https://t.me/nobthacv1/2395",
+      "posted_at": "2026-12-21T10:26:45+00:00",
+      "text": "السلام عليكم،\n\nتعلن Golf Saudi (جولف السعودية) عن توفر فرص تدريب تعاوني (Co-op Training) لطلاب وطالبات تخصص Sport Management أو التخصصات ذات الصلة، وذلك للانضمام في يناير 2027.\n\nالشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه Sport Management أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:\n\nhttps://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109\n\nبالتوفيق للجميع!"
+    }
   }
 }
