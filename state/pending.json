@@ -11877,8 +11877,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-21T19:07:46+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-21T19:07:50+00:00",
+      "status": "sent",
+      "telegram_message_id": 807
     },
     "extracted": {
       "company": "Enhance Training Institute | معهد تعزيز للتدريب",
@@ -11922,8 +11923,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-21T19:07:46+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-21T19:07:50+00:00",
+      "status": "sent",
+      "telegram_message_id": 808
     },
     "extracted": {
       "company": "Golf Saudi | جولف السعودية",
