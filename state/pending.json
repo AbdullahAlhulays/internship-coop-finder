@@ -11785,8 +11785,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-21T02:15:16+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-21T02:15:20+00:00",
+      "status": "sent",
+      "telegram_message_id": 805
     },
     "extracted": {
       "company": "ROSHN Group | مجموعة روشن",
@@ -11830,8 +11831,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-21T02:15:17+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-21T02:15:21+00:00",
+      "status": "sent",
+      "telegram_message_id": 806
     },
     "extracted": {
       "company": "Ministry of Transport and Logistics | وزارة النقل والخدمات اللوجستية",
