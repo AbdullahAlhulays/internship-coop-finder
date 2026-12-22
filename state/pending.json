@@ -11969,8 +11969,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-22T16:54:16+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-22T16:54:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 809
     },
     "extracted": {
       "company": "Golf Saudi | جولف السعودية",
@@ -12014,8 +12015,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-22T16:54:17+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-22T16:54:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 810
     },
     "extracted": {
       "company": "Municipality of the Sacred Capital | أمانة العاصمة المقدسة",
