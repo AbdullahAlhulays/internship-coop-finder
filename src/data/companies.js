@@ -1887,6 +1887,13 @@ const companyRecords = [
     applicationLink: "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109",
     description: {"ar": "الشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه Sport Management أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:", "en": "Requirements:\n• The applicant must be a Saudi national or the child of a Saudi national.\n• The cooperative training must be a university requirement.\n• The applicant's major must be Sport Management or a related field.\n\nIf you are interested and meet the requirements, please apply via the following link:"},
     addedAt: "2026-12-23T02:49:52+03:00",
+  },
+  {
+    name: "ASMO",
+    location: "Khobar, Saudi Arabia",
+    applicationLink: "https://www.linkedin.com/jobs/view/4503155905/",
+    description: {"ar": "🎓 #التدريب_التعاوني | #الخبر\nتعلن شركة ASMO عن فتح باب التقديم على فرص التدريب التعاوني والتدريب الداخلي، للطلاب والطالبات الراغبين في اكتساب الخبرة العملية وتطوير مهاراتهم المهنية.\nالتخصصات\nالموارد البشرية.\nالمالية والمحاسبة.\nالتسويق والتصميم الجرافيكي.\nإدارة الأعمال.\nالهندسة.\nتقنية المعلومات.\nالأمن السيبراني.\nسلاسل الإمداد.\nالذكاء الاصطناعي.\nمميزات البرنامج\nاكتساب خبرة عملية في بيئة العمل.\nالتوجيه والإرشاد من مختصين.\nالمشاركة في مشاريع عملية.\nتطوير المهارات المهنية.\nالمتطلبات\nأن يكون المتقدم طالبًا جامعيًا.\nامتلاك مهارات التواصل والعمل الجماعي.\nالقدرة على التكيف والرغبة في التعلم.\n\nالتقديمـــــــــــــــــــــــــــــــــــ", "en": "🎓 #Cooperative_Training | #Al_Khobar\nASMO announces the opening of applications for cooperative training and internship opportunities for male and female students who wish to gain practical experience and develop their professional skills.\nSpecialisations\nHuman Resources.\nFinance and Accounting.\nMarketing and Graphic Design.\nBusiness Administration.\nEngineering.\nInformation Technology.\nCybersecurity.\nSupply Chains.\nArtificial Intelligence.\nProgramme Benefits\nGaining practical experience in the work environment.\nMentoring and guidance from experts.\nParticipation in practical projects.\nDevelopment of professional skills.\nRequirements\nThe applicant must be a university student.\nPossess communication and teamwork skills.\nAdaptability and willingness to learn.\n\nIntroduction"},
+    addedAt: "2026-12-23T02:50:11+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
