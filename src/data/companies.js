@@ -1872,7 +1872,15 @@ const companyRecords = [
     description: {"en": "CO-OP Training in Riyadh across AI, DevOps, and Full-Stack tracks for Computer Science, Software Engineering, and Data Science students.", "ar": "تدريب تعاوني في الرياض في مسارات الذكاء الاصطناعي وDevOps وتطوير Full-Stack لطلاب علوم الحاسب وهندسة البرمجيات وعلم البيانات."},
     addedAt: "2026-12-21T00:09:00+03:00",
   },
-];
+
+  {
+    name: "Enhance Training Institute | معهد تعزيز للتدريب",
+    location: "Dammam, Saudi Arabia",
+    applicationLink: "https://docs.google.com/forms/d/e/1FAIpQLSeIpJy89gGmg1rLJjVPi0p2I8MXvVJt-scNWFfW9CarTNH55A/viewform",
+    deadline: "2027-12-18",
+    description: {"ar": "يعلن معهد تعزيز للتدريب (Enhance Training Institute) عن فتح باب التقديم في برنامج التدريب التعاوني للفصل الدراسي الثاني، لإتاحة الفرصة للطلاب والطالبات للعمل على مشاريع فعلية واكتساب خبرة عملية قبل التخرج.\nالمسارات التدريبية\nالتسويق والعلاقات العامة والإعلان.\nالإدارة والموارد البشرية.\nمدة التدريب\nمن 4 إلى 6 أشهر.\nمقر التدريب\nالدمام.\nموعد التقديم\nآخر موعد للتقديم 18 ديسمبر.\nالتقديم", "en": "The Enhance Training Institute announces the opening of applications for the Cooperative Training Programme for the second semester, providing male and female students with the opportunity to work on real projects and gain practical experience before graduation.\nTraining Tracks\nMarketing, Public Relations and Advertising.\nManagement and Human Resources.\nDuration of the Training\nFrom 4 to 6 months.\nTraining Location\nDammam.\nApplication Deadline\nThe deadline for applications is 18 December.\nApplication"},
+    addedAt: "2026-12-23T02:49:37+03:00",
+  },];
 
 export const companies = companyRecords.map((company) => {
   const description =
