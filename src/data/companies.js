@@ -1894,6 +1894,14 @@ const companyRecords = [
     applicationLink: "https://www.linkedin.com/jobs/view/4503155905/",
     description: {"ar": "🎓 #التدريب_التعاوني | #الخبر\nتعلن شركة ASMO عن فتح باب التقديم على فرص التدريب التعاوني والتدريب الداخلي، للطلاب والطالبات الراغبين في اكتساب الخبرة العملية وتطوير مهاراتهم المهنية.\nالتخصصات\nالموارد البشرية.\nالمالية والمحاسبة.\nالتسويق والتصميم الجرافيكي.\nإدارة الأعمال.\nالهندسة.\nتقنية المعلومات.\nالأمن السيبراني.\nسلاسل الإمداد.\nالذكاء الاصطناعي.\nمميزات البرنامج\nاكتساب خبرة عملية في بيئة العمل.\nالتوجيه والإرشاد من مختصين.\nالمشاركة في مشاريع عملية.\nتطوير المهارات المهنية.\nالمتطلبات\nأن يكون المتقدم طالبًا جامعيًا.\nامتلاك مهارات التواصل والعمل الجماعي.\nالقدرة على التكيف والرغبة في التعلم.\n\nالتقديمـــــــــــــــــــــــــــــــــــ", "en": "🎓 #Cooperative_Training | #Al_Khobar\nASMO announces the opening of applications for cooperative training and internship opportunities for male and female students who wish to gain practical experience and develop their professional skills.\nSpecialisations\nHuman Resources.\nFinance and Accounting.\nMarketing and Graphic Design.\nBusiness Administration.\nEngineering.\nInformation Technology.\nCybersecurity.\nSupply Chains.\nArtificial Intelligence.\nProgramme Benefits\nGaining practical experience in the work environment.\nMentoring and guidance from experts.\nParticipation in practical projects.\nDevelopment of professional skills.\nRequirements\nThe applicant must be a university student.\nPossess communication and teamwork skills.\nAdaptability and willingness to learn.\n\nIntroduction"},
     addedAt: "2026-12-23T02:50:11+03:00",
+  },
+  {
+    name: "Municipality of the Sacred Capital | أمانة العاصمة المقدسة",
+    logo: {"domain": "hmm.gov.sa", "file": "municipality-of-the-sacred-capital.png"},
+    location: "Mecca, Saudi Arabia",
+    applicationLink: "https://hmm.gov.sa/esrvc/coop.php",
+    description: {"ar": "🎓 #التدريب_التعاوني | #مكة_المكرمة\nتتيح أمانة العاصمة المقدسة لطلاب الجامعات فرصة التقديم على برنامج التدريب التعاوني، بهدف إكسابهم الخبرة العملية وإتاحة الفرصة لتطبيق المعارف الأكاديمية داخل بيئة العمل البلدي.\nالفئة المستهدفة\nطلاب الجامعات.\nمقر التدريب\nمكة المكرمة.\nطريقة التقديم\nعبر بوابة أمانة العاصمة المقدسة الإلكترونية،", "en": "🎓 #Cooperative_Training | #Makkah_Al-Mukarramah\nThe Municipality of the Holy City offers university students the opportunity to apply for the Cooperative Training Programme, with the aim of providing them with practical experience and the opportunity to apply their academic knowledge within the municipal work environment.\nTarget Group\nUniversity students.\nTraining Location\nMakkah Al-Mukarramah.\nApplication Method\nThrough the electronic portal of the Municipality of the Holy City,"},
+    addedAt: "2026-12-23T02:50:21+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
