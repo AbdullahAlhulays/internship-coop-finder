@@ -11960,5 +11960,95 @@
       "posted_at": "2026-12-21T10:26:45+00:00",
       "text": "السلام عليكم،\n\nتعلن Golf Saudi (جولف السعودية) عن توفر فرص تدريب تعاوني (Co-op Training) لطلاب وطالبات تخصص Sport Management أو التخصصات ذات الصلة، وذلك للانضمام في يناير 2027.\n\nالشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه Sport Management أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:\n\nhttps://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109\n\nبالتوفيق للجميع!"
     }
+  },
+  "nobthacv1:2398": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-22T16:54:16+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Golf Saudi | جولف السعودية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "السلام عليكم،\n\nتعلن Golf Saudi (جولف السعودية) عن توفر فرص تدريب تعاوني (Co-op Training) لطلاب وطالبات تخصص علوم الرياضة والتدريب (Sport Science and coaching) أو التخصصات ذات الصلة، وذلك للانضمام في يناير 2027.\n\nالشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه علوم الرياضة والتدريب أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:\n\nhttps://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109\n\nبالتوفيق للجميع!"
+      },
+      "evidence": {
+        "company": "Golf Saudi (جولف السعودية)",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": false,
+      "links": [
+        "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109"
+      ],
+      "message_id": 2398,
+      "permalink": "https://t.me/nobthacv1/2398",
+      "posted_at": "2026-12-22T13:32:48+00:00",
+      "text": "السلام عليكم،\n\nتعلن Golf Saudi (جولف السعودية) عن توفر فرص تدريب تعاوني (Co-op Training) لطلاب وطالبات تخصص علوم الرياضة والتدريب (Sport Science and coaching) أو التخصصات ذات الصلة، وذلك للانضمام في يناير 2027.\n\nالشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه علوم الرياضة والتدريب أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:\n\nhttps://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109\n\nبالتوفيق للجميع!"
+    }
+  },
+  "nobthacv1:2399": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-22T16:54:17+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Municipality of the Sacred Capital | أمانة العاصمة المقدسة",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "🎓 #التدريب_التعاوني | #مكة_المكرمة\nتتيح أمانة العاصمة المقدسة لطلاب الجامعات فرصة التقديم على برنامج التدريب التعاوني، بهدف إكسابهم الخبرة العملية وإتاحة الفرصة لتطبيق المعارف الأكاديمية داخل بيئة العمل البلدي.\nالفئة المستهدفة\nطلاب الجامعات.\nمقر التدريب\nمكة المكرمة.\nطريقة التقديم\nعبر بوابة أمانة العاصمة المقدسة الإلكترونية،"
+      },
+      "evidence": {
+        "company": "أمانة العاصمة المقدسة",
+        "deadline": null,
+        "location": "مكة المكرمة"
+      },
+      "is_opportunity": true,
+      "location": "Mecca, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://hmm.gov.sa/esrvc/coop.php"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://hmm.gov.sa/esrvc/coop.php"
+      ],
+      "message_id": 2399,
+      "permalink": "https://t.me/nobthacv1/2399",
+      "posted_at": "2026-12-22T13:49:52+00:00",
+      "text": "🎓 #التدريب_التعاوني | #مكة_المكرمة\nتتيح أمانة العاصمة المقدسة لطلاب الجامعات فرصة التقديم على برنامج التدريب التعاوني، بهدف إكسابهم الخبرة العملية وإتاحة الفرصة لتطبيق المعارف الأكاديمية داخل بيئة العمل البلدي.\nالفئة المستهدفة\nطلاب الجامعات.\nمقر التدريب\nمكة المكرمة.\nطريقة التقديم\nعبر بوابة أمانة العاصمة المقدسة الإلكترونية،"
+    }
   }
 }
