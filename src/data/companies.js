@@ -1880,6 +1880,13 @@ const companyRecords = [
     deadline: "2027-12-18",
     description: {"ar": "يعلن معهد تعزيز للتدريب (Enhance Training Institute) عن فتح باب التقديم في برنامج التدريب التعاوني للفصل الدراسي الثاني، لإتاحة الفرصة للطلاب والطالبات للعمل على مشاريع فعلية واكتساب خبرة عملية قبل التخرج.\nالمسارات التدريبية\nالتسويق والعلاقات العامة والإعلان.\nالإدارة والموارد البشرية.\nمدة التدريب\nمن 4 إلى 6 أشهر.\nمقر التدريب\nالدمام.\nموعد التقديم\nآخر موعد للتقديم 18 ديسمبر.\nالتقديم", "en": "The Enhance Training Institute announces the opening of applications for the Cooperative Training Programme for the second semester, providing male and female students with the opportunity to work on real projects and gain practical experience before graduation.\nTraining Tracks\nMarketing, Public Relations and Advertising.\nManagement and Human Resources.\nDuration of the Training\nFrom 4 to 6 months.\nTraining Location\nDammam.\nApplication Deadline\nThe deadline for applications is 18 December.\nApplication"},
     addedAt: "2026-12-23T02:49:37+03:00",
+  },
+  {
+    name: "Golf Saudi | جولف السعودية",
+    logo: {"domain": "careers.golfsaudi.com", "file": "golf-saudi.png"},
+    applicationLink: "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109",
+    description: {"ar": "الشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه Sport Management أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:", "en": "Requirements:\n• The applicant must be a Saudi national or the child of a Saudi national.\n• The cooperative training must be a university requirement.\n• The applicant's major must be Sport Management or a related field.\n\nIf you are interested and meet the requirements, please apply via the following link:"},
+    addedAt: "2026-12-23T02:49:52+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
