@@ -11914,5 +11914,50 @@
       "posted_at": "2026-12-23T05:51:42+00:00",
       "text": "#التدريب_التعاوني #الرياض\n\nمركز الأمير سلطان للدراسات والبحوث الدفاعية\n\nالتخصصات:\nإدارة الأعمال.\nالمالية.\nالهندسة الكهربائية والإلكترونية.\nهندسة الحاسب.\nعلوم الحاسب.\n\nالشروط:\nسعودي الجنسية.\nبكالوريوس أو أعلى.\nمعدل لا يقل عن 4 من 5 أو ما يعادله.\nالتدريب متطلب للتخرج.\nاجتياز المقابلة الشخصية.\n\nالمزايا:\nمكافأة مالية شهرية.\nبيئة بحثية ومختبرات.\nشهادة خبرة عند إتمام البرنامج.\n\nتاكدو من التفاصيل الباقية\n\nالتقديم – مركز الأمير سلطان"
     }
+  },
+  "nobthacv1:2407": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-23T23:08:13+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "سول لحلول الأعمال",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "من المعرفة الأكاديمية إلى الخبرة العملية..\n\nتعلن سول لحلول الأعمال عن فتح باب التقديم لبرنامج التدريب التعاوني، لإتاحة الفرصة للطلاب والطالبات لتطبيق معارفهم الأكاديمية، واكتساب الخبرات العملية، وتطوير مهاراتهم المهنية استعدادًا لسوق العمل.\n\n🔗 للتفاصيل والتقديم…⁩"
+      },
+      "evidence": {
+        "company": "سول لحلول الأعمال",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdQxGRoaKpxGnGb4WqLT451nY9ToQKRdwTlfO5I0yDNx917eQ/viewform?pli=1"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSdQxGRoaKpxGnGb4WqLT451nY9ToQKRdwTlfO5I0yDNx917eQ/viewform?pli=1"
+      ],
+      "message_id": 2407,
+      "permalink": "https://t.me/nobthacv1/2407",
+      "posted_at": "2026-12-23T22:29:05+00:00",
+      "text": "من المعرفة الأكاديمية إلى الخبرة العملية..\n\nتعلن سول لحلول الأعمال عن فتح باب التقديم لبرنامج التدريب التعاوني، لإتاحة الفرصة للطلاب والطالبات لتطبيق معارفهم الأكاديمية، واكتساب الخبرات العملية، وتطوير مهاراتهم المهنية استعدادًا لسوق العمل.\n\n🔗 للتفاصيل والتقديم…⁩"
+    }
   }
 }
