@@ -11960,5 +11960,50 @@
       "posted_at": "2026-12-23T22:29:05+00:00",
       "text": "من المعرفة الأكاديمية إلى الخبرة العملية..\n\nتعلن سول لحلول الأعمال عن فتح باب التقديم لبرنامج التدريب التعاوني، لإتاحة الفرصة للطلاب والطالبات لتطبيق معارفهم الأكاديمية، واكتساب الخبرات العملية، وتطوير مهاراتهم المهنية استعدادًا لسوق العمل.\n\n🔗 للتفاصيل والتقديم…⁩"
     }
+  },
+  "nobthacv1:2408": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-26T14:56:32+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Majed Al-Qurashi Company",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "التخصصات\nمحاسبة\nتسويق\nتقنية معلومات"
+      },
+      "evidence": {
+        "company": "شركة ماجد القرشي (Majed Al-Qurashi Company)",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfWDvscPCSRWWLuhzmLrWaG4VLc4dBZjD2Seb6EF_r6jy_TeQ/viewform"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSfWDvscPCSRWWLuhzmLrWaG4VLc4dBZjD2Seb6EF_r6jy_TeQ/viewform"
+      ],
+      "message_id": 2408,
+      "permalink": "https://t.me/nobthacv1/2408",
+      "posted_at": "2026-12-26T13:38:42+00:00",
+      "text": "🎓 #التدريب_التعاوني\n\nتعلن شركة ماجد القرشي (Majed Al-Qurashi Company) عن فتح باب التقديم على فرص التدريب التعاوني،\n\nالتخصصات\nمحاسبة\nتسويق\nتقنية معلومات\n\nللتقديم_________________"
+    }
   }
 }
