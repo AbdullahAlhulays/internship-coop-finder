@@ -5263,6 +5263,281 @@
       "text": "📢 فرصة تدريب – التسويق\n\nتعلن شركة النهدي الطبية عن توفر فرص تدريب لطلاب وطالبات تخصص التسويق في مدينة جدة عبر منصة NKTA.\n\n📍 الموقع: طريق الملك عبدالعزيز (حضوري)\n🕐 مدة التدريب: 24 أسبوعًا\n💰 المكافأة: 4,000 ريال شهريًا\n\nيشترط استيفاء المتطلبات الموضحة في المنصة.\n\n📩 للتقديم:\nالتسجيل بالبريد الجامعي والتقديم على الفرصة عبر منصة NKTA:\nhttps://nktaksa.com/student/register\n\nفالكم التوفيق."
     }
   },
+  "SALTRAI:6216": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-27T13:29:41+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "PCG",
+      "confidence": 0.8,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "PCG",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "Internship Program",
+      "type": "internship",
+      "url": "https://forms.monday.com/forms/e796748eeecc33b4072f0f06d1d91bc8?r=use1"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://forms.monday.com/forms/e796748eeecc33b4072f0f06d1d91bc8?r=use1"
+      ],
+      "message_id": 6216,
+      "permalink": "https://t.me/SALTRAI/6216",
+      "posted_at": "2026-12-27T11:59:04+00:00",
+      "text": "Internship Program | PCG\n- Registration: Apply Now"
+    }
+  },
+  "SALTRAI:6220": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-27T13:30:33+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "ترشيد",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "ترشيد",
+        "deadline": null,
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "http://ftn.sa/opportunity/10635"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "http://ftn.sa/opportunity/10635",
+        "http://ftn.sa/opportunity/10636",
+        "http://ftn.sa/opportunity/10631",
+        "http://ftn.sa/opportunity/10637",
+        "http://ftn.sa/opportunity/10587",
+        "https://x.com/TheFtnSa/status/2136882987660648845",
+        "https://linktr.ee/FtnSa"
+      ],
+      "message_id": 6220,
+      "permalink": "https://t.me/SALTRAI/6220",
+      "posted_at": "2026-12-27T12:51:21+00:00",
+      "text": "طالب تدور تعاوني ولا خريج تدور أول فرصة؟ هذي فرص اليوم 👇\nالسبت 26 ديسمبر\n\n🎓 للطلاب (تعاوني وتدريب):\n\n• ترشيد، تدريب تعاوني في الرياض لـ 13 تخصص بمكافأة 3,000 ريال شهريًا\nftn.sa/opportunity/10635\n\n• عزم السعودية، برنامج عازِم التدريبي 6 أشهر في الرياض لطلاب الحاسب والأعمال والهندسة والمحاسبة\nftn.sa/opportunity/10636\n\n• قولف السعودية، تدريب تعاوني في علوم الرياضة والتدريب بالرياض\n⏳ يقفل 10 يناير\nftn.sa/opportunity/10631\n\n• مساندة (التركي القابضة)، تدريب تعاوني في دعم الأعمال بالدمام لطلاب إدارة الأعمال والمشاريع\nftn.sa/opportunity/10637\n\n📚 منح دراسية:\n\n• جامعة محمد بن زايد للذكاء الاصطناعي، 100 مقعد ممول بالكامل لماجستير ودكتوراه الأحياء الحاسوبية\n⏳ يقفل 22 يناير\nftn.sa/opportunity/10587\n\nمنشن واحد يدور تدريب، واحفظ التغريدة عشان ترجع لها 🔖\n#فطن_اليوم\n\nالتفاصيل والتقديم: https://x.com/TheFtnSa/status/2136882987660648845\n\nتبا فُرص أكثر ؟ تحصلنا في جميع المنصات هنا https://linktr.ee/FtnSa"
+    }
+  },
+  "SALTRAI:6226": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-27T13:30:58+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "PwC",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "بي دبليو سي (PwC)",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني في الضرائب",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8670?utm_source=app_share&utm_medium=share"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8670?utm_source=app_share&utm_medium=share",
+        "https://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8&l=ar",
+        "https://play.google.com/store/apps/details?id=com.saudiemp.app&hl=ar"
+      ],
+      "message_id": 6226,
+      "permalink": "https://t.me/SALTRAI/6226",
+      "posted_at": "2026-12-27T12:54:13+00:00",
+      "text": "بي دبليو سي (PwC) تفتح برنامج التدريب التعاوني في الضرائب\n\nhttps://www.saudiemp.com/job/8670?utm_source=app_share&utm_medium=share\n\nلتجربة أفضل استخدم تطبيق توظيف السعودية\nآيفون:\n\nhttps://apps.apple.com/sa/app/id6828796815?pt=129708895&ct=app_share&mt=8&l=ar\n\nأندرويد:\n\nhttps://play.google.com/store/apps/details?id=com.saudiemp.app&hl=ar"
+    }
+  },
+  "SALTRAI:6227": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-27T13:30:58+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Digital Government Authority | هيئة الحكومة الرقمية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "هيئة الحكومة الرقمية",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "التدريب التعاوني",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8680t"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8680t",
+        "https://www.saudiemp.com/app"
+      ],
+      "message_id": 6227,
+      "permalink": "https://t.me/SALTRAI/6227",
+      "posted_at": "2026-12-27T12:54:13+00:00",
+      "text": "هيئة الحكومة الرقمية تفتح التدريب التعاوني لطلاب الجامعات\n\nhttps://www.saudiemp.com/job/8680t\n\n📱لتجربة أفضل استخدم تطبيق توظيف السعودية\nhttps://www.saudiemp.com/app"
+    }
+  },
+  "SALTRAI:6228": {
+    "decision": {
+      "action": "update",
+      "changes": {
+        "description": {
+          "ar": "ندوّر مصممين ومصممات 🎨 والتقديم مفتوح أيضًا في التسويق والمحتوى والموارد البشرية وتطوير الأعمال وغيرها.\n\nمشاريع فعلية ومشرف يتابعك."
+        }
+      },
+      "existing_index": 140,
+      "reason": "existing card has no description, this post provides verified details"
+    },
+    "delivery": {
+      "queued_at": "2026-12-27T13:30:58+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "INVENU | إنفينو",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "ندوّر مصممين ومصممات 🎨 والتقديم مفتوح أيضًا في التسويق والمحتوى والموارد البشرية وتطوير الأعمال وغيرها.\n\nمشاريع فعلية ومشرف يتابعك."
+      },
+      "evidence": {
+        "company": "إنفينو (INVENU)",
+        "deadline": null,
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "https://invenu-hr.com/j/n58s2qkn"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://invenu-hr.com/j/n58s2qkn"
+      ],
+      "message_id": 6228,
+      "permalink": "https://t.me/SALTRAI/6228",
+      "posted_at": "2026-12-27T12:54:13+00:00",
+      "text": "🎓 تدريب تعاوني في إنفينو (INVENU) بالرياض\n\nندوّر مصممين ومصممات 🎨 والتقديم مفتوح أيضًا في التسويق والمحتوى والموارد البشرية وتطوير الأعمال وغيرها.\n\nمشاريع فعلية ومشرف يتابعك.\n\nالتقديم:\nhttps://invenu-hr.com/j/n58s2qkn"
+    }
+  },
+  "SALTRAI:6231": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-27T13:31:02+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "National Center for Road Safety | المركز الوطني لسلامة النقل",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "للمهتمين بالالتحاق ببرنامج التدريب التعاوني لدى المركز الوطني لسلامة النقل، يرجى تعبئة نموذج إبداء الرغبة عبر الرابط التالي"
+      },
+      "evidence": {
+        "company": "المركز الوطني لسلامة النقل",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://forms.cloud.microsoft/r/wTJXf5jat2"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://forms.cloud.microsoft/r/wTJXf5jat2"
+      ],
+      "message_id": 6231,
+      "permalink": "https://t.me/SALTRAI/6231",
+      "posted_at": "2026-12-27T12:54:13+00:00",
+      "text": "للمهتمين بالالتحاق ببرنامج التدريب التعاوني لدى المركز الوطني لسلامة النقل، يرجى تعبئة نموذج إبداء الرغبة عبر الرابط التالي:https://forms.cloud.microsoft/r/wTJXf5jat2"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
