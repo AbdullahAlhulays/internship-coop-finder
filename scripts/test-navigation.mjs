@@ -55,9 +55,19 @@ try {
   await detailLink.click();
   await expect(page.locator(".company-detail-card")).toBeVisible();
   assert.equal(new URL(page.url()).pathname, detailHref);
+  const schema = page.locator("head #page-schema");
+  await expect(schema).toHaveCount(1);
+  const detail = JSON.parse(await schema.textContent());
+  assert.equal(detail.name, await page.title());
+  assert.equal(detail.url, await page.locator('link[rel="canonical"]').getAttribute("href"));
+  assert.equal(new URL(detail.url).pathname, detailHref);
+  assert.equal(detail.breadcrumb.itemListElement[1].item, detail.url);
+  await expect(page.locator("#website-schema")).toHaveCount(0);
   assert.equal(await page.evaluate(() => window.__sameDocument), "public-route");
   await page.goBack();
   await expect(page.locator(".company-card").first()).toBeVisible();
+  await expect(page.locator("#website-schema")).toHaveCount(1);
+  await expect(schema).toHaveCount(0);
   await page.locator(".site-navigation .primary-nav").getByRole("link", { name: "Build CV", exact: true }).hover();
   await page.locator(".site-navigation .primary-nav").getByRole("link", { name: "Build CV", exact: true }).click();
   await expect(page.locator(".cv-dashboard-heading")).toBeVisible();
@@ -66,6 +76,7 @@ try {
   await page.locator(".cv-resume-preview-button").first().click();
   await expect(page.getByLabel("Full name", { exact: true })).toHaveValue("Navigation Persistence Check");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+  await expect(page.locator("head #website-schema, head #page-schema, link[hreflang]")).toHaveCount(0);
   assert.deepEqual(privateLeaks, []);
   assert.deepEqual(errors, []);
   await context.close();

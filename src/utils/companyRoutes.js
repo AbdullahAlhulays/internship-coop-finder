@@ -3,7 +3,6 @@ import { getMessages } from "../locales/messages.js";
 import {
   DEFAULT_LOCALE,
   getLocalizedCompanyDescription,
-  getLocalizedLocation,
   localizePathname,
   normalizePathname,
   stripLocaleFromPathname,
@@ -120,102 +119,7 @@ export function getCompanyPath(slug, locale = DEFAULT_LOCALE) {
   return localizePathname(`/companies/${slug}`, locale);
 }
 
-export function getCompanyPageTitle(company, locale = DEFAULT_LOCALE) {
-  const name = getEnglishCompanyName(company?.name);
-
-  return getMessages(locale).seo.companyTitle(name);
-}
-
-function trimDescription(description, maxLength = 160) {
-  const normalized = description.replace(/\s+/g, " ").trim();
-
-  if (normalized.length <= maxLength) {
-    return normalized;
-  }
-
-  const shortened = normalized.slice(0, maxLength - 1);
-  const lastSpace = shortened.lastIndexOf(" ");
-  const endIndex = lastSpace > maxLength - 24 ? lastSpace : shortened.length;
-
-  return `${shortened.slice(0, endIndex)}\u2026`;
-}
-
-function getDescriptionDetail(description) {
-  const lines = description
-    .split(/\n+/)
-    .map((line) => line.replace(/^[\s\u2022\-]+/, "").trim())
-    .filter(Boolean);
-
-  return (
-    lines.find((line) => line.length >= 45 && /[.!?\u061f\u3002]$/.test(line)) ??
-    lines.find((line) => line.length >= 45) ??
-    lines.find((line) => line.length >= 20) ??
-    ""
-  );
-}
-
-export function getCompanyPageDescription(
-  company,
-  locale = DEFAULT_LOCALE,
-) {
-  const description = getLocalizedCompanyDescription(company, locale);
-
-  if (description) {
-    const name =
-      locale === "ar"
-        ? company.name
-            .split("|")
-            .map((part) => part.trim())
-            .find((part) => /[\u0600-\u06ff]/.test(part)) ??
-          getEnglishCompanyName(company.name)
-        : getEnglishCompanyName(company.name);
-    const type = locale === "ar" ? "\u0641\u0631\u0635\u0629 \u062a\u062f\u0631\u064a\u0628" : "training opportunity";
-    const location =
-      locale === "en" && company.location?.trim()
-        ? ` in ${company.location.trim()}`
-        : "";
-    const detail = getDescriptionDetail(description).replace(/[.!?\u061f\u3002]+$/, "");
-    const listedDate = company.addedAt?.slice(0, 10);
-    const listingNote = listedDate
-      ? locale === "ar" ? `أضيفت ${listedDate}. ` : `Listed ${listedDate}. `
-      : "";
-    const intro =
-      locale === "ar"
-        ? `${type} لدى ${name}. ${listingNote}`
-        : `${name} ${type}${location}. ${listingNote}`;
-
-    const summary = `${intro}${detail}.`;
-    return trimDescription(summary.length >= 50 ? summary : `${summary} ${getMessages(locale).seo.companyDescription(name)}`);
-  }
-
-  if (hasRestoredCompanyPage(company)) {
-    const name =
-      locale === "ar"
-        ? getRestoredArabicCompanyName(company)
-        : getEnglishCompanyName(company.name);
-    const type = locale === "ar" ? "\u0641\u0631\u0635\u0629 \u062a\u062f\u0631\u064a\u0628" : "training opportunity";
-    const location = company.location?.trim()
-      ? locale === "ar"
-        ? ` في ${getLocalizedLocation(company.location, locale)}`
-        : ` in ${company.location.trim()}`
-      : "";
-    const status = company.isClosed
-      ? locale === "ar"
-        ? "التقديم مغلق. "
-        : "Applications are marked closed. "
-      : "";
-
-    return trimDescription(
-      locale === "ar"
-        ? `${type} لدى ${name}${location}. ${status}اطلع على التفاصيل المتاحة ومصدر التقديم في فرصتي.`
-        : `${name}: ${type}${location}. ${status}View recorded details and the application source on Fursati.`,
-    );
-  }
-
-  const name = getEnglishCompanyName(company?.name);
-
-  return getMessages(locale).seo.companyDescription(name);
-}
+export { getCompanyPageTitle, getCompanyPageDescription } from "./listingMetadata.js";
 
 export function getHomePageTitle(locale = DEFAULT_LOCALE) {
   return getMessages(locale).seo.homeTitle;

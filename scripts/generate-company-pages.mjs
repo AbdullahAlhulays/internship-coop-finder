@@ -1,3 +1,4 @@
+import { getPageSchema } from "../src/utils/pageSchema.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -191,15 +192,9 @@ function renderDocument({
   if (!websiteSchema) {
     document = document.replace(/\s*<script type="application\/ld\+json" id="website-schema">.*?<\/script>/s, "");
   }
-  if (modifiedAt) {
-    const pageSchema = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: title,
-      url: canonicalUrl,
-      inLanguage: locale,
-      dateModified: modifiedAt,
-    }).replace(/</g, "\\u003c");
+  const schema = getPageSchema({ canonicalUrl, title, description, modifiedAt });
+  if (schema) {
+    const pageSchema = JSON.stringify(schema).replace(/</g, "\\u003c");
     document = document.replace(
       "</head>",
       `    <script type="application/ld+json" id="page-schema">${pageSchema}</script>\n  </head>`,

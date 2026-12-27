@@ -1,3 +1,4 @@
+import { getPageSchema } from "../utils/pageSchema.js";
 import { useEffect } from "react";
 
 function ensureMeta(name) {
@@ -93,21 +94,15 @@ export default function useDocumentMetadata({
     }
 
     let pageSchema = document.getElementById("page-schema");
-    if (modifiedAt) {
+    const data = noIndex ? null : getPageSchema({ canonicalUrl, title, description, modifiedAt });
+    if (data) {
       if (!pageSchema) {
         pageSchema = document.createElement("script");
         pageSchema.id = "page-schema";
         pageSchema.type = "application/ld+json";
         document.head.append(pageSchema);
       }
-      pageSchema.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: title,
-        url: canonicalUrl,
-        inLanguage: new URL(canonicalUrl).pathname.startsWith("/ar") ? "ar" : "en",
-        dateModified: modifiedAt,
-      });
+      pageSchema.textContent = JSON.stringify(data);
     } else {
       pageSchema?.remove();
     }

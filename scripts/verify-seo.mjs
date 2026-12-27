@@ -38,11 +38,42 @@ function htmlFile(pagePath) {
 }
 
 const descriptions = { en: new Set(), ar: new Set() };
+const titles = new Set();
 const publishedBySlug = new Map(published.map((entry) => [entry.slug, entry.company]));
 for (const pagePath of paths) {
   const html = await readFile(path.join(dist, htmlFile(pagePath)), "utf8");
   const canonical = getCanonicalUrl(pagePath);
   const locale = pagePath === "/ar" || pagePath.startsWith("/ar/") ? "ar" : "en";
+  const enPath = locale === "ar" ? pagePath.slice(3) || "/" : pagePath;
+  const arPath = enPath === "/" ? "/ar" : "/ar" + enPath;
+  const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+  const snippet = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && snippet && !titles.has(title), pagePath + ": missing metadata or duplicate title");
+  titles.add(title);
+  assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, pagePath);
+  assert.equal((html.match(/hreflang="/g) ?? []).length, 3, pagePath);
+  assert.ok(html.includes('dir="' + (locale === "ar" ? "rtl" : "ltr") + '"'), pagePath);
+  assert.doesNotMatch(html, /<meta [^>]*noindex/i, pagePath);
+  for (const [lang, target] of [["ar", arPath], ["en", enPath], ["x-default", enPath]]) {
+    assert.ok(html.includes('hreflang="' + lang + '" href="' + getCanonicalUrl(target) + '"'), pagePath);
+  }
+  for (const [key, value] of [["title", title], ["description", snippet]]) {
+    assert.ok(html.includes('property="og:' + key + '" content="' + value + '"'), pagePath);
+    assert.ok(html.includes('name="twitter:' + key + '" content="' + value + '"'), pagePath);
+  }
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)];
+  assert.equal(schemas.length, 1, pagePath);
+  if (enPath !== "/") {
+    const schema = JSON.parse(schemas[0][1]);
+    const home = locale === "ar" ? "/ar" : "/";
+    assert.equal(schema["@type"], "WebPage");
+    assert.equal(schema.inLanguage, locale);
+    assert.equal(schema.url, canonical);
+    assert.equal(schema.breadcrumb["@type"], "BreadcrumbList");
+    assert.deepEqual(schema.breadcrumb.itemListElement.map(x => [x.position, x.item]),
+      [[1, getCanonicalUrl(home)], [2, canonical]]);
+    assert.ok(html.includes('href="' + home + '"'), pagePath + ": home link");
+  }
   assert.match(html, new RegExp(`<html lang="${locale}"`), pagePath);
   assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), pagePath);
   assert.ok(html.includes(`<meta property="og:url" content="${canonical}" />`), pagePath);
@@ -54,6 +85,8 @@ for (const pagePath of paths) {
   if (pagePath.includes("/companies/")) {
     const slug = pagePath.split("/").at(-1);
     const company = publishedBySlug.get(slug);
+    if (company.isClosed) assert.ok(snippet.includes(locale === "ar" ? "التقديم مغلق" : "Applications closed"), pagePath);
+    assert.doesNotMatch(snippet, /https?:\/\/|&#10;|&amp;#10;|undefined|\[object Object\]/, pagePath);
     const description = html.match(/<meta name="description" content="([^"]+)"/s)?.[1];
     assert.ok(description && description.length > 50, `${pagePath}: description`);
     assert.ok(!descriptions[locale].has(description), `${pagePath}: unique description`);
@@ -83,6 +116,9 @@ for (const { company, slug } of getCompanyPageEntries(companies)) {
 
 for (const homepage of ["index.html", "ar.html"]) {
   const html = await readFile(path.join(dist, homepage), "utf8");
+  const prefix = homepage === "ar.html" ? "/ar" : "";
+  const linked = [...html.matchAll(/<a href="([^"]*\/companies\/[^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(new Set(linked), new Set(published.map(({ slug }) => prefix + "/companies/" + slug)), homepage);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json" id="website-schema">(.*?)<\/script>/s)?.[1] ?? "null");
   assert.equal(schema["@type"], "WebSite");
   assert.equal(schema.name, "Fursati");
