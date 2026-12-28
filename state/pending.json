@@ -5544,6 +5544,467 @@
       "text": "للمهتمين بالالتحاق ببرنامج التدريب التعاوني لدى المركز الوطني لسلامة النقل، يرجى تعبئة نموذج إبداء الرغبة عبر الرابط التالي:https://forms.cloud.microsoft/r/wTJXf5jat2"
     }
   },
+  "SALTRAI:6235": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:36:22+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Al Rajhi Al Bina | الراجحي للبناء",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة CareerLink عن توفر فرصة تدريب تعاوني لدى شركة الراجحي للبناء في مدينة الرياض في عدد من التخصصات الهندسية والإدارية. إذا كنت تبحث عن فرصة تدريب تعاوني وينطبق عليك أحد التخصصات المطلوبة، نأمل تعبئة النموذج وإرفاق السيرة الذاتية من خلال الرابط التالي:"
+      },
+      "evidence": {
+        "company": "الراجحي للبناء",
+        "deadline": null,
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScIXts3o8EPX5NngQN1yBZ3VAhbJUoseTupr49Go61B6PeE4Q/viewform?usp=header"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://docs.google.com/forms/d/e/1FAIpQLScIXts3o8EPX5NngQN1yBZ3VAhbJUoseTupr49Go61B6PeE4Q/viewform?usp=header",
+        "https://docs.google.com/forms/d/e/1FAIpQLScIXts3o8EPX5NngQN1yBZ3VAhbJUoseTupr49Go61B6PeE4Q/viewform?usp=header]"
+      ],
+      "message_id": 6235,
+      "permalink": "https://t.me/SALTRAI/6235",
+      "posted_at": "2026-12-28T14:12:13+00:00",
+      "text": "السلام عليكم ورحمه الله وبركاته\n\nتعلن شركة CareerLink.\n\nعن توفر فرصة تدريب تعاوني لدى شركة الراجحي للبناء في مدينة الرياض في عدد من التخصصات الهندسية والإدارية.\n\nإذا كنت تبحث عن فرصة تدريب تعاوني وينطبق عليك أحد التخصصات المطلوبة، نأمل تعبئة النموذج وإرفاق السيرة الذاتية من خلال الرابط التالي:\n\n[https://docs.google.com/forms/d/e/1FAIpQLScIXts3o8EPX5NngQN1yBZ3VAhbJUoseTupr49Go61B6PeE4Q/viewform?usp=header]\n\nنتطلع لانضمامكم إلينا! 🌟"
+    }
+  },
+  "SALTRAI:6238": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:36:30+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "جيل يصنع",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "خلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب."
+      },
+      "evidence": {
+        "company": "جيل يصنع",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني لعام 2027",
+      "type": "coop",
+      "url": "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
+      ],
+      "message_id": 6238,
+      "permalink": "https://t.me/SALTRAI/6238",
+      "posted_at": "2026-12-28T14:13:57+00:00",
+      "text": "جيل يصنع | 2027\n\nخلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب.\n\nللتقديم:\nhttps://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
+    }
+  },
+  "SALTRAI:6239": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:36:30+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية بالمدينة المنورة",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "🔴 التخصصات المتاحة:\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية"
+      },
+      "evidence": {
+        "company": "مجمّع الملك عبدالعزيز للمكتبات الوقفية بالمدينة المنورة",
+        "deadline": null,
+        "location": "المدينة المنورة"
+      },
+      "is_opportunity": true,
+      "location": "Medina, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "فرص تدريب تعاوني",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8728t"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://www.saudiemp.com/job/8728t",
+        "https://www.saudiemp.com/app"
+      ],
+      "message_id": 6239,
+      "permalink": "https://t.me/SALTRAI/6239",
+      "posted_at": "2026-12-28T14:13:57+00:00",
+      "text": "فرص تدريب تعاوني بمجمع الملك عبدالعزيز للمكتبات الوقفية بالمدينة المنورة\n\n🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية\n\n🔗 رابط التقديم\nhttps://www.saudiemp.com/job/8728t\n\n📱للمزيد من فرص التدريب التعاوني عبر تطبيق توظيف السعودية على الأيفون والأندرويد:\nhttps://www.saudiemp.com/app"
+    }
+  },
+  "SALTRAI:6240": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:36:37+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "الهيئة العامة للعناية بشؤون الحرمين",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "▪️ المجالات: الهندسية، المالية، العامة، الإعلام، الأمن والسلامة، التقنية والأمن السيبراني.\n▪️ مقرات التدريب: مكة المكرمة والمدينة المنورة.\n\n1- مقر مكة المكرمة:\nct@gph.gov.sa\n2- مقر المدينة المنورة:\nShm.m@gph.gov.sa\n\nالمصدر: https://lik.ad/sxrgo"
+      },
+      "evidence": {
+        "company": "الهيئة العامة للعناية بشؤون الحرمين",
+        "deadline": null,
+        "location": "مكة المكرمة والمدينة المنورة"
+      },
+      "is_opportunity": true,
+      "location": "Mecca and Medina, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني للطلاب والطالبات",
+      "type": "coop",
+      "url": "https://lik.ad/sxrgo"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://lik.ad/sxrgo"
+      ],
+      "message_id": 6240,
+      "permalink": "https://t.me/SALTRAI/6240",
+      "posted_at": "2026-12-28T14:13:57+00:00",
+      "text": "*(🔴) الهيئة العامة للعناية بشؤون الحرمين تعلن برنامج التدريب التعاوني للطلاب والطالبات:*\n\n▪️ المجالات: الهندسية، المالية، العامة، الإعلام، الأمن والسلامة، التقنية والأمن السيبراني.\n▪️ مقرات التدريب: مكة المكرمة والمدينة المنورة.\n\n1- مقر مكة المكرمة:\nct@gph.gov.sa\n2- مقر المدينة المنورة:\nShm.m@gph.gov.sa\n\nالمصدر: https://lik.ad/sxrgo"
+    }
+  },
+  "SALTRAI:6241": {
+    "decision": {
+      "action": "update",
+      "changes": {
+        "description": {
+          "ar": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني للطلاب والطالبات في تخصص التصميم الجرافيكي بمدينة الرياض."
+        }
+      },
+      "existing_index": 118,
+      "reason": "existing card has no description, this post provides verified details"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:36:40+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "عزم الإنجاز",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني للطلاب والطالبات في تخصص التصميم الجرافيكي بمدينة الرياض."
+      },
+      "evidence": {
+        "company": "شركة عزم الإنجاز",
+        "deadline": null,
+        "location": "الرياض"
+      },
+      "is_opportunity": true,
+      "location": "Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني | تصميم جرافيك",
+      "type": "coop",
+      "url": "https://forms.gle/ToZpPYQyiYpmEGFp7"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://forms.gle/ToZpPYQyiYpmEGFp7"
+      ],
+      "message_id": 6241,
+      "permalink": "https://t.me/SALTRAI/6241",
+      "posted_at": "2026-12-28T14:13:57+00:00",
+      "text": "📢 فرصة تدريب تعاوني | تصميم جرافيك\n\nتعلن شركة عزم الإنجاز عن توفر فرصة تدريب تعاوني للطلاب والطالبات في تخصص التصميم الجرافيكي بمدينة الرياض.\n\n📩 للراغبين بالتقديم، يرجى\nإرفاق السيرة الذاتية من خلال الرابط:\nhttps://forms.gle/ToZpPYQyiYpmEGFp7"
+    }
+  },
+  "SALTRAI:6242": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:36:47+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "شركة العناية الطبية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "فرصة تدريب تعاوني 💼\n\nتم فتح باب التدريب التعاوني لدى شركة العناية الطبية لطلاب وطالبات الجامعات والكليات والمعاهد، ضمن جهودنا لدعم وتأهيل الكفاءات الشابة لسوق العمل من خلال بيئة عمل احترافية وتدريب عملي مميز.\n\n📌 تسويق / سكرتارية / إدارة مكتبية / إدارة اعمال عامه\n\n🕒 مدة التدريب: حسب متطلبات الجامعة\n📍موقع التدريب: شمال الرياض\n\n🎯 شروط التقديم:\n\nأن يكون الطالب/ـة في مرحلة التدريب التعاوني\n\nالالتزام والانضباط طوال فترة التدريب\n\nتعبئة نموذج التسجيل بالرابط أدناه\n\n🔗 للتقديم، يرجى تعبئة النموذج عبر الرابط التالي:\n\nhttps://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV--8BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
+      },
+      "evidence": {
+        "company": "شركة العناية الطبية",
+        "deadline": null,
+        "location": "شمال الرياض"
+      },
+      "is_opportunity": true,
+      "location": "North Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV--8BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV--8BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
+      ],
+      "message_id": 6242,
+      "permalink": "https://t.me/SALTRAI/6242",
+      "posted_at": "2026-12-28T14:13:57+00:00",
+      "text": "فرصة تدريب تعاوني 💼\n\nتم فتح باب التدريب التعاوني لدى شركة العناية الطبية لطلاب وطالبات الجامعات والكليات والمعاهد، ضمن جهودنا لدعم وتأهيل الكفاءات الشابة لسوق العمل من خلال بيئة عمل احترافية وتدريب عملي مميز.\n\n📌 تسويق / سكرتارية / إدارة مكتبية / إدارة اعمال عامه\n\n🕒 مدة التدريب: حسب متطلبات الجامعة\n📍موقع التدريب: شمال الرياض\n\n🎯 شروط التقديم:\n\nأن يكون الطالب/ـة في مرحلة التدريب التعاوني\n\nالالتزام والانضباط طوال فترة التدريب\n\nتعبئة نموذج التسجيل بالرابط أدناه\n\n🔗 للتقديم، يرجى تعبئة النموذج عبر الرابط التالي:\n\nhttps://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV--8BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
+    }
+  },
+  "SALTRAI:6244": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:36:55+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": "2027-01-07",
+      "deadline_raw": "الخميس 7 يناير 2027م",
+      "description": {
+        "ar": "⭕️ | مجمع الملك عبدالعزيز للمكتبات الوقفية يعلن إطلاق برنامج التدريب التعاوني (طلاب / طالبات) للفصل الدراسي الثاني 2026–2027م في عدة تخصصات\n\n📗 التخصصات: (العلمية - الإدارية - الإعلامية - الهندسية، وأخرى).\n📆 التقديم متاح الآن وينتهي الخميس 7 يناير 2027م."
+      },
+      "evidence": {
+        "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية",
+        "deadline": "الخميس 7 يناير 2027م",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني (طلاب / طالبات) للفصل الدراسي الثاني 2026–2027م",
+      "type": "coop",
+      "url": "https://wdeftksa.com/sa/jobs/101374"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": true,
+      "links": [
+        "https://api.whatsapp.com/send?text=%D9%85%D8%AC%D9%85%D8%B9+%D8%A7%D9%84%D9%85%D9%84%D9%83+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2+%D9%84%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA+%D8%A7%D9%84%D9%88%D9%82%D9%81%D9%8A%D8%A9+%D9%8A%D8%B9%D9%84%D9%86+%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8+%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A+%D9%84%D9%84%D9%81%D8%B5%D9%84+%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A+2027%D9%85+-+https%3A%2F%2Fwww.wdeftksa.com%2Fsa%2Fjobs%2F101374+-+%D8%B1%D8%A7%D8%A8%D8%B7+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%3A+https%3A%2F%2Ft.me%2Fcd4cd",
+        "https://wdeftksa.com/sa/jobs/101374"
+      ],
+      "message_id": 6244,
+      "permalink": "https://t.me/SALTRAI/6244",
+      "posted_at": "2026-12-28T14:14:23+00:00",
+      "text": "⭕️ | مجمع الملك عبدالعزيز للمكتبات الوقفية يعلن إطلاق برنامج التدريب التعاوني (طلاب / طالبات) للفصل الدراسي الثاني 2026–2027م في عدة تخصصات\n\n📗 التخصصات: (العلمية - الإدارية - الإعلامية - الهندسية، وأخرى).\n📆 التقديم متاح الآن وينتهي الخميس 7 يناير 2027م.\n\n🔗 انشر الخبر عبر (whatsapp):\nاضغط هنا\n\n↩️ للتقديم (https://wdeftksa.com/sa/jobs/101374)"
+    }
+  },
+  "SALTRAI:6248": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:37:31+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Rakiz | ركيز",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "شركة ركيز سلسلة أعمال لحاضنات ومسرعات الأعمال",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://darbak.space/apply/rakiz"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://darbak.space/apply/rakiz"
+      ],
+      "message_id": 6248,
+      "permalink": "https://t.me/SALTRAI/6248",
+      "posted_at": "2026-12-28T14:26:55+00:00",
+      "text": "شركة ركيز سلسلة أعمال لحاضنات ومسرعات الأعمال\nhttps://darbak.space/apply/rakiz تستقبل طلبات التدريب التعاوني"
+    }
+  },
+  "SALTRAI:6251": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:37:54+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Ministry of Tourism | وزارة السياحة",
+      "confidence": 0.95,
+      "contact": null,
+      "deadline": "2026-12-16",
+      "deadline_raw": "يوم الأربعاء 2026/12/16م",
+      "description": {
+        "ar": "(🔴) وزارة السياحة تعلن فتح التقديم في (برنامج التدريب التعاوني لعام 2027م):\n⭐️ بالتعاون مع صندوق تنمية الموارد البشرية (هدف).\n⭐️ الفئة المستهدفة (طلبة الجامعات في مرحلة البكالوريوس).\n🗓 يبدأ التقديم يوم الأربعاء 2026/12/16م.\n✅ رابط التقديم لمنصة طاقات: https://lik.ad/yrifi\nالمصدر: https://x.com/Saudi_MT/status/2133193749807173702"
+      },
+      "evidence": {
+        "company": "وزارة السياحة",
+        "deadline": "يوم الأربعاء 2026/12/16م",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني لعام 2027م",
+      "type": "coop",
+      "url": "https://lik.ad/yrifi"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://lik.ad/yrifi",
+        "https://x.com/Saudi_MT/status/2133193749807173702"
+      ],
+      "message_id": 6251,
+      "permalink": "https://t.me/SALTRAI/6251",
+      "posted_at": "2026-12-28T14:26:55+00:00",
+      "text": "(🔴) وزارة السياحة تعلن فتح التقديم في (برنامج التدريب التعاوني لعام 2027م):\n\n⭐️ بالتعاون مع صندوق تنمية الموارد البشرية (هدف).\n⭐️ الفئة المستهدفة (طلبة الجامعات في مرحلة البكالوريوس).\n🗓 يبدأ التقديم يوم الأربعاء 2026/12/16م.\n\n✅ رابط التقديم لمنصة طاقات: https://lik.ad/yrifi\n\nالمصدر: https://x.com/Saudi_MT/status/2133193749807173702"
+    }
+  },
+  "SALTRAI:6252": {
+    "decision": {
+      "action": "update",
+      "changes": {
+        "description": {
+          "ar": "(🔴) وزارة النقل والخدمات اللوجستية تعلن بدء التقديم في برنامج (التدريب التعاوني):\n⭐️ الفئة المستهدفة: طلاب وطالبات الجامعات والكليات المعتمدة.\n⭐️ مدة البرنامج: ٨ أسابيع (٥ أيام في الأسبوع).\n🗓 يبدأ التقديم الأحد ٢٠٢٦/١٢/٢٠م وينتهي الخميس ٢٠٢٦/١٢/٢٤م.\n✅ رابط التقديم المباشر لدى الوزارة: https://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776\nالمصدر: https://x.com/SaudiTransport/status/2134568762212814984"
+        }
+      },
+      "existing_index": 229,
+      "reason": "existing card has no description, this post provides verified details"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:38:02+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Ministry of Transport | وزارة النقل والخدمات اللوجستية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": "2026-12-24",
+      "deadline_raw": "الخميس ٢٠٢٦/١٢/٢٤م",
+      "description": {
+        "ar": "(🔴) وزارة النقل والخدمات اللوجستية تعلن بدء التقديم في برنامج (التدريب التعاوني):\n⭐️ الفئة المستهدفة: طلاب وطالبات الجامعات والكليات المعتمدة.\n⭐️ مدة البرنامج: ٨ أسابيع (٥ أيام في الأسبوع).\n🗓 يبدأ التقديم الأحد ٢٠٢٦/١٢/٢٠م وينتهي الخميس ٢٠٢٦/١٢/٢٤م.\n✅ رابط التقديم المباشر لدى الوزارة: https://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776\nالمصدر: https://x.com/SaudiTransport/status/2134568762212814984"
+      },
+      "evidence": {
+        "company": "وزارة النقل والخدمات اللوجستية",
+        "deadline": "الخميس ٢٠٢٦/١٢/٢٤م",
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776"
+    },
+    "post": {
+      "channel": "SALTRAI",
+      "has_media": false,
+      "links": [
+        "https://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776",
+        "https://x.com/SaudiTransport/status/2134568762212814984"
+      ],
+      "message_id": 6252,
+      "permalink": "https://t.me/SALTRAI/6252",
+      "posted_at": "2026-12-28T14:26:55+00:00",
+      "text": "(🔴) وزارة النقل والخدمات اللوجستية تعلن بدء التقديم في برنامج (التدريب التعاوني):\n\n⭐️ الفئة المستهدفة: طلاب وطالبات الجامعات والكليات المعتمدة.\n⭐️ مدة البرنامج: ٨ أسابيع (٥ أيام في الأسبوع).\n🗓 يبدأ التقديم الأحد ٢٠٢٦/١٢/٢٠م وينتهي الخميس ٢٠٢٦/١٢/٢٤م.\n\n✅ رابط التقديم المباشر لدى الوزارة: https://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776\n\nالمصدر: https://x.com/SaudiTransport/status/2134568762212814984"
+    }
+  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",
@@ -7320,6 +7781,242 @@
       "permalink": "https://t.me/cooptraning_inksa/4709",
       "posted_at": "2026-12-20T05:39:10+00:00",
       "text": "🟡الفرصة رقم ٢٩٩٤\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nفريق الاستدامة الوطنية التطوعي\nيرحب بالباحثين عن فرص التدريب التعاوني\n\nعلماً أن الفرص المتاحة بمنطقة الرياض حالياً وسنعمل على إتاحة فرص للمناطق الاخرى :\n\n• تخصصات طبية ( صحة عامة - اجتماعي - توعية وتثقيف)\n• ⁠سكرتارية\n• ⁠اعلام واتصال تسويقي\n• ⁠علاقات عامة\n• ⁠إعلام وصحافة\n• ⁠تسويق\n• ⁠ادارة مشاريع\n• ⁠ذكاء اصطناعي\n• ⁠سياحة وآثار\n• ⁠أتصال مؤسسي\nhttps://forms.gle/EdXtiG21MRtiFXWx6"
+    }
+  },
+  "cooptraning_inksa:4727": {
+    "decision": {
+      "action": "update",
+      "changes": {
+        "description": {
+          "ar": "تعلن Golf Saudi (جولف السعودية) عن توفر فرص تدريب تعاوني (Co-op Training) لطلاب وطالبات تخصص علوم الرياضة والتدريب (Sport Science and coaching) أو التخصصات ذات الصلة، وذلك للانضمام في يناير 2027.\nالشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه علوم الرياضة والتدريب أو تخصصًا ذا صلة."
+        }
+      },
+      "existing_index": 225,
+      "reason": "existing card has no description, this post provides verified details"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:38:46+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Golf Saudi | جولف السعودية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن Golf Saudi (جولف السعودية) عن توفر فرص تدريب تعاوني (Co-op Training) لطلاب وطالبات تخصص علوم الرياضة والتدريب (Sport Science and coaching) أو التخصصات ذات الصلة، وذلك للانضمام في يناير 2027.\nالشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه علوم الرياضة والتدريب أو تخصصًا ذا صلة."
+      },
+      "evidence": {
+        "company": "Golf Saudi (جولف السعودية)",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "Co-op Training",
+      "type": "coop",
+      "url": "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109"
+    },
+    "post": {
+      "channel": "cooptraning_inksa",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109"
+      ],
+      "message_id": 4727,
+      "permalink": "https://t.me/cooptraning_inksa/4727",
+      "posted_at": "2026-12-28T19:24:15+00:00",
+      "text": "🟡الفرصة رقم ٣٠١٢\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nالسلام عليكم،\n\nتعلن Golf Saudi (جولف السعودية) عن توفر فرص تدريب تعاوني (Co-op Training) لطلاب وطالبات تخصص علوم الرياضة والتدريب (Sport Science and coaching) أو التخصصات ذات الصلة، وذلك للانضمام في يناير 2027.\n\nالشروط:\n• أن يكون المتقدم او المتقدمه سعودي الجنسية او ابن مواطنة.\n• أن يكون التدريب التعاوني مُتطلب جامعي.\n• أن يكون تخصصه علوم الرياضة والتدريب أو تخصصًا ذا صلة.\n\nللمهتمين والمستوفين للشروط، يرجى التقديم عبر الرابط التالي:\n\nhttps://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109\n\nبالتوفيق للجميع!"
+    }
+  },
+  "cooptraning_inksa:4728": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:38:54+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Sool | سول لحلول الأعمال",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن سول لحلول الأعمال عن فتح باب التقديم لبرنامج التدريب التعاوني، لإتاحة الفرصة للطلاب والطالبات لتطبيق معارفهم الأكاديمية، واكتساب الخبرات العملية، وتطوير مهاراتهم المهنية استعدادًا لسوق العمل."
+      },
+      "evidence": {
+        "company": "#سول_لحلول_الاعمال",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdQxGRoaKpxGnGb4WqLT451nY9ToQKRdwTlfO5I0yDNx917eQ/viewform"
+    },
+    "post": {
+      "channel": "cooptraning_inksa",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://docs.google.com/forms/d/e/1FAIpQLSdQxGRoaKpxGnGb4WqLT451nY9ToQKRdwTlfO5I0yDNx917eQ/viewform"
+      ],
+      "message_id": 4728,
+      "permalink": "https://t.me/cooptraning_inksa/4728",
+      "posted_at": "2026-12-28T19:24:53+00:00",
+      "text": "🟡الفرصة رقم ٣٠١٣\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nمن المعرفة الأكاديمية إلى الخبرة العملية..\n\nتعلن سول لحلول الأعمال عن فتح باب التقديم لبرنامج التدريب التعاوني، لإتاحة الفرصة للطلاب والطالبات لتطبيق معارفهم الأكاديمية، واكتساب الخبرات العملية، وتطوير مهاراتهم المهنية استعدادًا لسوق العمل.\n\n🔗 للتفاصيل والتقديم:\nhttps://docs.google.com/forms/d/e/1FAIpQLSdQxGRoaKpxGnGb4WqLT451nY9ToQKRdwTlfO5I0yDNx917eQ/viewform\n\n#التدريب_التعاوني\n#سول_لحلول_الاعمال"
+    }
+  },
+  "cooptraning_inksa:4733": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:39:01+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "جيل يصنع",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "في عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب."
+      },
+      "evidence": {
+        "company": "جيل يصنع | 2027",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "برنامج التدريب التعاوني لعام 2027",
+      "type": "coop",
+      "url": "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
+    },
+    "post": {
+      "channel": "cooptraning_inksa",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
+      ],
+      "message_id": 4733,
+      "permalink": "https://t.me/cooptraning_inksa/4733",
+      "posted_at": "2026-12-28T19:29:47+00:00",
+      "text": "🟡الفرصة رقم ٣٠١٨\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nجيل يصنع | 2027\n\nخلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب.\n\nللتقديم:\nhttps://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
+    }
+  },
+  "cooptraning_inksa:4735": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:39:09+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "King Abdulaziz Public Libraries Complex | مجمع الملك عبدالعزيز للمكتبات الوقفية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية"
+      },
+      "evidence": {
+        "company": "مجمّع الملك عبدالعزيز للمكتبات الوقفية",
+        "deadline": null,
+        "location": "المدينة المنورة"
+      },
+      "is_opportunity": true,
+      "location": "Medina, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "Cooperative Training Opportunities at King Abdulaziz Public Libraries Complex",
+      "type": "coop",
+      "url": "https://www.saudiemp.com/job/8728t"
+    },
+    "post": {
+      "channel": "cooptraning_inksa",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://www.saudiemp.com/job/8728t",
+        "https://www.saudiemp.com/app"
+      ],
+      "message_id": 4735,
+      "permalink": "https://t.me/cooptraning_inksa/4735",
+      "posted_at": "2026-12-28T19:30:34+00:00",
+      "text": "🟡الفرصة رقم ٣٠٢٠\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nفرص تدريب تعاوني بمجمع الملك عبدالعزيز للمكتبات الوقفية بالمدينة المنورة\n\n🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية\n\n🔗 رابط التقديم\nhttps://www.saudiemp.com/job/8728t\n\n📱للمزيد من فرص التدريب التعاوني عبر تطبيق توظيف السعودية على الأيفون والأندرويد:\nhttps://www.saudiemp.com/app"
+    }
+  },
+  "cooptraning_inksa:4737": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:39:17+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "شركة العناية الطبية",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تم فتح باب التدريب التعاوني لدى شركة العناية الطبية لطلاب وطالبات الجامعات والكليات والمعاهد، ضمن جهودنا لدعم وتأهيل الكفاءات الشابة لسوق العمل من خلال بيئة عمل احترافية وتدريب عملي مميز.\n\n📌 تسويق / سكرتارية / إدارة مكتبية / إدارة اعمال عامه\n\n🕒 مدة التدريب: حسب متطلبات الجامعة\n📍موقع التدريب: شمال الرياض\n\n🎯 شروط التقديم:\n\nأن يكون الطالب/ـة في مرحلة التدريب التعاوني\n\nالالتزام والانضباط طوال فترة التدريب\n\nتعبئة نموذج التسجيل بالرابط أدناه\n\n🔗 للتقديم، يرجى تعبئة النموذج عبر الرابط التالي:"
+      },
+      "evidence": {
+        "company": "شركة العناية الطبية",
+        "deadline": null,
+        "location": "شمال الرياض"
+      },
+      "is_opportunity": true,
+      "location": "North Riyadh, Saudi Arabia",
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "فرصة تدريب تعاوني",
+      "type": "coop",
+      "url": "https://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV%E2%80%948BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
+    },
+    "post": {
+      "channel": "cooptraning_inksa",
+      "has_media": false,
+      "links": [
+        "https://t.me/cooptraning_inksa",
+        "https://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV%E2%80%948BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo",
+        "https://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV—8BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
+      ],
+      "message_id": 4737,
+      "permalink": "https://t.me/cooptraning_inksa/4737",
+      "posted_at": "2026-12-28T19:31:55+00:00",
+      "text": "🟡الفرصة رقم ٣٠٢١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nفرصة تدريب تعاوني 💼\n\nتم فتح باب التدريب التعاوني لدى شركة العناية الطبية لطلاب وطالبات الجامعات والكليات والمعاهد، ضمن جهودنا لدعم وتأهيل الكفاءات الشابة لسوق العمل من خلال بيئة عمل احترافية وتدريب عملي مميز.\n\n📌 تسويق / سكرتارية / إدارة مكتبية / إدارة اعمال عامه\n\n🕒 مدة التدريب: حسب متطلبات الجامعة\n📍موقع التدريب: شمال الرياض\n\n🎯 شروط التقديم:\n\nأن يكون الطالب/ـة في مرحلة التدريب التعاوني\n\nالالتزام والانضباط طوال فترة التدريب\n\nتعبئة نموذج التسجيل بالرابط أدناه\n\n🔗 للتقديم، يرجى تعبئة النموذج عبر الرابط التالي:\n\nhttps://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV—8BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
     }
   },
   "nobthacv1:2042": {
@@ -12286,6 +12983,139 @@
       "permalink": "https://t.me/nobthacv1/2408",
       "posted_at": "2026-12-26T13:38:42+00:00",
       "text": "🎓 #التدريب_التعاوني\n\nتعلن شركة ماجد القرشي (Majed Al-Qurashi Company) عن فتح باب التقديم على فرص التدريب التعاوني،\n\nالتخصصات\nمحاسبة\nتسويق\nتقنية معلومات\n\nللتقديم_________________"
+    }
+  },
+  "nobthacv1:2411": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:38:17+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية",
+      "confidence": 0.8,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": null,
+      "evidence": {
+        "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": null,
+      "type": "coop",
+      "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tuyUOFpe0UeUIlIBBDzEE5GbtPYlcndCtvjej73rQilUNDRQT1pFNzFZTUM2M0EzSzVKMTFPQTAzNS4u&origin=QRCode"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tuyUOFpe0UeUIlIBBDzEE5GbtPYlcndCtvjej73rQilUNDRQT1pFNzFZTUM2M0EzSzVKMTFPQTAzNS4u&amp;origin=QRCode"
+      ],
+      "message_id": 2411,
+      "permalink": "https://t.me/nobthacv1/2411",
+      "posted_at": "2026-12-28T15:04:13+00:00",
+      "text": "#التدريب_التعاوني\n\nمجمع الملك عبدالعزيز للمكتبات الوقفية\n\nالفصل الدراسي الثاني للعام الدراسي 2027\n\nللتقديم__________]_________"
+    }
+  },
+  "nobthacv1:2413": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:38:37+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Dal | دال",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6"
+      },
+      "evidence": {
+        "company": "شركة دال (Dal)",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "https://lnkd.in/e-UUwfi6"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": false,
+      "links": [
+        "https://lnkd.in/e-UUwfi6"
+      ],
+      "message_id": 2413,
+      "permalink": "https://t.me/nobthacv1/2413",
+      "posted_at": "2026-12-28T17:12:17+00:00",
+      "text": "🎓 #التدريب_التعاوني\n\nتعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6"
+    }
+  },
+  "nobthacv1:2414": {
+    "decision": {
+      "action": "add",
+      "changes": {},
+      "existing_index": null,
+      "reason": "no existing card has this application link"
+    },
+    "delivery": {
+      "queued_at": "2026-12-28T22:38:37+00:00",
+      "status": "queued"
+    },
+    "extracted": {
+      "company": "Dal | دال",
+      "confidence": 0.9,
+      "contact": null,
+      "deadline": null,
+      "deadline_raw": null,
+      "description": {
+        "ar": "تعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6"
+      },
+      "evidence": {
+        "company": "شركة دال (Dal)",
+        "deadline": null,
+        "location": null
+      },
+      "is_opportunity": true,
+      "location": null,
+      "reason_excluded": null,
+      "requires_letter": false,
+      "title": "تدريب تعاوني",
+      "type": "coop",
+      "url": "https://lnkd.in/e-UUwfi6"
+    },
+    "post": {
+      "channel": "nobthacv1",
+      "has_media": true,
+      "links": [
+        "https://lnkd.in/e-UUwfi6"
+      ],
+      "message_id": 2414,
+      "permalink": "https://t.me/nobthacv1/2414",
+      "posted_at": "2026-12-28T17:12:43+00:00",
+      "text": "🎓 #التدريب_التعاوني\n\nتعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6"
     }
   }
 }
