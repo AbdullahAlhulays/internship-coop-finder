@@ -5552,8 +5552,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:36:22+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:19+00:00",
+      "status": "sent",
+      "telegram_message_id": 829
     },
     "extracted": {
       "company": "Al Rajhi Al Bina | الراجحي للبناء",
@@ -5598,8 +5599,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:36:30+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:19+00:00",
+      "status": "sent",
+      "telegram_message_id": 830
     },
     "extracted": {
       "company": "جيل يصنع",
@@ -5643,8 +5645,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:36:30+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:19+00:00",
+      "status": "sent",
+      "telegram_message_id": 831
     },
     "extracted": {
       "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية بالمدينة المنورة",
@@ -5689,8 +5692,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:36:37+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:19+00:00",
+      "status": "sent",
+      "telegram_message_id": 832
     },
     "extracted": {
       "company": "الهيئة العامة للعناية بشؤون الحرمين",
@@ -5738,8 +5742,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:36:40+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:20+00:00",
+      "status": "sent",
+      "telegram_message_id": 833
     },
     "extracted": {
       "company": "عزم الإنجاز",
@@ -5783,8 +5788,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:36:47+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:20+00:00",
+      "status": "sent",
+      "telegram_message_id": 834
     },
     "extracted": {
       "company": "شركة العناية الطبية",
@@ -5828,8 +5834,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:36:55+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:20+00:00",
+      "status": "sent",
+      "telegram_message_id": 835
     },
     "extracted": {
       "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية",
@@ -5874,8 +5881,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:37:31+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:21+00:00",
+      "status": "sent",
+      "telegram_message_id": 836
     },
     "extracted": {
       "company": "Rakiz | ركيز",
@@ -5917,8 +5925,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:37:54+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:21+00:00",
+      "status": "sent",
+      "telegram_message_id": 837
     },
     "extracted": {
       "company": "Ministry of Tourism | وزارة السياحة",
@@ -5967,8 +5976,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:38:02+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:22+00:00",
+      "status": "sent",
+      "telegram_message_id": 838
     },
     "extracted": {
       "company": "Ministry of Transport | وزارة النقل والخدمات اللوجستية",
@@ -7795,8 +7805,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:38:46+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:22+00:00",
+      "status": "sent",
+      "telegram_message_id": 839
     },
     "extracted": {
       "company": "Golf Saudi | جولف السعودية",
@@ -7841,8 +7852,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:38:54+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:22+00:00",
+      "status": "sent",
+      "telegram_message_id": 840
     },
     "extracted": {
       "company": "Sool | سول لحلول الأعمال",
@@ -7887,8 +7899,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:39:01+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 841
     },
     "extracted": {
       "company": "جيل يصنع",
@@ -7933,8 +7946,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:39:09+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 842
     },
     "extracted": {
       "company": "King Abdulaziz Public Libraries Complex | مجمع الملك عبدالعزيز للمكتبات الوقفية",
@@ -7980,8 +7994,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:39:17+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 843
     },
     "extracted": {
       "company": "شركة العناية الطبية",
@@ -12993,8 +13008,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:38:17+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:23+00:00",
+      "status": "sent",
+      "telegram_message_id": 844
     },
     "extracted": {
       "company": "مجمع الملك عبدالعزيز للمكتبات الوقفية",
@@ -13036,8 +13052,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:38:37+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:24+00:00",
+      "status": "sent",
+      "telegram_message_id": 845
     },
     "extracted": {
       "company": "Dal | دال",
@@ -13081,8 +13098,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-28T22:38:37+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-28T22:39:24+00:00",
+      "status": "sent",
+      "telegram_message_id": 846
     },
     "extracted": {
       "company": "Dal | دال",
