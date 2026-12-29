@@ -5825,53 +5825,6 @@
       "text": "شركة ركيز سلسلة أعمال لحاضنات ومسرعات الأعمال\nhttps://darbak.space/apply/rakiz تستقبل طلبات التدريب التعاوني"
     }
   },
-  "SALTRAI:6251": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-28T22:39:21+00:00",
-      "status": "sent",
-      "telegram_message_id": 837
-    },
-    "extracted": {
-      "company": "Ministry of Tourism | وزارة السياحة",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": "2026-12-16",
-      "deadline_raw": "يوم الأربعاء 2026/12/16م",
-      "description": {
-        "ar": "(🔴) وزارة السياحة تعلن فتح التقديم في (برنامج التدريب التعاوني لعام 2027م):\n⭐️ بالتعاون مع صندوق تنمية الموارد البشرية (هدف).\n⭐️ الفئة المستهدفة (طلبة الجامعات في مرحلة البكالوريوس).\n🗓 يبدأ التقديم يوم الأربعاء 2026/12/16م.\n✅ رابط التقديم لمنصة طاقات: https://lik.ad/yrifi\nالمصدر: https://x.com/Saudi_MT/status/2133193749807173702"
-      },
-      "evidence": {
-        "company": "وزارة السياحة",
-        "deadline": "يوم الأربعاء 2026/12/16م",
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "برنامج التدريب التعاوني لعام 2027م",
-      "type": "coop",
-      "url": "https://lik.ad/yrifi"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": false,
-      "links": [
-        "https://lik.ad/yrifi",
-        "https://x.com/Saudi_MT/status/2133193749807173702"
-      ],
-      "message_id": 6251,
-      "permalink": "https://t.me/SALTRAI/6251",
-      "posted_at": "2026-12-28T14:26:55+00:00",
-      "text": "(🔴) وزارة السياحة تعلن فتح التقديم في (برنامج التدريب التعاوني لعام 2027م):\n\n⭐️ بالتعاون مع صندوق تنمية الموارد البشرية (هدف).\n⭐️ الفئة المستهدفة (طلبة الجامعات في مرحلة البكالوريوس).\n🗓 يبدأ التقديم يوم الأربعاء 2026/12/16م.\n\n✅ رابط التقديم لمنصة طاقات: https://lik.ad/yrifi\n\nالمصدر: https://x.com/Saudi_MT/status/2133193749807173702"
-    }
-  },
   "SALTRAI:6252": {
     "decision": {
       "action": "update",
