@@ -1941,6 +1941,12 @@ const companyRecords = [
     applicationLink: "https://www.saudiemp.com/job/8728t",
     description: {"ar": "🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية", "en": "Available Specialties:\n\n- Information Science\n- Chemistry\n- Biology\n- History\n- Archaeology and Museums\n- Data Science and Analytics\n- Graphic Design\n- Digital Media\n- Tourism and Hospitality\n- Human Resources Management\n- All administrative disciplines\n- All Engineering Disciplines"},
     addedAt: "2026-12-30T00:18:05+03:00",
+  },
+  {
+    name: "Dal | دال",
+    applicationLink: "https://lnkd.in/e-UUwfi6",
+    description: {"ar": "تعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6", "en": "Dal announces the opening of applications for an internship opportunity within the Business Development Team, for those interested in taking the initiative, participating in the expansion of the company's business and gaining practical experience in the field of business development.\n\nTraining Field\nBusiness Development.\n\nTarget Group\nThose interested in business development, who have an entrepreneurial spirit and a curiosity to understand how companies expand and grow.\n\nApplication\nhttps://lnkd.in/e-UUwfi6"},
+    addedAt: "2026-12-30T00:18:20+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

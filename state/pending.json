@@ -13464,52 +13464,6 @@
       "text": "#التدريب_التعاوني\n\nمجمع الملك عبدالعزيز للمكتبات الوقفية\n\nالفصل الدراسي الثاني للعام الدراسي 2027\n\nللتقديم__________]_________"
     }
   },
-  "nobthacv1:2413": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-28T22:39:24+00:00",
-      "status": "sent",
-      "telegram_message_id": 845
-    },
-    "extracted": {
-      "company": "Dal | دال",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "تعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6"
-      },
-      "evidence": {
-        "company": "شركة دال (Dal)",
-        "deadline": null,
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "تدريب تعاوني",
-      "type": "coop",
-      "url": "https://lnkd.in/e-UUwfi6"
-    },
-    "post": {
-      "channel": "nobthacv1",
-      "has_media": false,
-      "links": [
-        "https://lnkd.in/e-UUwfi6"
-      ],
-      "message_id": 2413,
-      "permalink": "https://t.me/nobthacv1/2413",
-      "posted_at": "2026-12-28T17:12:17+00:00",
-      "text": "🎓 #التدريب_التعاوني\n\nتعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6"
-    }
-  },
   "nobthacv1:2414": {
     "decision": {
       "action": "add",
