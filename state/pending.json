@@ -6253,52 +6253,6 @@
       "text": "(🔴) برنامج التدريب التعاوني لدى (أمانة العاصمة المقدسة):\n\n▪️ مخصص لطلبة الجامعات والكليات والمعاهد.\n▪️ لإتاحة فرصة التدريب وتطوير المهارات للفصل الدراسي الثاني ١٤٤٨هـ.\n(فترة التقديم من الأحد ٢٠٢٦/١٢/٢٧م حتى الخميس ٢٠٢٧/٠١/١٤م).\n\nhttps://www.jobs4.net/33020"
     }
   },
-  "SALTRAI:6286": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-29T13:41:33+00:00",
-      "status": "sent",
-      "telegram_message_id": 856
-    },
-    "extracted": {
-      "company": "Agricultural and food sector company",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "en": "فرص تدريب تعاوني | Cooperative Training\nتعلن شركة تعمل في القطاع الزراعي والغذائي عن توفر فرص تدريب تعاوني لطلاب الجامعات في الأقسام التالية:\nالمشتريات (Procurement).\nالمالية (Finance).\nالتسويق (Marketing).\nالتخصصات المطلوبة:\nإدارة الأعمال، إدارة سلاسل الإمداد، المحاسبة، المالية، التسويق، أو التخصصات ذات الصلة.\nمتطلبات التقديم:\nأن يكون التدريب التعاوني أحد متطلبات التخرج.\nإجادة استخدام برامج Microsoft Office.\nالالتزام والرغبة في التعلم والتطوير المهني.\nالموقع: الرياض.\nالفئة المستهدفة: الطلاب (ذكور).\nطريقة التقديم:\nعلى الراغبين بالتقديم تعبئة النموذج وإرفاق السيرة الذاتية عبر الرابط التالي:\nhttps://forms.gle/mErdqoQEXPAjutdW9"
-      },
-      "evidence": {
-        "company": "شركة تعمل في القطاع الزراعي والغذائي",
-        "deadline": null,
-        "location": "الرياض"
-      },
-      "is_opportunity": true,
-      "location": "Riyadh, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "Cooperative Training",
-      "type": "coop",
-      "url": "https://forms.gle/mErdqoQEXPAjutdW9"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": false,
-      "links": [
-        "https://forms.gle/mErdqoQEXPAjutdW9"
-      ],
-      "message_id": 6286,
-      "permalink": "https://t.me/SALTRAI/6286",
-      "posted_at": "2026-12-29T11:10:07+00:00",
-      "text": "فرص تدريب تعاوني | Cooperative Training\nتعلن شركة تعمل في القطاع الزراعي والغذائي عن توفر فرص تدريب تعاوني لطلاب الجامعات في الأقسام التالية:\nالمشتريات (Procurement).\nالمالية (Finance).\nالتسويق (Marketing).\nالتخصصات المطلوبة:\nإدارة الأعمال، إدارة سلاسل الإمداد، المحاسبة، المالية، التسويق، أو التخصصات ذات الصلة.\nمتطلبات التقديم:\nأن يكون التدريب التعاوني أحد متطلبات التخرج.\nإجادة استخدام برامج Microsoft Office.\nالالتزام والرغبة في التعلم والتطوير المهني.\nالموقع: الرياض.\nالفئة المستهدفة: الطلاب (ذكور).\nطريقة التقديم:\nعلى الراغبين بالتقديم تعبئة النموذج وإرفاق السيرة الذاتية عبر الرابط التالي:\nhttps://forms.gle/mErdqoQEXPAjutdW9"
-    }
-  },
   "SALTRAI:6288": {
     "decision": {
       "action": "add",
