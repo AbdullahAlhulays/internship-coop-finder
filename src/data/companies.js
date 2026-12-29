@@ -1947,6 +1947,13 @@ const companyRecords = [
     applicationLink: "https://lnkd.in/e-UUwfi6",
     description: {"ar": "تعلن شركة دال (Dal) عن فتح باب التقديم على فرصة تدريبية ضمن فريق تطوير الأعمال، للمهتمين بالمبادرة والمشاركة في توسيع أعمال الشركة واكتساب الخبرة العملية في مجال تطوير الأعمال.\n\nالمجال التدريبي\nتطوير الأعمال (Business Development).\n\nالفئة المستهدفة\nالمهتمون بتطوير الأعمال، ممن يمتلكون روح المبادرة والفضول لفهم كيفية توسع الشركات ونموها.\n\nالتقديم\nhttps://lnkd.in/e-UUwfi6", "en": "Dal announces the opening of applications for an internship opportunity within the Business Development Team, for those interested in taking the initiative, participating in the expansion of the company's business and gaining practical experience in the field of business development.\n\nTraining Field\nBusiness Development.\n\nTarget Group\nThose interested in business development, who have an entrepreneurial spirit and a curiosity to understand how companies expand and grow.\n\nApplication\nhttps://lnkd.in/e-UUwfi6"},
     addedAt: "2026-12-30T00:18:20+03:00",
+  },
+  {
+    name: "Ministry of Hajj and Umrah | وزارة الحج والعمرة",
+    applicationLink: "https://lik.ad/ldjwu",
+    deadline: "2026-11-23",
+    description: {"ar": "(🔴) وزارة الحج والعمرة تعلن إطلاق برنامج (التدريب التعاوني):\n▪️ الفئة المستهدفة: طلاب وطالبات الجامعات والمعاهد المعتمدة.\n▪️ البرنامج: للفصل الدراسي الثاني 2027م.\n🗓 يبدأ التقديم الإثنين 2026/11/16م حتى الإثنين 2026/11/23م.\n✅ رابط التقديم المباشر لدى الوزارة: https://lik.ad/ldjwu\nالمصدر: https://lnkd.in/p/dfGxXP2J", "en": "(🔴) The Ministry of Hajj and Umrah announces the launch of the (Cooperative Training) Programme:\n▪️ Target group: Male and female students from universities and accredited institutes.\n▪️ Programme: For the second semester of 2027.\n🗓 Applications open from Monday, 16/11/2026 to Monday, 23/11/2026.\n✅ Direct application link at the Ministry: https://lik.ad/ldjwu\nSource: https://lnkd.in/p/dfGxXP2J"},
+    addedAt: "2026-12-30T00:18:31+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

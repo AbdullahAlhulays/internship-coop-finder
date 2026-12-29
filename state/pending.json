@@ -6155,53 +6155,6 @@
       "text": "(🔴) هام | الديوان العام للمحاسبة يعلن برنامج (التدريب التعاوني) لمرحلة البكالوريوس:\n\n⭐️ برنامج تدريبي لطلاب وطالبات مرحلة البكالوريوس في عدة تخصصات لاكتساب الخبرة العملية.\n🗓 يبدأ التقديم الأربعاء 2026/11/11م وينتهي الإثنين 2026/11/30م.\n\n✅ رابط التقديم المباشر عبر بوابة الديوان: https://careers.gca.gov.sa/coop-training\n\nالمصدر: https://x.com/SaudiGCA/status/2120449335645118496"
     }
   },
-  "SALTRAI:6278": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-29T13:41:31+00:00",
-      "status": "sent",
-      "telegram_message_id": 852
-    },
-    "extracted": {
-      "company": "Ministry of Hajj and Umrah | وزارة الحج والعمرة",
-      "confidence": 0.95,
-      "contact": null,
-      "deadline": "2026-11-23",
-      "deadline_raw": "الإثنين 2026/11/23م",
-      "description": {
-        "ar": "(🔴) وزارة الحج والعمرة تعلن إطلاق برنامج (التدريب التعاوني):\n▪️ الفئة المستهدفة: طلاب وطالبات الجامعات والمعاهد المعتمدة.\n▪️ البرنامج: للفصل الدراسي الثاني 2027م.\n🗓 يبدأ التقديم الإثنين 2026/11/16م حتى الإثنين 2026/11/23م.\n✅ رابط التقديم المباشر لدى الوزارة: https://lik.ad/ldjwu\nالمصدر: https://lnkd.in/p/dfGxXP2J"
-      },
-      "evidence": {
-        "company": "وزارة الحج والعمرة",
-        "deadline": "الإثنين 2026/11/23م",
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "برنامج التدريب التعاوني",
-      "type": "coop",
-      "url": "https://lik.ad/ldjwu"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "https://lik.ad/ldjwu",
-        "https://lnkd.in/p/dfGxXP2J"
-      ],
-      "message_id": 6278,
-      "permalink": "https://t.me/SALTRAI/6278",
-      "posted_at": "2026-12-29T11:10:06+00:00",
-      "text": "(🔴) وزارة الحج والعمرة تعلن إطلاق برنامج (التدريب التعاوني):\n\n▪️ الفئة المستهدفة: طلاب وطالبات الجامعات والمعاهد المعتمدة.\n▪️ البرنامج: للفصل الدراسي الثاني 2027م.\n🗓 يبدأ التقديم الإثنين 2026/11/16م حتى الإثنين 2026/11/23م.\n\n✅ رابط التقديم المباشر لدى الوزارة: https://lik.ad/ldjwu\n\nالمصدر: https://lnkd.in/p/dfGxXP2J"
-    }
-  },
   "SALTRAI:6279": {
     "decision": {
       "action": "add",
