@@ -1926,6 +1926,13 @@ const companyRecords = [
     applicationLink: "https://lik.ad/sxrgo",
     description: {"ar": "▪️ المجالات: الهندسية، المالية، العامة، الإعلام، الأمن والسلامة، التقنية والأمن السيبراني.\n▪️ مقرات التدريب: مكة المكرمة والمدينة المنورة.\n\n1- مقر مكة المكرمة:\nct@gph.gov.sa\n2- مقر المدينة المنورة:\nShm.m@gph.gov.sa\n\nالمصدر: https://lik.ad/sxrgo", "en": "▪️ Fields: Engineering, Finance, General, Media, Security and Safety, Technology and Cybersecurity.\n▪️ Training locations: Makkah and Madinah.\n\n1- Makkah Al-Mukarramah Office:\nct@gph.gov.sa\n2- Al-Madinah Al-Munawwarah Office:\nShm.m@gph.gov.sa\n\nSource: https://lik.ad/sxrgo"},
     addedAt: "2026-12-30T00:17:28+03:00",
+  },
+  {
+    name: "جيل يصنع",
+    logo: {"domain": "jisr.net", "file": "jisr.ico"},
+    applicationLink: "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1",
+    description: {"ar": "خلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب.", "en": "Behind every experience that leaves a mark, there are people who turn ideas into reality.\n\nAt Emdad, we invite male and female university and college students to apply for the 2027 Cooperative Training Programme and explore their career path in the events, exhibitions and conferences industry.\n\nProgram Tracks:\n\nProjects and events Department \n\nCreativity and Design\n\nBusiness Development \n\nMarketing\n\nHR.\n\nFinance and Accounting\n\nChoose the path that best suits your specialism and ambition, and become part of a generation that creates experiences."},
+    addedAt: "2026-12-30T00:17:53+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

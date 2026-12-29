@@ -5591,52 +5591,6 @@
       "text": "السلام عليكم ورحمه الله وبركاته\n\nتعلن شركة CareerLink.\n\nعن توفر فرصة تدريب تعاوني لدى شركة الراجحي للبناء في مدينة الرياض في عدد من التخصصات الهندسية والإدارية.\n\nإذا كنت تبحث عن فرصة تدريب تعاوني وينطبق عليك أحد التخصصات المطلوبة، نأمل تعبئة النموذج وإرفاق السيرة الذاتية من خلال الرابط التالي:\n\n[https://docs.google.com/forms/d/e/1FAIpQLScIXts3o8EPX5NngQN1yBZ3VAhbJUoseTupr49Go61B6PeE4Q/viewform?usp=header]\n\nنتطلع لانضمامكم إلينا! 🌟"
     }
   },
-  "SALTRAI:6238": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-28T22:39:19+00:00",
-      "status": "sent",
-      "telegram_message_id": 830
-    },
-    "extracted": {
-      "company": "جيل يصنع",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "خلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب."
-      },
-      "evidence": {
-        "company": "جيل يصنع",
-        "deadline": null,
-        "location": null
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "برنامج التدريب التعاوني لعام 2027",
-      "type": "coop",
-      "url": "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": false,
-      "links": [
-        "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
-      ],
-      "message_id": 6238,
-      "permalink": "https://t.me/SALTRAI/6238",
-      "posted_at": "2026-12-28T14:13:57+00:00",
-      "text": "جيل يصنع | 2027\n\nخلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب.\n\nللتقديم:\nhttps://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
-    }
-  },
   "SALTRAI:6239": {
     "decision": {
       "action": "add",
