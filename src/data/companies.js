@@ -1954,6 +1954,15 @@ const companyRecords = [
     deadline: "2026-11-23",
     description: {"ar": "(🔴) وزارة الحج والعمرة تعلن إطلاق برنامج (التدريب التعاوني):\n▪️ الفئة المستهدفة: طلاب وطالبات الجامعات والمعاهد المعتمدة.\n▪️ البرنامج: للفصل الدراسي الثاني 2027م.\n🗓 يبدأ التقديم الإثنين 2026/11/16م حتى الإثنين 2026/11/23م.\n✅ رابط التقديم المباشر لدى الوزارة: https://lik.ad/ldjwu\nالمصدر: https://lnkd.in/p/dfGxXP2J", "en": "(🔴) The Ministry of Hajj and Umrah announces the launch of the (Cooperative Training) Programme:\n▪️ Target group: Male and female students from universities and accredited institutes.\n▪️ Programme: For the second semester of 2027.\n🗓 Applications open from Monday, 16/11/2026 to Monday, 23/11/2026.\n✅ Direct application link at the Ministry: https://lik.ad/ldjwu\nSource: https://lnkd.in/p/dfGxXP2J"},
     addedAt: "2026-12-30T00:18:31+03:00",
+  },
+  {
+    name: "سابك",
+    logo: {"domain": "jobs4.net", "file": "jobs4.png"},
+    location: "Riyadh, Saudi Arabia; Jubail, Saudi Arabia; Yanbu, Saudi Arabia",
+    applicationLink: "https://www.jobs4.net/32628",
+    deadline: "2026-11-15",
+    description: {"ar": "التخصصات المطلوبة (الهندسية - التقنية - الإدارية).\nالمدن (الرياض، الجبيل، ينبع).", "en": "Required disciplines (Engineering - Technical - Administrative).\nCities (Riyadh, Jubail, Yanbu)."},
+    addedAt: "2026-12-30T00:18:43+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

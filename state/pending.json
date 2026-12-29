@@ -5969,52 +5969,6 @@
       "text": "(🔴) المركز الوطني لأبحاث وتطوير الزراعة المستدامة (استدامة) يعلن برنامج (التدريب التعاوني) للطلاب والطالبات:\n\n▪️ أخصائي زراعي.\n▪️ مهندس زراعي.\n▪️ أخصائي مختبرات.\n▪️ أخصائي صحة وسلامة مهنية.\n▪️ مهندس صحة وسلامة مهنية.\n\nhttps://www.jobs4.net/32616"
     }
   },
-  "SALTRAI:6274": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-29T13:41:29+00:00",
-      "status": "sent",
-      "telegram_message_id": 848
-    },
-    "extracted": {
-      "company": "سابك",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": "2026-11-15",
-      "deadline_raw": "يوم الأحد 2026/11/15م",
-      "description": {
-        "ar": "التخصصات المطلوبة (الهندسية - التقنية - الإدارية).\nالمدن (الرياض، الجبيل، ينبع)."
-      },
-      "evidence": {
-        "company": "سابك",
-        "deadline": "يوم الأحد ٢٠٢٦/١١/١٥م",
-        "location": "الرياض، الجبيل، ينبع"
-      },
-      "is_opportunity": true,
-      "location": "Riyadh, Saudi Arabia; Jubail, Saudi Arabia; Yanbu, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "برنامج التدريب التعاوني",
-      "type": "coop",
-      "url": "https://www.jobs4.net/32628"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "https://www.jobs4.net/32628"
-      ],
-      "message_id": 6274,
-      "permalink": "https://t.me/SALTRAI/6274",
-      "posted_at": "2026-12-29T11:10:06+00:00",
-      "text": "(🔴) هام | شركة سابك تعلن برنامج (التدريب التعاوني) لطلاب الكليات والجامعات:\n\n📘 التخصصات المطلوبة (الهندسية - التقنية - الإدارية).\n📍 المدن (الرياض، الجبيل، ينبع).\n🗓 التقديم مُتاح حالياً وينتهي يوم الأحد ٢٠٢٦/١١/١٥م.\n\nhttps://www.jobs4.net/32628"
-    }
-  },
   "SALTRAI:6275": {
     "decision": {
       "action": "add",
