@@ -5684,52 +5684,6 @@
       "text": "فرص تدريب تعاوني بمجمع الملك عبدالعزيز للمكتبات الوقفية بالمدينة المنورة\n\n🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية\n\n🔗 رابط التقديم\nhttps://www.saudiemp.com/job/8728t\n\n📱للمزيد من فرص التدريب التعاوني عبر تطبيق توظيف السعودية على الأيفون والأندرويد:\nhttps://www.saudiemp.com/app"
     }
   },
-  "SALTRAI:6240": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-28T22:39:19+00:00",
-      "status": "sent",
-      "telegram_message_id": 832
-    },
-    "extracted": {
-      "company": "الهيئة العامة للعناية بشؤون الحرمين",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "▪️ المجالات: الهندسية، المالية، العامة، الإعلام، الأمن والسلامة، التقنية والأمن السيبراني.\n▪️ مقرات التدريب: مكة المكرمة والمدينة المنورة.\n\n1- مقر مكة المكرمة:\nct@gph.gov.sa\n2- مقر المدينة المنورة:\nShm.m@gph.gov.sa\n\nالمصدر: https://lik.ad/sxrgo"
-      },
-      "evidence": {
-        "company": "الهيئة العامة للعناية بشؤون الحرمين",
-        "deadline": null,
-        "location": "مكة المكرمة والمدينة المنورة"
-      },
-      "is_opportunity": true,
-      "location": "Mecca and Medina, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "برنامج التدريب التعاوني للطلاب والطالبات",
-      "type": "coop",
-      "url": "https://lik.ad/sxrgo"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "https://lik.ad/sxrgo"
-      ],
-      "message_id": 6240,
-      "permalink": "https://t.me/SALTRAI/6240",
-      "posted_at": "2026-12-28T14:13:57+00:00",
-      "text": "*(🔴) الهيئة العامة للعناية بشؤون الحرمين تعلن برنامج التدريب التعاوني للطلاب والطالبات:*\n\n▪️ المجالات: الهندسية، المالية، العامة، الإعلام، الأمن والسلامة، التقنية والأمن السيبراني.\n▪️ مقرات التدريب: مكة المكرمة والمدينة المنورة.\n\n1- مقر مكة المكرمة:\nct@gph.gov.sa\n2- مقر المدينة المنورة:\nShm.m@gph.gov.sa\n\nالمصدر: https://lik.ad/sxrgo"
-    }
-  },
   "SALTRAI:6241": {
     "decision": {
       "action": "update",

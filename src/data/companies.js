@@ -1918,6 +1918,14 @@ const companyRecords = [
     deadline: "2026-12-24",
     description: {"ar": "تعلن وزارة النقل والخدمات اللوجستية عن فتح باب التقديم على برنامج التدريب التعاوني للفصل الدراسي الثاني لعام 1448هـ، لطلاب وطالبات الجامعات والكليات المعتمدة، بهدف إكسابهم الخبرة العملية وربط الجانب الأكاديمي بالتطبيق الميداني.\n\nالفئة المستهدفة\nطلاب وطالبات الجامعات والكليات المعتمدة.\n\nعن البرنامج\nيهدف البرنامج إلى:\n\n• اكتساب الخبرة العملية في بيئة العمل.\n• ربط المعرفة الأكاديمية بالتطبيق العملي.\n• تطوير المهارات المهنية وتعزيز الجاهزية لسوق العمل.\n\nموعد التقديم\nمن 20 إلى 24 ديسمبر 2026م.\n\nالتقديم\n\nhttps://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776", "en": "The Ministry of Transport and Logistics announces the opening of applications for the Cooperative Training Programme for the second semester of the academic year 1448 AH, for students of approved universities and colleges, with the aim of providing them with practical experience and linking academic knowledge with practical application.\n\nTarget Group\nMale and female students of accredited universities and colleges.\n\nAbout the Programme\nThe programme aims to:\n\n• Gaining practical experience in the workplace.\n• Linking academic knowledge to practical application.\n• Developing professional skills and enhancing readiness for the labour market.\n\nApplication Period\nFrom 20 to 24 December 2026.\n\nForeword\n\nhttps://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776"},
     addedAt: "2026-12-23T02:51:16+03:00",
+  },
+  {
+    name: "الهيئة العامة للعناية بشؤون الحرمين",
+    logo: {"domain": "lik.ad", "file": "lik.ico"},
+    location: "Mecca and Medina, Saudi Arabia",
+    applicationLink: "https://lik.ad/sxrgo",
+    description: {"ar": "▪️ المجالات: الهندسية، المالية، العامة، الإعلام، الأمن والسلامة، التقنية والأمن السيبراني.\n▪️ مقرات التدريب: مكة المكرمة والمدينة المنورة.\n\n1- مقر مكة المكرمة:\nct@gph.gov.sa\n2- مقر المدينة المنورة:\nShm.m@gph.gov.sa\n\nالمصدر: https://lik.ad/sxrgo", "en": "▪️ Fields: Engineering, Finance, General, Media, Security and Safety, Technology and Cybersecurity.\n▪️ Training locations: Makkah and Madinah.\n\n1- Makkah Al-Mukarramah Office:\nct@gph.gov.sa\n2- Al-Madinah Al-Munawwarah Office:\nShm.m@gph.gov.sa\n\nSource: https://lik.ad/sxrgo"},
+    addedAt: "2026-12-30T00:17:28+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
