@@ -8406,54 +8406,6 @@
       "text": "🟡الفرصة رقم ٣٠١٨\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nجيل يصنع | 2027\n\nخلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب.\n\nللتقديم:\nhttps://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1"
     }
   },
-  "cooptraning_inksa:4735": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-28T22:39:23+00:00",
-      "status": "sent",
-      "telegram_message_id": 842
-    },
-    "extracted": {
-      "company": "King Abdulaziz Public Libraries Complex | مجمع الملك عبدالعزيز للمكتبات الوقفية",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية"
-      },
-      "evidence": {
-        "company": "مجمّع الملك عبدالعزيز للمكتبات الوقفية",
-        "deadline": null,
-        "location": "المدينة المنورة"
-      },
-      "is_opportunity": true,
-      "location": "Medina, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "Cooperative Training Opportunities at King Abdulaziz Public Libraries Complex",
-      "type": "coop",
-      "url": "https://www.saudiemp.com/job/8728t"
-    },
-    "post": {
-      "channel": "cooptraning_inksa",
-      "has_media": false,
-      "links": [
-        "https://t.me/cooptraning_inksa",
-        "https://www.saudiemp.com/job/8728t",
-        "https://www.saudiemp.com/app"
-      ],
-      "message_id": 4735,
-      "permalink": "https://t.me/cooptraning_inksa/4735",
-      "posted_at": "2026-12-28T19:30:34+00:00",
-      "text": "🟡الفرصة رقم ٣٠٢٠\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nفرص تدريب تعاوني بمجمع الملك عبدالعزيز للمكتبات الوقفية بالمدينة المنورة\n\n🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية\n\n🔗 رابط التقديم\nhttps://www.saudiemp.com/job/8728t\n\n📱للمزيد من فرص التدريب التعاوني عبر تطبيق توظيف السعودية على الأيفون والأندرويد:\nhttps://www.saudiemp.com/app"
-    }
-  },
   "cooptraning_inksa:4737": {
     "decision": {
       "action": "add",

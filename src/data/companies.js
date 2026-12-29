@@ -1933,6 +1933,14 @@ const companyRecords = [
     applicationLink: "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1",
     description: {"ar": "خلف كل تجربة تترك أثرًا، أشخاص يحوّلون الأفكار إلى واقع.\n\nفي عمق، ندعو طلاب وطالبات الجامعات والكليات إلى التقديم لبرنامج التدريب التعاوني لعام 2027، واستكشاف مسارهم المهني في صناعة الفعاليات والمعارض والمؤتمرات.\n\nمسارات البرنامج:\n\nإدارة المشاريع والفعاليات\n\nالإبداع والتصميم\n\nتطوير الأعمال\n\nالتسويق\n\nالموارد البشرية\n\nالمالية والمحاسبة\n\nاختر المسار الأقرب إلى تخصصك وطموحك، وكن جزءًا من جيل يصنع التجارب.", "en": "Behind every experience that leaves a mark, there are people who turn ideas into reality.\n\nAt Emdad, we invite male and female university and college students to apply for the 2027 Cooperative Training Programme and explore their career path in the events, exhibitions and conferences industry.\n\nProgram Tracks:\n\nProjects and events Department \n\nCreativity and Design\n\nBusiness Development \n\nMarketing\n\nHR.\n\nFinance and Accounting\n\nChoose the path that best suits your specialism and ambition, and become part of a generation that creates experiences."},
     addedAt: "2026-12-30T00:17:53+03:00",
+  },
+  {
+    name: "King Abdulaziz Public Libraries Complex | مجمع الملك عبدالعزيز للمكتبات الوقفية",
+    logo: {"domain": "saudiemp.com", "file": "king-abdulaziz-public-libraries-complex.png"},
+    location: "Medina, Saudi Arabia",
+    applicationLink: "https://www.saudiemp.com/job/8728t",
+    description: {"ar": "🔴 التخصصات المتاحة:\n\n- علوم المعلومات\n- الكيمياء\n- الأحياء\n- التاريخ\n- الآثار والمتاحف\n- علم البيانات وتحليلها\n- التصميم الجرافيكي\n- الإعلام الرقمي\n- السياحة والفندقة\n- إدارة الموارد البشرية\n- جميع التخصصات الإدارية\n- جميع التخصصات الهندسية", "en": "Available Specialties:\n\n- Information Science\n- Chemistry\n- Biology\n- History\n- Archaeology and Museums\n- Data Science and Analytics\n- Graphic Design\n- Digital Media\n- Tourism and Hospitality\n- Human Resources Management\n- All administrative disciplines\n- All Engineering Disciplines"},
+    addedAt: "2026-12-30T00:18:05+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
