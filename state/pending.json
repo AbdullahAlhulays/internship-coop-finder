@@ -13704,8 +13704,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T21:16:07+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T21:16:31+00:00",
+      "status": "sent",
+      "telegram_message_id": 859
     },
     "extracted": {
       "company": "الشركة الوطنية لخدمات كفاءة الطاقة (ترشيد)",
@@ -13749,8 +13750,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T21:16:27+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T21:16:31+00:00",
+      "status": "sent",
+      "telegram_message_id": 860
     },
     "extracted": {
       "company": "ديوان المظالم",
