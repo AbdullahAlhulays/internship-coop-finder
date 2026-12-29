@@ -6023,8 +6023,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:38:04+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:29+00:00",
+      "status": "sent",
+      "telegram_message_id": 847
     },
     "extracted": {
       "company": "المركز الوطني لأبحاث وتطوير الزراعة المستدامة (استدامة)",
@@ -6068,8 +6069,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:38:04+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:29+00:00",
+      "status": "sent",
+      "telegram_message_id": 848
     },
     "extracted": {
       "company": "سابك",
@@ -6113,8 +6115,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:38:17+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:29+00:00",
+      "status": "sent",
+      "telegram_message_id": 849
     },
     "extracted": {
       "company": "King Abdulaziz City for Science and Technology | مدينة الملك عبدالعزيز للعلوم والتقنية",
@@ -6158,8 +6161,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:38:37+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:30+00:00",
+      "status": "sent",
+      "telegram_message_id": 850
     },
     "extracted": {
       "company": "مركز الملك عبدالله للدراسات والبحوث البترولية",
@@ -6204,8 +6208,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:38:56+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:30+00:00",
+      "status": "sent",
+      "telegram_message_id": 851
     },
     "extracted": {
       "company": "General Comptroller's Office | الديوان العام للمحاسبة",
@@ -6250,8 +6255,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:39:10+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:31+00:00",
+      "status": "sent",
+      "telegram_message_id": 852
     },
     "extracted": {
       "company": "Ministry of Hajj and Umrah | وزارة الحج والعمرة",
@@ -6296,8 +6302,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:39:32+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:31+00:00",
+      "status": "sent",
+      "telegram_message_id": 853
     },
     "extracted": {
       "company": "Ministry of Tourism | وزارة السياحة",
@@ -6346,8 +6353,9 @@
       "reason": "existing card has no description, this post provides verified details"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:39:40+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:32+00:00",
+      "status": "sent",
+      "telegram_message_id": 854
     },
     "extracted": {
       "company": "Ministry of Transport | وزارة النقل والخدمات اللوجستية",
@@ -6392,8 +6400,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:39:55+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:32+00:00",
+      "status": "sent",
+      "telegram_message_id": 855
     },
     "extracted": {
       "company": "Custodian of the Two Holy Mosques | أمانة العاصمة المقدسة",
@@ -6437,8 +6446,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:40:20+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:33+00:00",
+      "status": "sent",
+      "telegram_message_id": 856
     },
     "extracted": {
       "company": "Agricultural and food sector company",
@@ -6482,8 +6492,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:40:32+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:33+00:00",
+      "status": "sent",
+      "telegram_message_id": 857
     },
     "extracted": {
       "company": "Naqla Platform | منصة نقلة",
@@ -6525,8 +6536,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-29T13:40:50+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-29T13:41:33+00:00",
+      "status": "sent",
+      "telegram_message_id": 858
     },
     "extracted": {
       "company": "MyTrip",
