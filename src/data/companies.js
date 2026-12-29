@@ -1986,6 +1986,13 @@ const companyRecords = [
     deadline: "2026-12-16",
     description: {"ar": "(🔴) وزارة السياحة تعلن فتح التقديم في (برنامج التدريب التعاوني لعام 2027م):\n⭐️ بالتعاون مع صندوق تنمية الموارد البشرية (هدف).\n⭐️ الفئة المستهدفة (طلبة الجامعات في مرحلة البكالوريوس).\n🗓 يبدأ التقديم يوم الأربعاء 2026/12/16م.\n✅ رابط التقديم لمنصة طاقات: https://lik.ad/yrifi\nالمصدر: https://x.com/Saudi_MT/status/2133193749807173702", "en": "(🔴) The Ministry of Tourism announces the opening of applications for the (Cooperative Training Programme for 2027):\n⭐️ In collaboration with the Human Resources Development Fund (Hadaf).\n⭐️ Target group (undergraduate university students).\n🗓 Applications open on Wednesday, 16/12/2026.\n✅ Application link for the Taqat platform: https://lik.ad/yrifi\nSource: https://x.com/Saudi_MT/status/2133193749807173702"},
     addedAt: "2026-12-30T00:19:20+03:00",
+  },
+  {
+    name: "ديوان المظالم",
+    applicationLink: "https://khabeer.bog.gov.sa/cotraining/Register",
+    deadline: "2027-01-03",
+    description: {"ar": "🎓 #التدريب_التعاوني | #السعودية\nيعلن ديوان المظالم عن فتح باب التقديم على برنامج التدريب التعاوني «خبير» للفصل الدراسي الثاني من العام 1448هـ، لطلاب وطالبات الجامعات ومعهد الإدارة العامة، بهدف إكسابهم الخبرة العملية وتطوير مهاراتهم من خلال التدريب في إدارات ومحاكم ديوان المظالم.\nالتخصصات\nالموارد البشرية.\nإدارة الأعمال.\nالقانون والأنظمة.\nالمحاسبة.\nالإدارة المالية.\nالأمن السيبراني.\nإدارة المواد.\nالسكرتارية.\nالتخصصات الشرعية والإدارية ذات الصلة.\nالفئة المستهدفة\nطلاب وطالبات الجامعات الحكومية ومعهد الإدارة العامة.\nموعد التقديم\nمن 29 ديسمبر 2026 حتى 3 يناير 2027.\nالتقديم\nhttps://khabeer.bog.gov.sa/cotraining/Register", "en": "🎓 #Cooperative_Training | #Saudi_Arabia\nThe Board of Grievances announces the opening of applications for the \"Khubair\" Cooperative Training Programme for the second semester of the academic year 1448 AH. This programme is aimed at male and female students from universities and the Institute of Public Administration, with the objective of providing them with practical experience and developing their skills through training in the departments and courts of the Board of Grievances.\nSpecialisations\nHuman Resources.\nBusiness Administration.\nLaw and Regulations.\nAccounting.\nFinancial Management.\nCybersecurity.\nMaterials Management.\nSecretarial Services.\nRelevant Sharia and administrative disciplines.\nTarget Group\nMale and female students from public universities and the Institute of Public Administration.\nApplication Period\nFrom 29 December 2026 to 3 January 2027.\nApplication\nhttps://khabeer.bog.gov.sa/cotraining/Register"},
+    addedAt: "2026-12-30T00:19:52+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
