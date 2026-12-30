@@ -2016,6 +2016,14 @@ const companyRecords = [
     applicationLink: "http://ftn.sa/opportunity/10648",
     description: {"ar": "• أبونيان القابضة، تدريب تعاوني في البيانات والتقنية بالرياض لطلاب الحاسب والشبكات والأمن", "en": "• Abunian Holding, Cooperative Training in Data and Technology in Riyadh for Computer, Networking and Security Students"},
     addedAt: "2026-12-30T22:04:39+03:00",
+  },
+  {
+    name: "Othaim | أسواق عبدالله العثيم",
+    logo: {"domain": "othaimmarkets.com", "file": "othaim.ico"},
+    applicationLink: "https://forms.cloud.microsoft/pages/responsepage.aspx?id=WvX5v15zM0mI_rEL44H33fEgIffOgT9Pqn3SoFNUNZNUN1JHQUUzNVhRQzZIMkpYR0c5RlhaQVBaUS4u&route=shorturl",
+    description: {"ar": "تعلن شركة أسواق عبدالله العثيم (Othaim) عن توفر فرص تدريب تعاوني لعام 2027م للطلاب والطالبات في جميع مناطق المملكة.\n\nالتخصصات المطلوبة:\n\n• إدارة الأعمال\n• الموارد البشرية\n• المحاسبة\n• الإدارة المالية\n• تقنية المعلومات\n• علوم الحاسب\n• التسويق\n• العلاقات العامة\n• الخدمات اللوجستية\n• جميع التخصصات الأخرى\n\nشروط التقديم:\n\n• سعودي الجنسية\n• أن يكون من طلاب أو طالبات الجامعات\n• ألا تقل مدة التدريب عن 8 أسابيع\n• إرفاق خطاب التدريب التعاوني والسيرة الذاتية\n\nالقبول حسب توفر المقاعد.", "en": "Abdullah Al Othaim Markets Company (Othaim) announces the availability of cooperative training opportunities for 2027 for male and female students in all regions of the Kingdom.\n\nMajors required\n\n• Business Administration\n• Human Resources\n• Accounting\n• Financial Management\n• Information Technology\n• Computer Science\n• Marketing\n• Public Relations\n• Logistics\n• All other disciplines\n\nSubmission Requirement: \n\n• Saudi national\n• Must be a university student\n• The duration of the internship must be at least 8 weeks\n• Attach the cooperative training letter and CV\n\nAdmission is subject to availability of places."},
+    requiresLetter: true,
+    addedAt: "2026-12-30T22:05:01+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
