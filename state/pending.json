@@ -6305,8 +6305,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-30T17:43:08+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-30T17:45:43+00:00",
+      "status": "sent",
+      "telegram_message_id": 877
     },
     "extracted": {
       "company": "Pro Circle | برو سيركل",
@@ -6350,8 +6351,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-30T17:43:43+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-30T17:45:44+00:00",
+      "status": "sent",
+      "telegram_message_id": 878
     },
     "extracted": {
       "company": "ديوان المظالم",
@@ -6395,8 +6397,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-30T17:43:59+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-30T17:45:44+00:00",
+      "status": "sent",
+      "telegram_message_id": 879
     },
     "extracted": {
       "company": "Othaim | أسواق عبدالله العثيم",
@@ -6440,8 +6443,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-30T17:44:18+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-30T17:45:45+00:00",
+      "status": "sent",
+      "telegram_message_id": 880
     },
     "extracted": {
       "company": "الراجحي للبناء",
@@ -6486,8 +6490,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-30T17:44:39+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-30T17:45:45+00:00",
+      "status": "sent",
+      "telegram_message_id": 881
     },
     "extracted": {
       "company": "شركة دار الرياض",
@@ -6532,8 +6537,9 @@
       "reason": "no existing card has this application link"
     },
     "delivery": {
-      "queued_at": "2026-12-30T17:45:00+00:00",
-      "status": "queued"
+      "sent_at": "2026-12-30T17:45:45+00:00",
+      "status": "sent",
+      "telegram_message_id": 882
     },
     "extracted": {
       "company": "أبونيان القابضة",
