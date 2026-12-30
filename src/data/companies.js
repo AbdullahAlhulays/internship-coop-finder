@@ -2002,6 +2002,13 @@ const companyRecords = [
     description: {"en": "Program tracks and specializations:\n- Project and event management.\n- Business and business development.\n- Design and creativity.\n- Marketing and communication.\n- Human resources.\n- Accounting and finance.\nRequirements:\n- Training must be part of the academic plan.\n- Commitment to training duration and attendance from the company office in Riyadh.\nRequired attachments:\n- CV.\n- Official training letter from the educational institution.\n- Portfolio for design students.\nTraining duration: as per educational institution requirements.", "ar": "مسارات البرنامج والتخصصات:\n- إدارة المشاريع والفعاليات.\n- الأعمال وتطوير الأعمال.\n- التصميم والإبداع.\n- التسويق والاتصالات.\n- الموارد البشرية.\n- المحاسبة والتمويل.\nالمتطلبات:\n- يجب أن يكون التدريب جزءًا من الخطة الأكاديمية.\n- الالتزام بمدة التدريب والحضور من مكتب الشركة في الرياض.\nالمرفقات المطلوبة:\n- السيرة الذاتية.\n- خطاب تدريب رسمي من المؤسسة التعليمية.\n- المحفظة\nلطلاب التصميم.\nمدة التدريب: وفقًا لمتطلبات المؤسسة التعليمية."},
     requiresLetter: true,
     addedAt: "2026-12-30T20:05:03+03:00",
+  },
+  {
+    name: "ديوان المظالم",
+    logo: {"domain": "saudiemp.com", "file": "saudiemp.png"},
+    applicationLink: "https://www.saudiemp.com/job/8770t",
+    description: {"ar": "التخصصات المتاحة:\n- الموارد البشرية\n- العلاقات العامة\n- الإعلام والاتصال\n- أصول الدين\n- الشريعة\n- إدارة الأعمال\n- الأنظمة\n- الأمن السيبراني\n- برنامج الدراسات القانونية\n- المكتبات\n- المحاسبة\n- الإدارة المالية\n- القانون\n- إدارة المواد\n- السكرتارية", "en": "Available specialisations:\n- Human Resources\n- Public Relations\n- Media and Communication\n- Fundamentals of Religion\n- Sharia\n- Business Administration\n- Regulations\n- Cybersecurity\n- Legal Studies Programme\n- Libraries\n- Accounting\n- Financial Management\n- Law\n- Materials Management\n- Secretarial Studies"},
+    addedAt: "2026-12-30T22:04:21+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
