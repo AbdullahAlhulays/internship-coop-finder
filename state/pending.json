@@ -6483,57 +6483,6 @@
       "text": "🔴 | شركة دار الرياض تعلن بدء التقديم على برنامج التدريب التعاوني في عدد من التخصصات لطلاب البكالوريوس والدبلوم\n\n📕 التخصصات: (الهندسة المعمارية، الكهربائية، المدنية، الميكانيكية - نظم المعلومات الجغرافية - إدارة المكاتب).\n📍مواقع التدريب: (الرياض - الجبيل - جدة).\n\n🔗 انشر الخبر عبر (whatsapp):\nاضغط هنا\n\n↩️ للتقديم (https://wdeftksa.com/sa/jobs/101383)"
     }
   },
-  "SALTRAI:6300": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-30T17:45:45+00:00",
-      "status": "sent",
-      "telegram_message_id": 882
-    },
-    "extracted": {
-      "company": "أبونيان القابضة",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "ar": "• أبونيان القابضة، تدريب تعاوني في البيانات والتقنية بالرياض لطلاب الحاسب والشبكات والأمن"
-      },
-      "evidence": {
-        "company": "أبونيان القابضة",
-        "deadline": null,
-        "location": "الرياض"
-      },
-      "is_opportunity": true,
-      "location": "Riyadh, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": "تدريب تعاوني في البيانات والتقنية",
-      "type": "coop",
-      "url": "http://ftn.sa/opportunity/10648"
-    },
-    "post": {
-      "channel": "SALTRAI",
-      "has_media": true,
-      "links": [
-        "http://ftn.sa/opportunity/10648",
-        "http://ftn.sa/opportunity/10649",
-        "http://ftn.sa/opportunity/10629",
-        "http://ftn.sa/opportunity/10650",
-        "https://x.com/TheFtnSa/status/2137591154170339738",
-        "https://linktr.ee/FtnSa"
-      ],
-      "message_id": 6300,
-      "permalink": "https://t.me/SALTRAI/6300",
-      "posted_at": "2026-12-30T11:30:41+00:00",
-      "text": "طالب تدور تعاوني ولا خريج تدور أول فرصة؟ هذي فرص اليوم 👇\nالاثنين 28 ديسمبر\n\n🎓 للطلاب (تعاوني وتدريب):\n\n• أبونيان القابضة، تدريب تعاوني في البيانات والتقنية بالرياض لطلاب الحاسب والشبكات والأمن\nftn.sa/opportunity/10648\n\n• مجموعة الخليج للعوازل، تدريب تعاوني في 12 تخصص بالرياض والدمام\nftn.sa/opportunity/10649\n\n💼 لحديثي التخرج:\n\n• العربية للعود، متدرب تأجير ضمن تمهير بالرياض\nftn.sa/opportunity/10629\n\n📚 منح دراسية:\n\n• جامعة وورلد كوانت الأمريكية، شهادة مجانية عن بعد في الذكاء الاصطناعي لخريجي البكالوريوس بأي تخصص\n⏳ يقفل 5 يناير\nftn.sa/opportunity/10650\n\nمنشن واحد يدور تدريب، واحفظ التغريدة عشان ترجع لها 🔖\n#فطن_اليوم\n\nالتفاصيل والتقديم: https://x.com/TheFtnSa/status/2137591154170339738\n\nتبا فُرص أكثر ؟ تحصلنا في جميع المنصات هنا https://linktr.ee/FtnSa"
-    }
-  },
   "cooptraning_inksa:4346": {
     "decision": {
       "action": "add",

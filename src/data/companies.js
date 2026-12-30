@@ -2009,6 +2009,13 @@ const companyRecords = [
     applicationLink: "https://www.saudiemp.com/job/8770t",
     description: {"ar": "التخصصات المتاحة:\n- الموارد البشرية\n- العلاقات العامة\n- الإعلام والاتصال\n- أصول الدين\n- الشريعة\n- إدارة الأعمال\n- الأنظمة\n- الأمن السيبراني\n- برنامج الدراسات القانونية\n- المكتبات\n- المحاسبة\n- الإدارة المالية\n- القانون\n- إدارة المواد\n- السكرتارية", "en": "Available specialisations:\n- Human Resources\n- Public Relations\n- Media and Communication\n- Fundamentals of Religion\n- Sharia\n- Business Administration\n- Regulations\n- Cybersecurity\n- Legal Studies Programme\n- Libraries\n- Accounting\n- Financial Management\n- Law\n- Materials Management\n- Secretarial Studies"},
     addedAt: "2026-12-30T22:04:21+03:00",
+  },
+  {
+    name: "أبونيان القابضة",
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "http://ftn.sa/opportunity/10648",
+    description: {"ar": "• أبونيان القابضة، تدريب تعاوني في البيانات والتقنية بالرياض لطلاب الحاسب والشبكات والأمن", "en": "• Abunian Holding, Cooperative Training in Data and Technology in Riyadh for Computer, Networking and Security Students"},
+    addedAt: "2026-12-30T22:04:39+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {
