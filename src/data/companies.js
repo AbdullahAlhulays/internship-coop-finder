@@ -1993,6 +1993,15 @@ const companyRecords = [
     deadline: "2027-01-03",
     description: {"ar": "🎓 #التدريب_التعاوني | #السعودية\nيعلن ديوان المظالم عن فتح باب التقديم على برنامج التدريب التعاوني «خبير» للفصل الدراسي الثاني من العام 1448هـ، لطلاب وطالبات الجامعات ومعهد الإدارة العامة، بهدف إكسابهم الخبرة العملية وتطوير مهاراتهم من خلال التدريب في إدارات ومحاكم ديوان المظالم.\nالتخصصات\nالموارد البشرية.\nإدارة الأعمال.\nالقانون والأنظمة.\nالمحاسبة.\nالإدارة المالية.\nالأمن السيبراني.\nإدارة المواد.\nالسكرتارية.\nالتخصصات الشرعية والإدارية ذات الصلة.\nالفئة المستهدفة\nطلاب وطالبات الجامعات الحكومية ومعهد الإدارة العامة.\nموعد التقديم\nمن 29 ديسمبر 2026 حتى 3 يناير 2027.\nالتقديم\nhttps://khabeer.bog.gov.sa/cotraining/Register", "en": "🎓 #Cooperative_Training | #Saudi_Arabia\nThe Board of Grievances announces the opening of applications for the \"Khubair\" Cooperative Training Programme for the second semester of the academic year 1448 AH. This programme is aimed at male and female students from universities and the Institute of Public Administration, with the objective of providing them with practical experience and developing their skills through training in the departments and courts of the Board of Grievances.\nSpecialisations\nHuman Resources.\nBusiness Administration.\nLaw and Regulations.\nAccounting.\nFinancial Management.\nCybersecurity.\nMaterials Management.\nSecretarial Services.\nRelevant Sharia and administrative disciplines.\nTarget Group\nMale and female students from public universities and the Institute of Public Administration.\nApplication Period\nFrom 29 December 2026 to 3 January 2027.\nApplication\nhttps://khabeer.bog.gov.sa/cotraining/Register"},
     addedAt: "2026-12-30T00:19:52+03:00",
+  },
+  {
+    name: "OMQ | عمق لإدارة الفعاليات",
+    logo: {"domain": "jisr.net", "file": "omq.png"},
+    location: "Riyadh, Saudi Arabia",
+    applicationLink: "https://www.jisr.net/en/omq/careers/bc4fd157-30a0-4b58-a11a-5fe7dfafad31?host=1&resource=linkedin",
+    description: {"en": "Program tracks and specializations:\n- Project and event management.\n- Business and business development.\n- Design and creativity.\n- Marketing and communication.\n- Human resources.\n- Accounting and finance.\nRequirements:\n- Training must be part of the academic plan.\n- Commitment to training duration and attendance from the company office in Riyadh.\nRequired attachments:\n- CV.\n- Official training letter from the educational institution.\n- Portfolio for design students.\nTraining duration: as per educational institution requirements.", "ar": "مسارات البرنامج والتخصصات:\n- إدارة المشاريع والفعاليات.\n- الأعمال وتطوير الأعمال.\n- التصميم والإبداع.\n- التسويق والاتصالات.\n- الموارد البشرية.\n- المحاسبة والتمويل.\nالمتطلبات:\n- يجب أن يكون التدريب جزءًا من الخطة الأكاديمية.\n- الالتزام بمدة التدريب والحضور من مكتب الشركة في الرياض.\nالمرفقات المطلوبة:\n- السيرة الذاتية.\n- خطاب تدريب رسمي من المؤسسة التعليمية.\n- المحفظة\nلطلاب التصميم.\nمدة التدريب: وفقًا لمتطلبات المؤسسة التعليمية."},
+    requiresLetter: true,
+    addedAt: "2026-12-30T20:05:03+03:00",
   },];
 
 export const companies = companyRecords.map((company) => {

@@ -13369,51 +13369,5 @@
       "posted_at": "2026-12-30T00:18:36+00:00",
       "text": "🎓 #التدريب_التعاوني | #الرياض\nتعلن شركة صكوك المالية عن فتح باب التقديم في برنامج التدريب التعاوني - COOP Training.\nالتخصصات\nالموارد البشرية\nإدارة الأعمال\nالمالية والإدارة المالية\nالمحاسبة\nالقانون\nالتسويق\nتقنية المعلومات\nعلوم الحاسب\nنظم المعلومات\nإدارة المخاطر\nالمتطلبات\nأن يكون المتقدم طالبًا أو طالبة في جامعة أو كلية معتمدة، والتدريب متطلبًا للتخرج.\nمعدل تراكمي لا يقل عن 3.5 من 5 أو 2.75 من 4.\nإجادة اللغة الإنجليزية.\nاجتياز المقابلة الشخصية.\nمدة التدريب\n6 أشهر.\nالمزايا\nمكافأة شهرية.\nدورات تطويرية ومهنية.\nشهادة إتمام البرنامج.\nموعد التقديم\nحتى 31 ديسمبر 2026.\n\nالتقديمــــــــــــــــــــــــــــــــــــ"
     }
-  },
-  "nobthacv1:2419": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-30T01:57:20+00:00",
-      "status": "sent",
-      "telegram_message_id": 875
-    },
-    "extracted": {
-      "company": "OMQ | عمق لإدارة الفعاليات",
-      "confidence": 0.9,
-      "contact": null,
-      "deadline": null,
-      "deadline_raw": null,
-      "description": {
-        "en": "Program tracks and specializations:\n- Project and event management.\n- Business and business development.\n- Design and creativity.\n- Marketing and communication.\n- Human resources.\n- Accounting and finance.\nRequirements:\n- Training must be part of the academic plan.\n- Commitment to training duration and attendance from the company office in Riyadh.\nRequired attachments:\n- CV.\n- Official training letter from the educational institution.\n- Portfolio for design students.\nTraining duration: as per educational institution requirements."
-      },
-      "evidence": {
-        "company": "عمق لإدارة الفعاليات (OMQ)",
-        "deadline": null,
-        "location": "#الرياض"
-      },
-      "is_opportunity": true,
-      "location": "Riyadh, Saudi Arabia",
-      "reason_excluded": null,
-      "requires_letter": true,
-      "title": "برنامج التدريب التعاوني 2027 «جيل يصنع»",
-      "type": "coop",
-      "url": "https://www.jisr.net/en/omq/careers/bc4fd157-30a0-4b58-a11a-5fe7dfafad31?host=1&resource=linkedin"
-    },
-    "post": {
-      "channel": "nobthacv1",
-      "has_media": false,
-      "links": [
-        "https://www.jisr.net/en/omq/careers/bc4fd157-30a0-4b58-a11a-5fe7dfafad31?host=1&resource=linkedin"
-      ],
-      "message_id": 2419,
-      "permalink": "https://t.me/nobthacv1/2419",
-      "posted_at": "2026-12-30T00:23:03+00:00",
-      "text": "🎓 #التدريب_التعاوني | #الرياض\n\nتعلن شركة عمق لإدارة الفعاليات (OMQ) عن فتح باب التقديم في برنامج التدريب التعاوني 2027 «جيل يصنع».\nالمسارات والتخصصات\nإدارة المشاريع والفعاليات.\nإدارة الأعمال وتطوير الأعمال.\nالتصميم والإبداع.\nالتسويق والاتصال.\nالموارد البشرية.\nالمحاسبة والمالية.\nالمتطلبات\nأن يكون التدريب التعاوني جزءًا من الخطة الدراسية.\nالالتزام بمدة التدريب والحضور من مقر الشركة في الرياض.\n\nالمرفقات المطلوبة\nالسيرة الذاتية.\nخطاب التدريب الرسمي من الجهة التعليمية.\nملف الأعمال (Portfolio) لطلاب التصميم.\n\nمدة التدريب\nوفق متطلبات الجهة التعليمية.\n\nالتقديم: https://www.jisr.net/en/omq/careers/bc4fd157-30a0-4b58-a11a-5fe7dfafad31?host=1&resource=linkedin"
-    }
   }
 }
