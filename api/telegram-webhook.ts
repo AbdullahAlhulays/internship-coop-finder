@@ -55,6 +55,7 @@ import {
   buildCalendarKeyboard,
   buildConstrainedChoiceKeyboard,
   buildCreateDispatchPayload,
+  buildDeadlineQuestionKeyboard,
   buildFieldChoiceKeyboard,
   buildDispatchPayload,
   buildLetterChoiceKeyboard,
@@ -62,6 +63,7 @@ import {
   buildReopenPayload,
   CALENDAR_ACTIONS,
   CREATION_ACTIONS,
+  CREATION_CALENDAR_PROMPT,
   CREATION_PROMPTS,
   CREATION_STEP_FIELD,
   type CreationStep,
@@ -378,15 +380,16 @@ async function handleLocalAction(
       case "calback": {
         // Same button, two different meanings depending on whether the
         // id behind it is a real pending candidate or a /new draft
-        // still mid-collection (see creating_step) -- a draft has no
-        // approval keyboard to go back to yet, so "Back" here just
-        // means "skip the deadline", same as "No deadline" below.
+        // still mid-collection (see creating_step) -- a draft goes back
+        // to the "Is there a deadline?" question.
         const candidateId = rest;
         const pending = await readPending(repo, ghToken);
         const record = pending[candidateId];
         await answerCallbackQuery(token, callbackQueryId);
-        if (record?.creating_step) {
-          await resolveCreationDeadline(candidateId, null, chatId, messageId, token, repo, ghToken);
+        if (record?.creating_step === "deadline") {
+          await editMessageText(token, chatId, messageId, CREATION_PROMPTS.deadline, buildDeadlineQuestionKeyboard(candidateId));
+        } else if (record?.creating_step) {
+          await showLetterQuestion(candidateId, chatId, messageId, token);
         } else {
           await editMessageReplyMarkup(token, chatId, messageId, buildApprovalKeyboard(candidateId, currentDeadlineOf(pending, candidateId)));
         }
@@ -509,6 +512,25 @@ async function handleLocalAction(
         return new Response("ok", { status: 200 });
       }
 
+      case "newdeadline": {
+        const parsed = parseNewChoice(rest);
+        if (!parsed || (parsed.value !== "yes" && parsed.value !== "no")) throw new Error("malformed newdeadline button");
+        const { value, draftId } = parsed;
+        const step = (await readPending(repo, ghToken))[draftId]?.creating_step;
+        if (!step) throw new PatchError("This card is no longer being created. Send /new to start again.");
+        await answerCallbackQuery(token, callbackQueryId);
+        if (step !== "deadline") {
+          // A second tap, or Telegram's retry, after the answer was saved.
+          await showLetterQuestion(draftId, chatId, messageId, token);
+        } else if (value === "yes") {
+          const now = new Date();
+          await editMessageText(token, chatId, messageId, CREATION_CALENDAR_PROMPT, buildCalendarKeyboard(now.getUTCFullYear(), now.getUTCMonth() + 1, draftId));
+        } else {
+          await resolveCreationDeadline(draftId, null, chatId, messageId, token, repo, ghToken);
+        }
+        return new Response("ok", { status: 200 });
+      }
+
       case "newletter": {
         const parsed = parseNewChoice(rest);
         if (!parsed) throw new Error("malformed newletter button");
@@ -550,11 +572,15 @@ async function handleLocalAction(
 
 // ---------------------------------------------------------- /new (create)
 
-/** After the deadline calendar resolves (a day picked, "No deadline",
- * or "← Back", all treated the same for a draft -- see the calpick/
- * calnone/calback cases above), advance the draft to the last step
- * and swap the SAME message's keyboard over to the letter choice, no
- * new message needed. */
+/** Turns the deadline message into the letter question. The text has to
+ * change too: both questions have Yes/No buttons. */
+async function showLetterQuestion(draftId: string, chatId: number | string, messageId: number, token: string): Promise<void> {
+  await editMessageText(token, chatId, messageId, CREATION_PROMPTS.letter, buildLetterChoiceKeyboard(draftId));
+}
+
+/** Once the deadline is known (a day picked, "No deadline" on the
+ * calendar, or No to the question before it), save it, advance the draft
+ * to the last step and show that step in the SAME message. */
 async function resolveCreationDeadline(
   draftId: string,
   iso: string | null,
@@ -567,9 +593,7 @@ async function resolveCreationDeadline(
   const next = nextCreationStep("deadline"); // always "letter"
   await patchPending(repo, ghToken, `Telegram: /new deadline=${iso ?? "none"} for ${draftId}`, (data) =>
     applyCreationFieldAndAdvance(data, draftId, CREATION_STEP_FIELD.deadline, iso, next));
-  if (next !== "done") {
-    await editMessageReplyMarkup(token, chatId, messageId, buildLetterChoiceKeyboard(draftId));
-  }
+  await showLetterQuestion(draftId, chatId, messageId, token);
 }
 
 /** Sends the prompt for whatever step comes next -- a keyboard for the
@@ -581,11 +605,9 @@ async function promptForStep(draftId: string, step: CreationStep, chatId: number
     case "location":
       await sendMessageWithKeyboard(token, chatId, CREATION_PROMPTS.location, buildLocationPromptKeyboard(draftId));
       return;
-    case "deadline": {
-      const now = new Date();
-      await sendMessageWithKeyboard(token, chatId, CREATION_PROMPTS.deadline, buildCalendarKeyboard(now.getUTCFullYear(), now.getUTCMonth() + 1, draftId));
+    case "deadline":
+      await sendMessageWithKeyboard(token, chatId, CREATION_PROMPTS.deadline, buildDeadlineQuestionKeyboard(draftId));
       return;
-    }
     case "letter":
       await sendMessageWithKeyboard(token, chatId, CREATION_PROMPTS.letter, buildLetterChoiceKeyboard(draftId));
       return;
@@ -789,7 +811,7 @@ async function handleCreationTextReply(
     return new Response("ok", { status: 200 });
   }
   if (step === "deadline") {
-    await sendPlainMessage(token, chatId, 'Please tap a day on the calendar above (or "No deadline"), or send /cancel to abandon this card.');
+    await sendPlainMessage(token, chatId, "Please use the buttons above to answer this one, or send /cancel to abandon this card.");
     return new Response("ok", { status: 200 });
   }
 
