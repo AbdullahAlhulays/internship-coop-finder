@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       LISTING_ID: ${{ github.event.client_payload.listing_id }}
     steps:
       - name: Check out the repo
@@ -36,39 +37,18 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r agent/requirements.txt
 
-      - name: Reopen the listing, then commit and push (retrying on collisions)
-        id: reopen
+      - name: Configure git identity
         run: |
-          set -euo pipefail
           git config user.name "opportunity-agent"
           git config user.email "actions@users.noreply.github.com"
 
-          # More attempts than elsewhere: several Undo taps in a row all
-          # race each other.
-          MAX_ATTEMPTS=8
-          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
-            echo "Attempt $attempt of $MAX_ATTEMPTS"
-            git fetch origin "$GITHUB_REF_NAME"
-            git reset --hard "origin/$GITHUB_REF_NAME"
-
+      - name: Reopen the listing and save (retrying on collisions)
+        id: reopen
+        # More attempts than elsewhere: several Undo taps in a row all race
+        # each other.
+        run: |
+          python agent/storage.py run -m "Telegram undo close: $LISTING_ID" --attempts 8 -- \
             python agent/undo_close.py "$LISTING_ID" --outcome "$RUNNER_TEMP/outcome.json"
-
-            git add -- src/data/companies.js state/link_checks.json
-            if git diff --cached --quiet; then
-              echo "Nothing to change."
-              break
-            fi
-            git commit -m "Telegram undo close: $LISTING_ID"
-            if git push; then
-              echo "Pushed successfully."
-              break
-            fi
-            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
-              echo "Could not save after $MAX_ATTEMPTS attempts." >&2
-              exit 1
-            fi
-            sleep $(( (RANDOM % 6) + 2 ))
-          done
 
       - name: Send the outcome
         env:

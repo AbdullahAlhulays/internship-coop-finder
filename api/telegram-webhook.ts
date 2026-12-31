@@ -43,6 +43,10 @@
 //                            in the whole system -- it can write to
 //                            your repo. Treat it accordingly.
 //   GITHUB_REPO              "your-username/your-repo-name"
+//   SUPABASE_SECRET_KEY      used instead of GitHub for the pending cards
+//                            once state/storage.json says "supabase".
+//                            Never give it a VITE_ prefix: that would
+//                            publish it in the website's code.
 
 export const config = { runtime: "edge" };
 
@@ -250,8 +254,8 @@ async function sendEditReplyPrompt(
 function editStateFailureMessage(err: unknown): string {
   if (err instanceof PatchError) return `Couldn't open the editor — ${err.message}`;
   const status = err instanceof Error ? err.message.match(/\((\d{3})\)/)?.[1] : undefined;
-  const statusText = status ? ` (GitHub returned ${status})` : "";
-  return `Couldn't open the editor${statusText}. Please try again. If it keeps happening, check GITHUB_DISPATCH_TOKEN in Vercel.`;
+  const statusText = status ? ` (the storage returned ${status})` : "";
+  return `Couldn't open the editor${statusText}. Please try again. If it keeps happening, check GITHUB_DISPATCH_TOKEN and SUPABASE_SECRET_KEY in Vercel.`;
 }
 
 /** Same as sendPlainMessage, but attaches a keyboard -- used to open a

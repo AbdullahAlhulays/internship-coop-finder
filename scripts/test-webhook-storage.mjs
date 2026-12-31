@@ -1,0 +1,206 @@
+// The webhook's reads and writes in both storage modes, through the real
+// handler with a fake GitHub, Telegram and Supabase. When SUPABASE_URL points
+// to a local stack, that real database is used instead of the fake one.
+// Run: npm run test:webhook
+import assert from "node:assert/strict";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test, { after, beforeEach } from "node:test";
+import { pathToFileURL } from "node:url";
+import { build } from "esbuild";
+
+const realFetch = globalThis.fetch;
+const LOCAL = /^http:\/\/(127\.0\.0\.1|localhost):/.test(process.env.SUPABASE_URL ?? "");
+const URL_ = LOCAL ? process.env.SUPABASE_URL : "https://db.test";
+const KEY = LOCAL ? process.env.SUPABASE_SECRET_KEY : "sb_secret_test";
+Object.assign(process.env, {
+  TELEGRAM_WEBHOOK_SECRET: "s", TELEGRAM_BOT_TOKEN: "t", TELEGRAM_CHAT_ID: "7",
+  GITHUB_REPO: "o/r", GITHUB_DISPATCH_TOKEN: "g", SUPABASE_SECRET_KEY: KEY,
+});
+
+const dir = await mkdtemp(join(tmpdir(), "webhook-"));
+await build({ entryPoints: ["api/telegram-webhook.ts"], bundle: true, format: "esm", outfile: join(dir, "hook.mjs"), logLevel: "error" });
+const handler = (await import(pathToFileURL(join(dir, "hook.mjs")).href)).default;
+after(() => rm(dir, { recursive: true, force: true }));
+
+const card = (company) => ({
+  extracted: { company, link: "https://example.com", deadline: "2027-01-01", description: { en: "x" } },
+  post: {}, decision: { action: "add", reason: "", changes: {} }, delivery: { status: "sent", telegram_message_id: 5 },
+});
+let github, database, telegram, events, beforeWrite;
+
+const direct = (path, init = {}) =>
+  realFetch(`${URL_}/rest/v1/${path}`, { ...init, headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" } });
+
+async function setCards(cards, writer) {
+  database = { writer, cards: Object.fromEntries(Object.entries(cards).map(([id, record]) => [id, { record, version: 1 }])) };
+  if (!LOCAL) return;
+  assert.ok((await direct("pending_cards?id=not.is.null", { method: "DELETE" })).ok);
+  assert.ok((await direct("pending_cards", { method: "POST", body: JSON.stringify(Object.entries(cards).map(([id, record]) => ({ id, record }))) })).ok);
+  assert.ok((await direct("bot_settings?id=is.true", { method: "PATCH", body: JSON.stringify({ writer }) })).ok);
+}
+
+async function getCards() {
+  if (!LOCAL) return Object.fromEntries(Object.entries(database.cards).map(([id, row]) => [id, row.record]));
+  const rows = await (await direct("pending_cards?select=id,record")).json();
+  return Object.fromEntries(rows.map((row) => [row.id, row.record]));
+}
+
+async function supabase(path, init) {
+  assert.equal(init.headers.apikey, KEY);
+  if (path.startsWith("rpc/bot_apply")) {
+    const action = beforeWrite;
+    beforeWrite = undefined;
+    await action?.();
+  }
+  if (LOCAL) return realFetch(`${URL_}/rest/v1/${path}`, init);
+  if (path.startsWith("pending_cards?")) {
+    return Response.json(Object.entries(database.cards).map(([id, row]) => ({ id, ...row })));
+  }
+  const { pending } = JSON.parse(init.body).changes;
+  const stale = Object.entries(pending).some(([id, change]) => (database.cards[id]?.version ?? null) !== change.version);
+  if (stale || database.writer !== "supabase") return Response.json({ message: "conflict" }, { status: 409 });
+  for (const [id, { record, version }] of Object.entries(pending)) {
+    if (record === null) delete database.cards[id];
+    else database.cards[id] = { record, version: (version ?? 0) + 1 };
+  }
+  return Response.json({ saved: true });
+}
+
+globalThis.fetch = async (url, init = {}) => {
+  url = String(url);
+  if (url.startsWith("https://api.telegram.org")) {
+    telegram.push(JSON.parse(init.body));
+    return Response.json({ ok: true, result: { message_id: 5 } });
+  }
+  if (url.startsWith(`${URL_}/rest/v1/`)) return supabase(url.slice(`${URL_}/rest/v1/`.length), init);
+  assert.ok(url.startsWith("https://api.github.com/repos/o/r/"), `unexpected request to ${url}`);
+  if (url.endsWith("/dispatches")) {
+    events.push(JSON.parse(init.body));
+    return new Response(null, { status: 204 });
+  }
+  const path = url.split("/contents/")[1];
+  if (init.method === "PUT") {
+    const action = beforeWrite;
+    beforeWrite = undefined;
+    await action?.();
+    const body = JSON.parse(init.body);
+    if (body.sha !== github[path].sha) return new Response("stale", { status: 409 });
+    github[path] = { text: Buffer.from(body.content, "base64").toString("utf8"), sha: `${body.sha}+` };
+    github.commits += 1;
+    return Response.json({});
+  }
+  return Response.json({ content: Buffer.from(github[path].text).toString("base64"), sha: github[path].sha });
+};
+
+async function use(storage, cards = { "CH:1": card("One | واحد"), "CH:2": card("Two") }) {
+  github = {
+    commits: 0,
+    "state/pending.json": { text: JSON.stringify(cards), sha: "a" },
+    "state/storage.json": { text: JSON.stringify({ storage, supabase_url: URL_ }), sha: "s" },
+  };
+  await setCards(storage === "supabase" ? cards : { "OLD:1": card("Old") }, storage);
+}
+const githubCards = () => JSON.parse(github["state/pending.json"].text);
+const send = (update) => handler(new Request("http://x", {
+  method: "POST", headers: { "x-telegram-bot-api-secret-token": "s" }, body: JSON.stringify(update),
+}));
+const tap = (data) => send({ callback_query: { id: "1", data, message: { message_id: 5, chat: { id: 7 } } } });
+const say = (text, message_id = 50) => send({ message: { message_id, text, chat: { id: 7 } } });
+
+beforeEach(() => { telegram = []; events = []; beforeWrite = undefined; });
+
+for (const storage of ["github", "supabase"]) {
+  const here = async () => (storage === "github" ? githubCards() : getCards());
+
+  test(`${storage}: a new deadline changes that card only, and only there`, async () => {
+    await use(storage);
+    const other = storage === "github" ? await getCards() : githubCards();
+    await tap("calpick:2027:3:4:CH:1");
+    const cards = await here();
+    assert.equal(cards["CH:1"].extracted.deadline, "2027-03-04");
+    assert.equal(cards["CH:1"].extracted.company, "One | واحد");
+    assert.deepEqual(cards["CH:2"], card("Two"));
+    assert.deepEqual(storage === "github" ? await getCards() : githubCards(), other);
+    assert.equal(github.commits, storage === "github" ? 1 : 0);
+    assert.ok(telegram.some((message) => message.text === "Deadline set: 2027-03-04"));
+  });
+
+  test(`${storage}: editing a field by reply`, async () => {
+    await use(storage);
+    await tap("editfield:location:CH:2");
+    assert.equal((await here())["CH:2"].awaiting_edit.field, "location");
+    await say("Jeddah, Saudi Arabia");
+    const edited = (await here())["CH:2"];
+    assert.equal(edited.extracted.location, "Jeddah, Saudi Arabia");
+    assert.equal(edited.awaiting_edit, undefined);
+  });
+
+  test(`${storage}: /new, then /cancel`, async () => {
+    await use(storage);
+    await say("/new");
+    const draft = Object.keys(await here()).find((id) => !id.startsWith("CH:"));
+    assert.equal((await here())[draft].creating_step, "company");
+    await say("New Company", 51);
+    assert.notEqual((await here())[draft].creating_step, "company");
+    await say("/cancel", 52);
+    assert.deepEqual(Object.keys(await here()).sort(), ["CH:1", "CH:2"]);
+  });
+
+  test(`${storage}: Approve and Undo still go to GitHub Actions`, async () => {
+    await use(storage);
+    await tap("approve:CH:1");
+    await tap("reopen:0123456789ab");
+    assert.deepEqual(events.map((event) => event.event_type), ["telegram-decision", "telegram-undo-close"]);
+  });
+
+  test(`${storage}: an edit made at the same moment is kept`, async () => {
+    await use(storage);
+    beforeWrite = async () => {
+      const changed = { ...card("One | واحد"), extracted: { ...card("One | واحد").extracted, location: "Abha" } };
+      if (storage === "github") github["state/pending.json"] = { text: JSON.stringify({ "CH:1": changed }), sha: "b" };
+      else if (LOCAL) await direct("pending_cards?id=eq.CH:1", { method: "PATCH", body: JSON.stringify({ record: changed }) });
+      else database.cards["CH:1"] = { record: changed, version: 2 };
+    };
+    await tap("calpick:2027:3:4:CH:1");
+    const { extracted } = (await here())["CH:1"];
+    assert.deepEqual([extracted.location, extracted.deadline], ["Abha", "2027-03-04"]);
+  });
+}
+
+test("a tap in the middle of the switch lands in Supabase, not in the old file", async () => {
+  await use("github");
+  const cards = githubCards();
+  beforeWrite = async () => {
+    await setCards(cards, "supabase");
+    github["state/storage.json"].text = JSON.stringify({ storage: "supabase", supabase_url: URL_ });
+    github["state/pending.json"] = { text: `${JSON.stringify(cards)}\n\n`, sha: "after-switch" };
+  };
+  await tap("calpick:2027:3:4:CH:1");
+  assert.equal(github.commits, 0);
+  assert.equal((await getCards())["CH:1"].extracted.deadline, "2027-03-04");
+});
+
+test("a tap in the middle of switching back lands in the GitHub file", async () => {
+  await use("supabase");
+  beforeWrite = async () => {
+    await setCards(await getCards(), "switching_back");
+    github["state/storage.json"].text = JSON.stringify({ storage: "github", supabase_url: URL_ });
+  };
+  await tap("calpick:2027:3:4:CH:1");
+  assert.equal(githubCards()["CH:1"].extracted.deadline, "2027-03-04");
+  assert.equal((await getCards())["CH:1"].extracted.deadline, "2027-01-01");
+});
+
+test("without the key the owner is told, and nothing falls back to the old file", async () => {
+  await use("supabase");
+  delete process.env.SUPABASE_SECRET_KEY;
+  try {
+    await tap("calpick:2027:3:4:CH:1");
+  } finally {
+    process.env.SUPABASE_SECRET_KEY = KEY;
+  }
+  assert.equal(github.commits, 0);
+  assert.match(telegram.at(-1).text, /^Couldn't|failed|went wrong|try again/i);
+});

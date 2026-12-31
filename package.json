@@ -17,7 +17,8 @@
     "test:cv:browser": "node scripts/test-cv-browser.mjs",
     "test:cv": "npm run test:cv:model && npm run test:cv:browser && npm run test:cv:recovery",
     "test:cv:recovery": "node scripts/test-cv-recovery.mjs",
-    "test:webhook": "node --test scripts/test-webhook-undo.mjs",
+    "test:webhook": "node --test scripts/test-webhook-undo.mjs scripts/test-webhook-storage.mjs",
+    "test:listings": "node --test scripts/test-listings-source.mjs",
     "test:navigation": "node scripts/test-navigation.mjs",
     "perf:measure": "node scripts/measure-performance.mjs"
   },
