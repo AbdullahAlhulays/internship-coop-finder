@@ -67,6 +67,8 @@ check("the reason is the ad's own words", sorted_.reasons == {"tech": "الحا�
 both = ask(["Accounting, IT and all other majors"], replies([found(("finance", "Accounting"), all_majors="all other majors")]))[0]
 check("listed majors and all majors can both be true", both.fields == ["finance"] and both.all_majors and both.specified)
 check("part of a word is not a quote", not says("We need bright people", "right") and says("في المالية، والإدارة", "الادارة"))
+vague = ["No specific specializations have been identified", "التخصصات غير محددة", "لم يتم تحديد تخصص"]
+check("no majors named is not all majors", not any(ask([v], replies([found(all_majors=v)]))[0].all_majors for v in vague))
 check("strange answers don't crash", ask(["x"], replies([{"fields": "tech", "roles": None, "all_majors": 7}]))[0].specified is False)
 check("the prompt names exactly the fields in the list", all(f"\n  {key} " in SYSTEM_PROMPT for key in FIELDS) and len(FIELDS) == 12)
 

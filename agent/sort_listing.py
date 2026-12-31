@@ -220,6 +220,10 @@ def complete(result: Sorting) -> None:
     result.fields = [key for key in FIELDS if key in result.reasons]
 
 
+# "No specific majors were named" doesn't say that every major is welcome.
+_NOTHING_NAMED = re.compile(r"\b(?:no specific|not (?:been )?(?:specified|identified|listed|selected)|unspecified)\b|غير محدد|لم (?:يتم )?(?:ي|ت)?حد")
+
+
 def _checked(answer: object, text: str) -> Sorting:
     """Keep only what the text really says."""
     result = Sorting()
@@ -230,7 +234,7 @@ def _checked(answer: object, text: str) -> Sorting:
         key, quote = (item.get("field"), item.get("quote")) if isinstance(item, dict) else (None, None)
         if isinstance(key, str) and key in FIELDS and key not in result.reasons and _is_evidence(text, quote):
             result.reasons[key] = quote.strip()
-    if _is_evidence(text, answer.get("all_majors")):
+    if _is_evidence(text, answer.get("all_majors")) and not _NOTHING_NAMED.search(plain(answer["all_majors"])):
         result.all_majors = True
         result.reasons["all_majors"] = answer["all_majors"].strip()
     roles = answer.get("roles")
