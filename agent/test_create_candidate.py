@@ -129,6 +129,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "read_companies_fn": fake_companies, "load_ledger_fn": no_ledger,
         "send_result_fn": lambda *args, **kwargs: failures.append((args, kwargs)),
     }
+    failures.clear()
     create_candidate(**dirty, **quiet, clean_link_fn=lambda link: "https://test.example/jobs/1")
     saved = load_pending(pending_path)["manual:stray"]["extracted"]["url"]
     check("the cleaned link is saved", saved == "https://test.example/jobs/1")
