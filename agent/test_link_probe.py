@@ -87,6 +87,21 @@ check("3 retries, each after a longer pause", len(fetch.visited) == 4 and pauses
 fetch = site({JOB: requests.ConnectionError()})
 probe(JOB, fetch=fetch, sleep=pauses.append, retry=False)
 check("retries can be switched off", len(fetch.visited) == 1)
+script = iter([Page(302, "https://a.com/2", b""), requests.ConnectionError(), Page(200, "https://a.com/2", b"")])
+asked = []
+
+
+def shaky_second_hop(session, url):
+    asked.append(url)
+    answer = next(script)
+    if isinstance(answer, Exception):
+        raise answer
+    return answer
+
+
+again = probe("https://bit.ly/x", fetch=shaky_second_hop, sleep=lambda s: None)
+check("after a redirect only the failed request is retried", again.status == OK and asked == ["https://bit.ly/x"] + ["https://a.com/2"] * 2)
+check("a malformed address is not retried", not run("https://[bad", {}).failed)
 fetch = site({JOB: (503, "")})
 check("a real answer is not retried", not probe(JOB, fetch=fetch).failed and len(fetch.visited) == 1)
 

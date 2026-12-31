@@ -291,32 +291,44 @@ def _judge(session, original: str, page: Page, fetch) -> Probe:
     return Probe(OK, "Page is up")
 
 
+def _fetch_patiently(session, url: str, fetch, sleep, retry: bool) -> Page:
+    """One request, retried after a pause when the connection fails. Only
+    this request is retried, not the redirects that led to it."""
+    for pause in RETRY_PAUSES if retry else ():
+        try:
+            return fetch(session, url)
+        except requests.RequestException as exc:
+            if isinstance(exc, ValueError):  # malformed address: retrying can't help
+                raise
+            sleep(pause)
+    return fetch(session, url)
+
+
 def probe(link: str, fetch=fetch_page, sleep=time.sleep, retry: bool = True) -> Probe:
     """Check one link. `fetch` is replaceable so tests need no network."""
-    failure = Probe(UNKNOWN, "Could not connect", failed=True)
-    for pause in (0, *(RETRY_PAUSES if retry else ())):
-        if pause:
-            sleep(pause)
-        with requests.Session() as session:
-            url = link
-            try:
-                for _ in range(MAX_REDIRECTS + 1):
-                    if is_linkedin(url):
-                        return Probe(LINKEDIN, "LinkedIn pages are not checked")
-                    if urlsplit(url).scheme not in ("http", "https"):
-                        return Probe(UNKNOWN, "Not a web link")
-                    page = fetch(session, url)
-                    if not 300 <= page.status < 400 or page.url == url:
-                        return _judge(session, link, page, fetch)
-                    url = page.url
-                return Probe(UNKNOWN, "Too many redirects")
-            except requests.Timeout:
-                failure = Probe(UNKNOWN, "Timed out", failed=True)
-            except requests.RequestException:
-                failure = Probe(UNKNOWN, "Could not connect", failed=True)
-            except ValueError:
-                return Probe(UNKNOWN, "The link is not a valid address")
-    return failure
+
+    def patient_fetch(session, url):
+        return _fetch_patiently(session, url, fetch, sleep, retry)
+
+    url = link
+    with requests.Session() as session:
+        try:
+            for _ in range(MAX_REDIRECTS + 1):
+                if is_linkedin(url):
+                    return Probe(LINKEDIN, "LinkedIn pages are not checked")
+                if urlsplit(url).scheme not in ("http", "https"):
+                    return Probe(UNKNOWN, "Not a web link")
+                page = patient_fetch(session, url)
+                if not 300 <= page.status < 400 or page.url == url:
+                    return _judge(session, link, page, patient_fetch)
+                url = page.url
+            return Probe(UNKNOWN, "Too many redirects")
+        except ValueError:
+            return Probe(UNKNOWN, "The link is not a valid address")
+        except requests.Timeout:
+            return Probe(UNKNOWN, "Timed out", failed=True)
+        except requests.RequestException:
+            return Probe(UNKNOWN, "Could not connect", failed=True)
 
 
 def probe_all(links: list[str], probe_fn=probe, workers: int = WORKERS) -> dict[str, Probe]:
