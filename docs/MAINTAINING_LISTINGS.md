@@ -42,13 +42,18 @@ A listing carries these keys only when they differ from the default:
 
 No `fields` and no `allMajors` means "Not specified". Never guess a field from the company.
 
-**New posts** are sorted by `agent/sort_listing.py`. Groq has to quote the words it relied on, and the code drops any field whose words aren't in the ad. When the ad names no major or role, the application page or the form's questions are read. LinkedIn is never opened. If sorting fails, the card still arrives as "Not specified". The Telegram review card has Edit buttons for the program, fields and roles.
+**New posts** are sorted by `agent/sort_listing.py`. Groq has to quote the words it relied on, and the code drops any field whose words aren't in the ad. It adds a field only when those quoted words or the roles clearly name one of its majors. When the ad names no major or role, the application page or the form's questions are read. LinkedIn is never opened. If sorting fails, the card still arrives as "Not specified". The Telegram review card has Edit buttons for the program, fields and roles.
 
 **Older listings** are sorted once with `agent/sort_listings.py`:
 
 1. `python agent/sort_listings.py sort` needs `GROQ_API_KEY`. It changes nothing on the site, saves after every call, and continues where it stopped. Run it again after a daily limit, or to retry pages that didn't open.
 2. `python agent/sort_listings.py report` counts the results and writes `tmp/step3-review.csv`. Correct mistakes in `supabase/loads/step3_sorting.json`.
 3. After the review, commit that file and run GitHub → Actions → **Storage** → `load the sorted listings (STEP 3)`. It fills in only listings that aren't sorted yet, so it never undoes a later edit.
+
+**Pages that didn't open** (some networks block Google Forms) are read by GitHub instead, after step 3:
+
+1. Actions → **Retry application pages** → `find and show me`. It has no access to the database and saves nothing. The results are a table on the run's page.
+2. If they are right, run it again with `save the results I checked` and the long number from that run's address (`/actions/runs/<number>`). It stores exactly those results, and only for listings that still have no field.
 
 `SORT_MODEL` chooses the Groq model. It differs from the scanner's model so that sorting doesn't use up the scanner's daily limit.
 

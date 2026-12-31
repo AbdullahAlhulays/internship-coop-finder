@@ -68,14 +68,14 @@ after(async () => {
   await rm(outDir, { recursive: true, force: true });
 });
 
-async function visit(source, path, options = {}) {
+async function visit(source, path, options = {}, listings = sorted) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route((url) => !url.href.startsWith(base), (route) => {
     if (!route.request().url().startsWith(DB) || source === "backup") return route.abort();
-    return route.fulfill({ json: sorted.map(row), headers: { "access-control-allow-origin": "*" } });
+    return route.fulfill({ json: listings.map(row), headers: { "access-control-allow-origin": "*" } });
   });
   await page.goto(base + path);
   await page.locator("main").waitFor();
@@ -151,6 +151,38 @@ for (const source of ["Supabase", "backup"]) {
     await close();
   });
 }
+
+test("Tamheer with few or no open listings shows a friendly note", async () => {
+  const note = (page) => page.locator(".tamheer-note");
+  const { page, errors, close } = await visit("Supabase", "/tamheer");
+  await page.locator(".company-card").waitFor();
+  assert.match(await note(page).innerText(), /Only a few Tamheer opportunities/);
+  await shot(page, "tamheer-few");
+  await page.getByRole("button", { name: "Mark applied" }).click();
+  await page.waitForFunction(() => !document.querySelector(".company-card"));
+  assert.equal(await page.locator(".empty-state").count(), 1, "only the note, no advice to search again");
+  await page.locator(".controls .filter-group .filter").nth(2).click();
+  await page.locator(".company-card").waitFor();
+  assert.equal(await note(page).count(), 0, "only on the open list");
+  await page.goto(new URL("/", page.url()).href);
+  await page.locator(".company-card").first().waitFor();
+  assert.equal(await note(page).count(), 0, "never on the main page");
+  assert.deepEqual(errors, []);
+  await close();
+
+  for (const [path, title, home] of [["/tamheer", /No Tamheer opportunities are open/, "/"], ["/ar/tamheer", /لا توجد فرص تمهير/, "/ar"]]) {
+    const empty = await visit("Supabase", path, { viewport: { width: 360, height: 780 } }, sorted.filter((company) => company.program !== "tamheer"));
+    await note(empty.page).waitFor();
+    assert.match(await note(empty.page).innerText(), title);
+    assert.equal(await empty.page.locator(".empty-state").count(), 1);
+    await shot(empty.page, `empty${path.replaceAll("/", "-")}`);
+    await note(empty.page).getByRole("link").click();
+    await empty.page.locator(".company-card").first().waitFor();
+    assert.equal(new URL(empty.page.url()).pathname, home);
+    assert.deepEqual(empty.errors, []);
+    await empty.close();
+  }
+});
 
 test("a listing's page shows its field and roles", async () => {
   for (const [entry, expected] of [[tech, ["Technology", "Data Analyst"]], [every, ["All majors"]], [open[6], ["Not specified"]]]) {

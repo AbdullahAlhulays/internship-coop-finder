@@ -29,6 +29,7 @@ import {
   haveSameCompanies,
 } from "./services/companiesApi.js";
 import { getCompanyCities } from "./utils/cities.js";
+import TamheerNote from "./components/TamheerNote.jsx";
 import { FIELD_KEYS, getFieldGroup, getTamheerPath, isTamheer, isTamheerPath } from "./utils/fields.js";
 import { isFeaturedClosedCompany } from "./utils/closedCompanies.js";
 import {
@@ -63,6 +64,7 @@ import {
 
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const MIN_REFRESH_GAP_MS = 60 * 1000;
+const FEW_TAMHEER = 5;
 const APPLIED_STORAGE_KEY = "internship-coop-applied";
 const InformationPage = lazy(loadInformationPage);
 const CompanyPage = lazy(loadCompanyPage);
@@ -485,6 +487,10 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
     );
   }, [appliedLinksSet, visibleCompanyRecords]);
 
+  const showsOpenTamheer = showsTamheer && activeFilter === "open";
+  // "Try another company name" would be the wrong advice for an empty list.
+  const nothingOpen = showsOpenTamheer && opportunityCounts.open === 0;
+
   const handleAppliedToggle = useCallback((applicationLink) => {
     setAppliedLinks((currentLinks) =>
       toggleStoredLink(applicationLink, currentLinks),
@@ -656,7 +662,7 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
           </p>
         )}
 
-        {(activeFields.size && cityRecords.length
+        {!nothingOpen && (activeFields.size && cityRecords.length
           ? Object.keys(recordGroups).filter((group) => recordGroups[group].length)
           : ["exact"]
         ).map((group) => (
@@ -677,6 +683,10 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
             />
           </Fragment>
         ))}
+
+        {showsOpenTamheer && opportunityCounts.all < FEW_TAMHEER && (
+          <TamheerNote openCount={opportunityCounts.all} navigate={navigate} locale={locale} messages={messages} />
+        )}
       </main>
 
       <Footer messages={messages} locale={locale} navigate={navigate} />

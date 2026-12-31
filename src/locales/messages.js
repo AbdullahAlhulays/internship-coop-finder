@@ -119,6 +119,10 @@ export const messages = {
         "Browse Tamheer on-the-job training opportunities for graduates in Saudi Arabia, with the available details, majors and application links in one place.",
       back: "Tamheer opportunities",
       heading: (name) => `${name} Tamheer Opportunities`,
+      fewTitle: "Only a few Tamheer opportunities are open right now",
+      noneTitle: "No Tamheer opportunities are open right now",
+      comeBack: "New ones are added here as soon as we find and review them, so check back soon.",
+      student: "Still a student? See CO-OP and internship opportunities",
     },
     opportunityTypes: {
       internship: "Internship",
@@ -266,6 +270,10 @@ export const messages = {
         "تصفح فرص التدريب على رأس العمل ضمن برنامج تمهير للخريجين في المملكة العربية السعودية، مع التفاصيل والتخصصات المتاحة وروابط التقديم في مكان واحد.",
       back: "فرص تمهير",
       heading: (name) => `فرص تمهير لدى ${name}`,
+      fewTitle: "فرص تمهير المفتوحة قليلة حاليًا",
+      noneTitle: "لا توجد فرص تمهير مفتوحة حاليًا",
+      comeBack: "نضيف الفرص الجديدة هنا فور العثور عليها ومراجعتها، فعُد إلينا قريبًا.",
+      student: "ما زلت طالبًا؟ تصفح فرص التدريب التعاوني",
     },
     opportunityTypes: {
       internship: "تدريب",

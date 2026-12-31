@@ -16,9 +16,9 @@ from extract import Extracted, ModelError, to_card
 from link_probe import Page
 from notify import format_card_message
 from sort_listing import (
-    FIELDS, INTERNSHIP, SYSTEM_PROMPT, TAMHEER, _is_public, ask, hide_name, program_of, read_page, says, sort_ad, sort_extracted,
+    FIELDS, INTERNSHIP, SYSTEM_PROMPT, TAMHEER, Sorting, _is_public, ask, complete, hide_name, is_role, program_of, read_page, says, sort_ad, sort_extracted,
 )
-from sort_listings import BATCH, DailyLimit, apply_results, batches, sort_listings, why
+from sort_listings import BATCH, DailyLimit, apply_results, as_table, batches, retry, sort_listings, why
 from state import load_pending, record_to_extracted
 from storage import canon, put_card, read_records
 
@@ -57,13 +57,13 @@ quiet = lambda seconds: None
 print("only what the ad says is kept")
 AD = "نبحث عن متدربين في تخصصات الحاسب والمحاسبة. Marketing Trainee, Data Analyst. Finance or related."
 sorted_ = ask([AD], replies([found(
-    ("tech", "الحاسب"), ("finance", "المحاسبة"), ("law", "القانون"), ("cooking", "Finance"), ("marketing", None), ("hr", ""),
+    ("tech", "الحاسب"), ("finance", "المحاسبة"), ("law", "القانون"), ("cooking", "Finance"), ("design", None), ("hr", ""),
     roles=["Data Analyst", "data analyst", "Lawyer", 5, "Marketing  Trainee"], all_majors="جميع التخصصات")]))[0]
-check("fields with a real quote are kept, in the list's order", sorted_.fields == ["tech", "finance"])
-check("a field outside the list, or with an invented quote, is dropped", not {"law", "cooking", "marketing", "hr"} & set(sorted_.fields))
+check("fields with a real quote are kept, in the list's order", sorted_.fields == ["tech", "finance", "marketing"])
+check("a field outside the list, or with an invented quote, is dropped", not {"law", "cooking", "design", "hr"} & set(sorted_.fields))
 check("roles are copied from the ad, once each, never invented", sorted_.roles == ["Data Analyst", "Marketing Trainee"])
 check("all majors needs its own words in the ad", sorted_.all_majors is False)
-check("the reason is the ad's own words", sorted_.reasons == {"tech": "الحاسب", "finance": "المحاسبة"})
+check("the reason is the ad's own words", sorted_.reasons == {"tech": "الحاسب", "finance": "المحاسبة", "marketing": "Marketing Trainee"})
 both = ask(["Accounting, IT and all other majors"], replies([found(("finance", "Accounting"), all_majors="all other majors")]))[0]
 check("listed majors and all majors can both be true", both.fields == ["finance"] and both.all_majors and both.specified)
 check("part of a word is not a quote", not says("We need bright people", "right") and says("في المالية، والإدارة", "الادارة"))
@@ -73,6 +73,21 @@ check("the prompt names exactly the fields in the list", all(f"\n  {key} " in SY
 print("the employer is never a hint")
 check("both of its names are hidden", hide_name("SAMI and الشركة_السعودية للصناعات hire. Samir too", "SAMI | الشركة السعودية للصناعات") == "[employer] and [employer] hire. Samir too")
 model = replies([found(("law", "Atkins Law"))])
+
+
+def completed(roles=(), **reasons) -> list[str]:
+    sorting = Sorting(roles=list(roles), reasons=dict(reasons))
+    complete(sorting)
+    return sorting.fields
+
+
+check("every clear major in a quoted list counts", completed(finance="Finance, Business Administration, Insurance, Cybersecurity, Law and Islamic Sharia") == ["tech", "finance", "business", "law"])
+check("in Arabic too", completed(business="إدارة الأعمال، المحاسبة، والموارد البشرية وهندسة البرمجيات") == ["tech", "finance", "business", "hr"])
+check("a role can name its field", completed(["Data Analyst"]) == ["tech"] and completed(["مهندس موقع"]) == [])
+check("software engineering is not engineering", completed(tech="Software Engineering") == ["tech"] and completed(tech="Software Engineering and Civil Engineering") == ["tech", "engineering"])
+check("parts of words don't count", completed(design="Lawn and salesforce design") == ["design"])
+check("the kind of training is not a role", not any(map(is_role, ["COOP Trainee", "On-site CO-OP training", "برنامج تمهير", "التدريب التعاوني", "متدربة", "Paid full-time internship"])))
+check("a real role is", all(map(is_role, ["Data Analyst", "Human Resources CO-OP Intern", "متدرب محاسبة", "Visiting Associate program"])))
 result = sort_ad("Atkins Law is hiring trainees", "Atkins Law", "https://a.example/1", model_fn=model, read_page_fn=no_page, sleep=quiet)
 check("the name never reaches Groq, so it can't be a quote", "Atkins" not in model.prompts[0] and result.fields == [])
 check("[employer] itself is not evidence", ask(["[employer] hires"], replies([found(("law", "[employer]"))]))[0].fields == [])
@@ -263,6 +278,24 @@ def reset(_session, _url):
 failures: list[str] = []
 check("a broken connection is reported, not raised", read_page("https://a.example/1", fetch=reset, is_public=lambda url: True, on_failure=lambda: failures.append("x")) == "" and failures == ["x"])
 
+print("trying the missing ones again")
+known = {
+    "c": {**retried["c"]}, "oe": {"name": "OE", "open": True, "described": False, **asdict(Sorting()), "page_failed": True},
+}
+stock = [c for c in cards if c["applicationLink"] in ("c", "oe")] + [
+    {"name": "New | <b>", "applicationLink": "new", "description": {"en": "Accounting"}},
+    {"name": "Edited", "applicationLink": "edited", "description": {"en": "Law"}, "fields": ["design"]},
+]
+kept: list[dict] = []
+found_now = retry(stock, known, lambda data: kept.append(dict(data)), model_fn=smart, read_page_fn=lambda link, on_failure: "HR form", sleep=quiet)
+check("only missing and new listings are tried", set(found_now) == {"oe", "new"} and found_now["oe"]["fields"] == ["hr"])
+check("the reviewed results stay as they were", known["oe"]["page_failed"] and "new" not in known and kept[0] == {} and kept[-1] == found_now)
+same = retry(stock[:2], known, lambda data: None, model_fn=smart, read_page_fn=lambda link, on_failure: on_failure() or "", sleep=quiet)
+check("a page that still doesn't open is no result", same == {})
+table = as_table(found_now)
+check("the table is safe to show", table.count("\n") == 4 and "New &lt;b&gt;" in table and "Human resources" in table)
+check("an empty result says so", "Nothing new" in as_table({}))
+
 print("loading the results")
 SOURCE = '''const companyRecords = [
   {
@@ -294,6 +327,11 @@ check("one listing is filled in", changed == 1 and after["o"] == {
     "fields": ["tech", "law"], "roles": ["محلل", 'A "B"'], "allMajors": True})
 check("a listing that already has fields is left alone", after["e"]["fields"] == ["design"] and "program" not in after["u"])
 check("loading twice changes nothing", apply_results(new, load) == (new, 0))
+half_done = {"u": {**blank, "roles": ["Clerk"]}}
+once, _ = apply_results(SOURCE, half_done)
+later_found = {"u": {**blank, "program": TAMHEER, "fields": ["law"], "roles": ["Other"]}}
+card_u = {c["applicationLink"]: c for c in read_records(apply_results(once, later_found)[0])}["u"]
+check("a field found later is added without changing the rest", card_u["fields"] == ["law"] and card_u["roles"] == ["Clerk"] and "program" not in card_u)
 check("empty values mean the same as none", canon({"applicationLink": "x", "fields": [], "allMajors": False, "program": INTERNSHIP}) == {"applicationLink": "x"})
 back = put_card(new, after["o"], {"name": "Open", "applicationLink": "o", "description": {"en": "Accounting"}})
 check("they can be taken out again", read_records(back)[0] == {"name": "Open", "applicationLink": "o", "description": {"en": "Accounting"}})

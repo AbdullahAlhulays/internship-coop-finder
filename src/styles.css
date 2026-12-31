@@ -1471,6 +1471,18 @@ select {
   color: var(--muted);
 }
 
+.tamheer-note a {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--leaf-deep);
+  font-weight: 800;
+  text-underline-offset: 4px;
+}
+
+.company-grid + .tamheer-note {
+  margin-top: 26px;
+}
+
 .site-footer {
   padding: 18px 0 34px;
 }

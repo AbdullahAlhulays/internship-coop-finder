@@ -4,22 +4,30 @@
   python agent/sort_listings.py sort     ask Groq, save the results to a file
   python agent/sort_listings.py report   count them and write a CSV to review
   python agent/sort_listings.py apply    write them into companies.js
+  python agent/sort_listings.py retry    sort what is still missing, into another file
 
 `sort` changes nothing on the site. It takes open listings first, a few per
 call, and saves after every call, so it can be stopped at any moment and
 continues where it stopped. At Groq's daily limit it stops by itself. A
 listing whose application page didn't open is tried again on the next run.
 
-`apply` runs inside storage.py (the Storage workflow, "load the sorted
-listings"), which saves to the main storage. It fills in only listings that
-have no program, fields or roles yet, so it never undoes a later edit.
+`apply` runs inside storage.py (the Storage and "Retry application pages"
+workflows), which saves to the main storage. It fills in only listings that
+have no fields yet, so it never undoes a later edit.
+
+`retry` is for GitHub Actions, where pages open that some networks block. It
+takes the listings that still have no field and whose page didn't open, or
+that are newer than the results file, and writes only what it found.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import html
 import json
+import os
+import re
 import sys
 import time
 from dataclasses import asdict
@@ -143,6 +151,8 @@ def why(result: dict) -> str:
     said = [f"{names[key]}: “{words}”" for key, words in result["reasons"].items()]
     if said:
         return "; ".join(said) + where
+    if result["roles"]:
+        return "It names a role, but no major we could match"
     if not result["described"]:
         return "The listing has no description, and its page " + ("didn't open" if result.get("page_failed") else "named no major or role")
     if result.get("page_failed"):
@@ -181,6 +191,36 @@ def report(results: dict) -> None:
     print(f"\nEvery listing with its reason: {REVIEW_PATH}")
 
 
+# -------------------------------------------------------------- retry
+
+
+def retry(cards: list[dict], results: dict, save, **options) -> dict:
+    """Sort what is still missing. Returns and saves only the new results."""
+    missing = [card for card in cards if not card.get("fields") and not card.get("allMajors")]
+    work = dict(results)
+
+    def new() -> dict:
+        return {link: result for link, result in work.items() if result != results.get(link) and not result.get("page_failed")}
+
+    save(new())
+    sort_listings(missing, work, lambda _: save(new()), **options)
+    failed = sum(bool(work[card["applicationLink"]].get("page_failed")) for card in missing if card["applicationLink"] in work)
+    print(f"{failed} application pages still didn't open")
+    return new()
+
+
+def as_table(results: dict) -> str:
+    """The results as Markdown, for the page of the GitHub run."""
+    def cell(text: str) -> str:
+        return re.sub(r"[\s|]+", " ", html.escape(text)).strip()
+
+    lines = ["| Company | Program | Fields | Roles | Reason |", "| --- | --- | --- | --- | --- |"]
+    for r in results.values():
+        program = "Tamheer" if r["program"] == TAMHEER else "Internship / CO-OP"
+        lines.append(f"| {' | '.join(map(cell, [r['name'], program, field_names(r), ', '.join(r['roles']), why(r)]))} |")
+    return "\n".join(lines if results else ["Nothing new was found."]) + "\n"
+
+
 # -------------------------------------------------------------- apply
 
 
@@ -190,13 +230,14 @@ def apply_results(source: str, results: dict) -> tuple[str, int]:
     changed = 0
     for link, result in results.items():
         card = cards.get(link)
-        if card is None or any(card.get(key) for key in ("program", "fields", "roles", "allMajors")):
+        if card is None or card.get("fields") or card.get("allMajors"):
             continue
+        untouched = not card.get("program") and not card.get("roles")
         new = {
             **card,
-            **({"program": TAMHEER} if result["program"] == TAMHEER else {}),
+            **({"program": TAMHEER} if untouched and result["program"] == TAMHEER else {}),
             **({"fields": [key for key in FIELDS if key in result["fields"]]} if result["fields"] else {}),
-            **({"roles": result["roles"]} if result["roles"] else {}),
+            **({"roles": result["roles"]} if result["roles"] and not card.get("roles") else {}),
             **({"allMajors": True} if result["all_majors"] else {}),
         }
         if new != card:
@@ -211,9 +252,10 @@ def apply_results(source: str, results: dict) -> tuple[str, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sort already published listings into fields and roles.")
-    parser.add_argument("action", choices=["sort", "report", "apply"])
+    parser.add_argument("action", choices=["sort", "report", "apply", "retry"])
     parser.add_argument("--results", default=RESULTS_PATH)
     parser.add_argument("--companies", default=COMPANIES_PATH)
+    parser.add_argument("--output", help="where retry writes what it found")
     args = parser.parse_args()
     results = _read_json(args.results)
 
@@ -225,6 +267,18 @@ def main() -> int:
         except ModelError as exc:
             print(f"FAILED: {exc}", file=sys.stderr)
             return 1
+    elif args.action == "retry":
+        if not args.output:
+            parser.error("retry needs --output")
+        try:
+            retry(read_companies(args.companies), results, lambda data: _write_json_atomic(Path(args.output), data))
+        except DailyLimit as exc:
+            print(f"Stopped at a limit, run this again later: {exc}")
+        found = _read_json(args.output)
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            Path(summary).write_text(as_table(found), encoding="utf-8")
+        print(as_table(found))
+        return 0
     elif not results:
         print(f"FAILED: {args.results} has no results yet", file=sys.stderr)
         return 1

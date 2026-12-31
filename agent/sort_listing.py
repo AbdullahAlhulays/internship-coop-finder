@@ -158,6 +158,22 @@ _STUDENT_TRAINING = re.compile(
 )
 
 
+# Words that say what kind of place it is, not what the person will do.
+_NOT_A_ROLE = set(plain("""
+trainee trainees traineeship intern interns internship internships co op coop cooperative training trainer program
+programme student students graduate graduates university college tamheer summer winter spring fall autumn semester
+on site onsite off remote hybrid structured paid unpaid full part time and for the of in at a an opportunity opportunities position
+تمهير برنامج البرنامج تدريب التدريب تدريبي التدريبي تدريبيه تعاوني التعاوني تعاونيه متدرب متدربه متدربين المتدربين
+طالب طالبه طلاب الطلاب طالبات الطالبات خريج خريجه خريجين الخريجين صيفي الصيفي جامعي الجامعي جامعيه عن بعد حضوري
+دوام كامل جزئي فرصه فرص الفرص وظيفه مدفوع مكافاه
+""").split())
+
+
+def is_role(words: str) -> bool:
+    """False for "COOP Trainee", "برنامج تمهير" and the like."""
+    return any(word not in _NOT_A_ROLE and not word.isdigit() for word in plain(words).split())
+
+
 def program_of(text: str) -> str:
     """Tamheer only when the ad says so. An ad that also offers student
     training (CO-OP or summer) stays with the internships."""
@@ -167,6 +183,41 @@ def program_of(text: str) -> str:
 
 
 # --------------------------------------------------------------- Groq
+
+
+# Majors with only one possible field. Groq sometimes quotes a whole list of
+# majors but names one field, so these are looked up in what it quoted.
+_CLEAR_MAJORS = {
+    key: re.compile(rf"(?:^| )[وفبلك]?(?:{'|'.join(plain(word).replace(' ', ' ?') for word in words.split(','))})(?= |$)")
+    for key, words in {
+        "tech": "computer science,computer sciences,software engineering,software engineer,software development,information technology,"
+                "information systems,cybersecurity,cyber security,artificial intelligence,data science,data analyst,data analysis,"
+                "computing,(?:ال)?علوم الحاسب,علوم الحاسب الالي,تقنيه المعلومات,نظم المعلومات,(?:ال)?امن (?:ال)?سيبراني,"
+                "(?:ال)?ذكاء (?:ال)?اصطناعي,هندسه البرمجيات,علم البيانات,علوم البيانات,تحليل البيانات",
+        "engineering": "engineering,(?:ال)?هندسه",
+        "finance": "finance,accounting,(?:ال)?ماليه,(?:ال)?محاسبه",
+        "business": "business administration,اداره (?:ال)?اعمال",
+        "hr": "human resources,(?:ال)?موارد (?:ال)?بشريه",
+        "marketing": "marketing,public relations,(?:ال)?تسويق,(?:ال)?علاقات (?:ال)?عامه",
+        "sales": "sales,customer service,(?:ال)?مبيعات,خدمه (?:ال)?عملاء",
+        "supply_chain": "supply chain,supply chains,logistics,سلاسل (?:ال)?امداد,(?:ال)?لوجستيات",
+        "law": "law,(?:ال)?قانون",
+        "health": "nursing,pharmacy,public health,(?:ال)?تمريض,(?:ال)?صيدله",
+        "design": "graphic design,interior design,(?:ال)?تصميم (?:ال)?جرافيكي,تصميم جرافيك",
+        "science_other": "statistics,mathematics,physics,chemistry,translation,(?:ال)?احصاء,(?:ال)?رياضيات,(?:ال)?فيزياء,(?:ال)?كيمياء,(?:ال)?ترجمه",
+    }.items()
+}
+_NOT_ENGINEERING = re.compile(r"(?:software|data|prompt|platform|ai) engineering|هندسه (?:ال)?(?:برمجيات|بيانات|اوامر)")
+
+
+def complete(result: Sorting) -> None:
+    """Add the fields that the quoted words and the roles clearly name."""
+    for words in [*(result.reasons.get(key) for key in FIELDS), *result.roles]:
+        text = plain(words or "")
+        for key, majors in _CLEAR_MAJORS.items():
+            if key not in result.reasons and majors.search(_NOT_ENGINEERING.sub(" ", text) if key == "engineering" else text):
+                result.reasons[key] = words
+    result.fields = [key for key in FIELDS if key in result.reasons]
 
 
 def _checked(answer: object, text: str) -> Sorting:
@@ -179,18 +230,18 @@ def _checked(answer: object, text: str) -> Sorting:
         key, quote = (item.get("field"), item.get("quote")) if isinstance(item, dict) else (None, None)
         if isinstance(key, str) and key in FIELDS and key not in result.reasons and _is_evidence(text, quote):
             result.reasons[key] = quote.strip()
-    result.fields = [key for key in FIELDS if key in result.reasons]
     if _is_evidence(text, answer.get("all_majors")):
         result.all_majors = True
         result.reasons["all_majors"] = answer["all_majors"].strip()
     roles = answer.get("roles")
     for role in roles if isinstance(roles, list) else []:
         if (
-            isinstance(role, str) and len(role.strip()) <= MAX_ROLE_LENGTH and _is_evidence(text, role)
+            isinstance(role, str) and len(role.strip()) <= MAX_ROLE_LENGTH and _is_evidence(text, role) and is_role(role)
             and plain(role) not in map(plain, result.roles)
         ):
             result.roles.append(" ".join(role.split()))
     result.roles = result.roles[:MAX_ROLES]
+    complete(result)
     return result
 
 

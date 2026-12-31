@@ -1,0 +1,99 @@
+name: Retry application pages
+
+# Finds fields and roles on application pages and Google Forms that didn't
+# open while the listings were being sorted. Run it by hand, in two steps:
+# "find" changes nothing and shows its results on the run's page, "save"
+# stores exactly those results. See docs/MAINTAINING_LISTINGS.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        default: find and show me
+        options:
+          - find and show me
+          - save the results I checked
+      run_number:
+        description: "Save only: the long number in the address of the run you checked"
+        type: string
+
+permissions:
+  contents: read
+
+# Not while the main storage is being switched.
+concurrency:
+  group: storage-switch
+  cancel-in-progress: false
+
+jobs:
+  find:
+    if: inputs.action == 'find and show me'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r agent/requirements.txt
+
+      # No database key and no permission to push: this can't save anything.
+      - name: Open the pages and sort
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          : "${GROQ_API_KEY:?GROQ_API_KEY is missing}"
+          python agent/sort_listings.py retry --output "$RUNNER_TEMP/retried-pages.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retried-pages
+          path: ${{ runner.temp }}/retried-pages.json
+          if-no-files-found: error
+          retention-days: 30
+
+  save:
+    if: inputs.action == 'save the results I checked'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check the request
+        env:
+          RUN_NUMBER: ${{ inputs.run_number }}
+        run: |
+          [[ "$GITHUB_REF_NAME" == "${{ github.event.repository.default_branch }}" ]] || { echo "Run this workflow on the main branch." >&2; exit 1; }
+          [[ "$RUN_NUMBER" =~ ^[0-9]+$ ]] || { echo "The number of the run you checked is needed." >&2; exit 1; }
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r agent/requirements.txt
+
+      - name: Get the results you checked
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_number }}
+          github-token: ${{ github.token }}
+          name: retried-pages
+          path: ${{ runner.temp }}/checked
+
+      - name: Save them
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          git config user.name "opportunity-agent"
+          git config user.email "actions@users.noreply.github.com"
+          python agent/storage.py run -m "Load fields from application pages" -- \
+            python agent/sort_listings.py apply --results "$RUNNER_TEMP/checked/retried-pages.json"
