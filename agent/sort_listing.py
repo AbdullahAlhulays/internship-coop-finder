@@ -160,7 +160,7 @@ def hide_name(text: str, name: str | None) -> str:
 
 _TAMHEER = re.compile(r"تمهير|\btamheer\b", re.IGNORECASE)
 _STUDENT_TRAINING = re.compile(
-    r"تدريب\s+(?:ال)?(?:تعاوني|صيفي)|\bco[\s-]?op\b|\bcooperative training\b|\bsummer (?:internship|training)\b",
+    r"تدريب\s+(?:ال)?(?:تعاوني|صيفي)|\bco[\s-]?op\b(?!\s+(?:placements?|experience))|\bcooperative training\b|\bsummer (?:internship|training)\b",
     re.IGNORECASE,
 )
 

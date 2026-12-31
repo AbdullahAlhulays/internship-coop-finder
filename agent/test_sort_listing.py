@@ -99,6 +99,7 @@ check("Arabic and English", program_of("فرصة تمهير") == TAMHEER and pro
 check("graduates alone are not Tamheer", program_of("Fresh graduates program") == INTERNSHIP)
 check("an ad with CO-OP and Tamheer is both",
       program_of("CO-OP, Summer Internship, and Tamheer") == program_of("تدريب تعاوني وتمهير") == BOTH)
+check("CO-OP as past experience is not an offer", program_of("Tamheer engineer. Internships or co-op placements are a plus") == TAMHEER)
 check("saying it is not Tamheer doesn't count", {program_of("CO-OP training, not Tamheer"), program_of("تدريب تعاوني، لا يشمل برنامج تمهير")} == {INTERNSHIP})
 
 print("the application page is read only when the ad names nothing")
