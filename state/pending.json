@@ -13511,9 +13511,12 @@
     }
   },
   "manual:1798753165595": {
-    "extracted": {},
+    "extracted": {
+      "company": "Bot asks for\nSend or tap\nCompany name\nTEST\nLink\nhttps://example.com/test-1\nLocation\nRiyadh\nDeadline\nTap No deadline\nNeeds a letter?\nTap No"
+    },
     "post": {},
     "decision": {},
-    "creating_step": "company"
+    "creating_step": "link",
+    "last_message_id": 888
   }
 }
