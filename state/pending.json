@@ -8408,43 +8408,6 @@
       "text": "🟡الفرصة رقم ٣٠٢١\nللمزيد من الفرص:\nhttps://t.me/cooptraning_inksa\n——————————\nفرصة تدريب تعاوني 💼\n\nتم فتح باب التدريب التعاوني لدى شركة العناية الطبية لطلاب وطالبات الجامعات والكليات والمعاهد، ضمن جهودنا لدعم وتأهيل الكفاءات الشابة لسوق العمل من خلال بيئة عمل احترافية وتدريب عملي مميز.\n\n📌 تسويق / سكرتارية / إدارة مكتبية / إدارة اعمال عامه\n\n🕒 مدة التدريب: حسب متطلبات الجامعة\n📍موقع التدريب: شمال الرياض\n\n🎯 شروط التقديم:\n\nأن يكون الطالب/ـة في مرحلة التدريب التعاوني\n\nالالتزام والانضباط طوال فترة التدريب\n\nتعبئة نموذج التسجيل بالرابط أدناه\n\n🔗 للتقديم، يرجى تعبئة النموذج عبر الرابط التالي:\n\nhttps://docs.google.com/forms/d/1IgObs3xCPumrIxt5ueZMNpqegxVavDV—8BSOZB6xnY/edit#response=ACYDBNhADOS8SczXLf2g4bubRofAZoe1OFfnBKXOk1wSph32EfHYqAxnpjCpmcDxZ_DGmEo"
     }
   },
-  "manual:1798753165595": {
-    "decision": {
-      "action": "add",
-      "changes": {},
-      "existing_index": null,
-      "reason": "no existing card has this application link"
-    },
-    "delivery": {
-      "sent_at": "2026-12-31T21:41:21+00:00",
-      "status": "sent",
-      "telegram_message_id": 894
-    },
-    "extracted": {
-      "company": "Bot asks for\nSend or tap\nCompany name\nTEST\nLink\nhttps://example.com/test-1\nLocation\nRiyadh\nDeadline\nTap No deadline\nNeeds a letter?\nTap No",
-      "confidence": 1.0,
-      "contact": null,
-      "deadline": "2026-12-10",
-      "deadline_raw": null,
-      "description": null,
-      "evidence": {
-        "note": "created manually via Telegram /new"
-      },
-      "is_opportunity": true,
-      "location": null,
-      "reason_excluded": null,
-      "requires_letter": false,
-      "title": null,
-      "type": "internship_or_coop",
-      "url": "https://example.com/test-1"
-    },
-    "post": {
-      "channel": "manual",
-      "message_id": null,
-      "permalink": null,
-      "posted_at": "2027-01-01T00:41:19+03:00"
-    }
-  },
   "nobthacv1:2042": {
     "decision": {
       "action": "add",
