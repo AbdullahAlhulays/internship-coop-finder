@@ -13514,11 +13514,12 @@
     "extracted": {
       "company": "Bot asks for\nSend or tap\nCompany name\nTEST\nLink\nhttps://example.com/test-1\nLocation\nRiyadh\nDeadline\nTap No deadline\nNeeds a letter?\nTap No",
       "url": "https://example.com/test-1",
-      "location": ""
+      "location": "",
+      "deadline": "2026-12-10"
     },
     "post": {},
     "decision": {},
-    "creating_step": "deadline",
+    "creating_step": "letter",
     "last_message_id": 890
   }
 }
