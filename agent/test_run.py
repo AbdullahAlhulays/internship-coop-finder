@@ -424,6 +424,25 @@ with tempfile.TemporaryDirectory() as tmp:
     check("the post is marked handled so it cannot consume quota every hour", load_seen(tmpp / "s.json") == {"SALTRAI": [5478]})
 
 
+print("\na stray letter at the end of a new link")
+with tempfile.TemporaryDirectory() as tmp:
+    tmpp = Path(tmp)
+    companies = write_companies(tmpp)
+    opened = []
+
+    def cleaner(link):
+        opened.append(link)
+        return "https://a.com/jobs/1"
+
+    run(
+        "@SALTRAI", [POST], str(companies), defer_send=True, clean_link_fn=cleaner,
+        pending_path=str(tmpp / "p.json"), ledger_path=str(tmpp / "l.json"), seen_path=str(tmpp / "s.json"),
+        model_fn=stub_model(opportunity_json()),
+    )
+    record = next(iter(json.loads((tmpp / "p.json").read_text(encoding="utf-8")).values()))
+    check("the review card gets the cleaned link", len(opened) == 1 and record["extracted"]["url"] == "https://a.com/jobs/1")
+
+
 print("\nas_plain_text: the dry-run preview is readable in a terminal")
 sample = 'Name: A &amp; B\nLink: <a href="https://x.example.com/a">https://x.example.com/a</a>\n⚠️ check this'
 plain = as_plain_text(sample)

@@ -30,6 +30,7 @@ import argparse
 import sys
 from datetime import datetime, timedelta, timezone
 
+from clean_link import clean_new_link, strip_stray_ending
 from dedupe import decide
 from extract import Extracted, to_card
 from notify import send_candidate, send_result
@@ -83,6 +84,7 @@ def create_candidate(
     mark_delivery_fn=mark_delivery_sent,
     send_candidate_fn=send_candidate,
     send_result_fn=send_result,
+    clean_link_fn=clean_new_link,
 ) -> None:
     """The injectable *_fn parameters exist for the same reason every
     other step in this pipeline has them: offline testing against
@@ -138,6 +140,8 @@ def create_candidate(
             detail = f"{draft_id} already exists but its saved data is invalid: {exc}"
             send_result_fn(draft_id, applied=False, detail=detail)
             raise CreateError(detail) from exc
+        if existing_extracted.url == strip_stray_ending(url):
+            extracted.url = existing_extracted.url  # cleaned the first time
         if existing_extracted != extracted:
             detail = f"{draft_id} already exists with different fields -- refusing to overwrite it"
             send_result_fn(draft_id, applied=False, detail=detail)
@@ -155,6 +159,8 @@ def create_candidate(
         send_result_fn(draft_id, applied=False, detail=detail)
         raise CreateError(detail) from exc
 
+    extracted.url = clean_link_fn(extracted.url)
+    card = to_card(extracted)
     ledger = load_ledger_fn(ledger_path)
     now_iso = datetime.now(RIYADH).isoformat(timespec="seconds")
     decision = decide_fn(card, now_iso, existing, ledger)

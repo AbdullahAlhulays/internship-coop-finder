@@ -12,6 +12,8 @@ Public channel posts → structured extraction → validation and duplicate chec
 
 The scanner commits pending/seen state before sending review cards. Delivery receipts are persisted separately; failed deliveries remain queued. Approval workflows retry Git push collisions against fresh state. Only approved candidates reach listing publication. External model output and external links are untrusted input, not evidence of accuracy.
 
+A separate daily check hides published listings that are over and reports them to Telegram with an Undo button. It writes only the listing data and its own state file, saves before it announces, and retries on push collisions without reopening the links. See MAINTAINING_LISTINGS.md for the rules.
+
 ## Data and service boundaries
 
 Provider keys and bot credentials belong in server/workflow secrets, never client VITE_ variables. Workflow state is operational data and should not be reproduced in portfolio screenshots. CV browser storage and automation state are separate systems. Extraction, translation and logo retrieval use different external services and failure paths.

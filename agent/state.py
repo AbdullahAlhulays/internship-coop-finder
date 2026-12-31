@@ -5,7 +5,7 @@ not tap a Telegram button for hours, so anything that needs to
 survive between "the bot sent a card" and "Abood tapped something"
 has to live on disk -- committed to the repo -- not in memory.
 
-Three files, three different jobs:
+Four files, four different jobs:
 
   state/pending.json   -- candidates currently awaiting a Telegram
                            decision. Each new record also carries its
@@ -25,7 +25,12 @@ Three files, three different jobs:
                            handled, so it never re-extracts the same
                            Telegram message every hour.
 
-All three are plain JSON living in the repo -- free, versioned, readable in
+  state/link_checks.json -- the daily listing check's memory, keyed by
+                           applicationLink: when a link was seen dead,
+                           why a listing was closed, and until when an
+                           Undo protects it (check_listings.py).
+
+All of them are plain JSON living in the repo -- free, versioned, readable in
 a PR diff like everything else here. Every write is atomic (write to
 a temp file, then a single os.replace) so a crash mid-write can never
 leave a half-written, corrupted state file behind.
@@ -46,6 +51,7 @@ from extract import Extracted
 PENDING_PATH = "state/pending.json"
 PUBLISHED_PATH = "state/published.json"
 SEEN_PATH = "state/seen.json"
+LINK_CHECKS_PATH = "state/link_checks.json"
 
 DELIVERY_QUEUED = "queued"
 DELIVERY_SENT = "sent"
@@ -287,6 +293,17 @@ def mark_seen(channel: str, message_ids: list[int], path: str | Path = SEEN_PATH
     seen[key] = sorted(set(seen.get(key, [])) | set(message_ids))
     _write_json_atomic(path, seen)
     return seen
+
+
+# ------------------------------------------------------- link checks
+
+
+def load_link_checks(path: str | Path = LINK_CHECKS_PATH) -> dict[str, dict]:
+    return _read_json(path)
+
+
+def save_link_checks(checks: dict[str, dict], path: str | Path = LINK_CHECKS_PATH) -> None:
+    _write_json_atomic(path, checks)
 
 
 # ------------------------------------------------------------ ledger

@@ -55,6 +55,7 @@ import {
   buildDispatchPayload,
   buildLetterChoiceKeyboard,
   buildLocationPromptKeyboard,
+  buildReopenPayload,
   CALENDAR_ACTIONS,
   CREATION_ACTIONS,
   CREATION_PROMPTS,
@@ -80,6 +81,7 @@ import {
   parseEditField,
   parseEditSet,
   parseNewChoice,
+  REOPEN_ACTION,
   validateCreationValue,
   validateFieldValue,
 } from "./webhook-logic";
@@ -920,6 +922,32 @@ async function handleTextMessage(update: TelegramUpdate, token: string): Promise
   return new Response("ok", { status: 200 });
 }
 
+/** Undo under a listing the daily check closed. Like Approve/Reject,
+ * the real change happens in GitHub Actions (undo-close.yml), which
+ * sends the outcome itself once the change is saved. */
+async function handleReopen(listingId: string, callbackQueryId: string, token: string): Promise<Response> {
+  const payload = buildReopenPayload(listingId);
+  const repo = process.env.GITHUB_REPO;
+  const ghToken = process.env.GITHUB_DISPATCH_TOKEN;
+  if (!payload) {
+    await answerCallbackQuery(token, callbackQueryId, "Something's wrong with this Undo button.");
+    return new Response("ok", { status: 200 });
+  }
+  if (!repo || !ghToken) {
+    await answerCallbackQuery(token, callbackQueryId, "Server misconfigured: GITHUB_REPO or GITHUB_DISPATCH_TOKEN not set.");
+    return new Response("ok", { status: 200 });
+  }
+  try {
+    await postDispatch(repo, ghToken, payload);
+  } catch (err) {
+    console.error("telegram-webhook: undo dispatch to GitHub failed", err);
+    await answerCallbackQuery(token, callbackQueryId, "Couldn't reach GitHub — please tap Undo again.");
+    return new Response("ok", { status: 200 });
+  }
+  await answerCallbackQuery(token, callbackQueryId, "Reopening… I'll confirm once it's saved.");
+  return new Response("ok", { status: 200 });
+}
+
 export default async function handler(request: Request): Promise<Response> {
   if (request.method !== "POST") {
     return new Response("Method not allowed", { status: 405 });
@@ -982,6 +1010,10 @@ export default async function handler(request: Request): Promise<Response> {
       return new Response("ok", { status: 200 });
     }
     return handleLocalAction(action, rest, callbackQuery.id, chatId, messageId, token);
+  }
+
+  if (action === REOPEN_ACTION) {
+    return handleReopen(rest, callbackQuery.id, token);
   }
 
   if (!isHandledAction(action)) {
