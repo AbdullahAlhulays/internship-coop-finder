@@ -13512,11 +13512,12 @@
   },
   "manual:1798753165595": {
     "extracted": {
-      "company": "Bot asks for\nSend or tap\nCompany name\nTEST\nLink\nhttps://example.com/test-1\nLocation\nRiyadh\nDeadline\nTap No deadline\nNeeds a letter?\nTap No"
+      "company": "Bot asks for\nSend or tap\nCompany name\nTEST\nLink\nhttps://example.com/test-1\nLocation\nRiyadh\nDeadline\nTap No deadline\nNeeds a letter?\nTap No",
+      "url": "https://example.com/test-1"
     },
     "post": {},
     "decision": {},
-    "creating_step": "link",
-    "last_message_id": 888
+    "creating_step": "location",
+    "last_message_id": 890
   }
 }
