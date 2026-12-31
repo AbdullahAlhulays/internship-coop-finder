@@ -15,9 +15,11 @@ from link_probe import (
     LINKEDIN,
     OK,
     UNKNOWN,
+    Pacer,
     Page,
     Probe,
     closed_phrase,
+    discard_outages,
     probe,
     probe_all,
     redirected_to_general_page,
@@ -65,7 +67,7 @@ for code in (404, 410):
     check(f"{code} is dead", run(JOB, {JOB: (code, "")}).status == DEAD)
 for code in (401, 403, 429, 500, 503):
     check(f"{code} is unknown, never dead", run(JOB, {JOB: (code, "no longer available")}).status == UNKNOWN)
-check("timeout is unknown", run(JOB, {JOB: requests.Timeout()}) == Probe(UNKNOWN, "Timed out"))
+check("timeout is unknown", run(JOB, {JOB: requests.Timeout()}) == Probe(UNKNOWN, "Timed out", failed=True))
 check("connection error is unknown", run(JOB, {JOB: requests.ConnectionError()}).status == UNKNOWN)
 
 flaky = iter([requests.ConnectionError(), Page(200, JOB, b"<p>Apply</p>")])
@@ -79,6 +81,20 @@ def flaky_fetch(session, url):
 
 
 check("a connection error is retried", probe(JOB, fetch=flaky_fetch, sleep=lambda s: None).status == OK)
+fetch, pauses = site({JOB: requests.ConnectionError()}), []
+check("a failure is marked as a connection failure", probe(JOB, fetch=fetch, sleep=pauses.append).failed)
+check("3 retries, each after a longer pause", len(fetch.visited) == 4 and pauses == [2, 5, 10])
+fetch = site({JOB: requests.ConnectionError()})
+probe(JOB, fetch=fetch, sleep=pauses.append, retry=False)
+check("retries can be switched off", len(fetch.visited) == 1)
+fetch = site({JOB: (503, "")})
+check("a real answer is not retried", not probe(JOB, fetch=fetch).failed and len(fetch.visited) == 1)
+
+clock, slept = [0.0], []
+pacer = Pacer(1.5, lambda: clock[0], slept.append)
+for name in ("a", "a", "b", "a"):
+    pacer.wait(name)
+check("requests to one site are spaced out, other sites don't wait", slept == [1.5, 3.0])
 
 print("\nLinkedIn is never fetched")
 for link in (
@@ -196,7 +212,7 @@ check("an address on another site is not followed", run(MS, {MS: (200, elsewhere
 print("\nprobe_all")
 
 
-def odd(link):
+def odd(link, retry):
     if link == "b":
         raise RuntimeError("boom")
     return Probe(OK, "")
@@ -205,6 +221,50 @@ def odd(link):
 answers = probe_all(["a", "b", "a"], probe_fn=odd)
 check("every link gets one answer", set(answers) == {"a", "b"})
 check("a crash on one link is unknown, not fatal", answers["b"].status == UNKNOWN and answers["a"].status == OK)
+
+tries = []
+
+
+def down(link, retry):
+    tries.append(retry)
+    return Probe(UNKNOWN, "Timed out", failed=True)
+
+
+probe_all([f"https://forms.gle/{i}" for i in range(5)], probe_fn=down)
+check("after 3 failures in a row a site's other links are tried once", tries == [True, True, True, False, False])
+
+print("\noutages")
+FAILED = Probe(UNKNOWN, "Could not connect", failed=True)
+
+
+def day_of(**sites):
+    """{"a": "ooff"} -> site a.com with two ok and two failed links."""
+    answers = {"o": Probe(OK, ""), "f": FAILED, "s": Probe(UNKNOWN, "Needs sign-in"), "d": Probe(DEAD, "404")}
+    return {
+        f"https://{'forms.gle' if name == 'forms' else name + '.com'}/{i}": answers[letter]
+        for name, letters in sites.items()
+        for i, letter in enumerate(letters)
+    }
+
+
+def dropped(results):
+    kept, warnings = discard_outages(results)
+    return len(results) - len(kept), len(warnings)
+
+
+check("exactly 20% failing is still counted", dropped(day_of(a="oooo", b="oooo", c="f", d="f")) == (0, 0))
+check("more than 20% failing: all ignored, one warning", dropped(day_of(a="oooo", b="oooo", c="f", d="f", e="f")) == (3, 1))
+mostly = day_of(a="o" * 40, forms="ffsf", c="f")
+kept, warnings = discard_outages(mostly)
+check("most of one site failing: only that site is ignored", len(mostly) - len(kept) == 3 and "https://c.com/0" in kept)
+check("...its real answers still count", "https://forms.gle/2" in kept)
+check("...and the warning names it", len(warnings) == 1 and warnings[0].startswith("Google Forms: 3 of 4"))
+check("half of one site failing is still counted", dropped(day_of(a="o" * 40, forms="ffss")) == (0, 0))
+check("a lone link on its own site is still counted", dropped(day_of(a="o" * 40, c="f")) == (0, 0))
+check("dead pages are never treated as an outage", dropped(day_of(a="dddd")) == (0, 0))
+linkedin = {f"https://www.linkedin.com/{i}": Probe(LINKEDIN, "") for i in range(50)}
+check("LinkedIn links don't dilute the 20%", dropped({**linkedin, **day_of(a="oo", b="f")}) == (1, 1))
+check("nothing checked: no warning", dropped(linkedin) == (0, 0))
 
 passed, total = sum(results), len(results)
 print(f"\n{passed}/{total} checks passed")

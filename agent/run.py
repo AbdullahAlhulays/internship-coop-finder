@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from clean_link import clean_new_link
 from dedupe import decide
 from extract import ModelError, UnpublishableError, ValidationError, extract_opportunity, to_card
 from notify import format_card_message, send_candidate
@@ -130,6 +131,7 @@ def run(
     seen_path: str = SEEN_PATH,
     model_fn=None,
     send_fn=send_candidate,
+    clean_link_fn=clean_new_link,
     mark_delivery_fn=mark_delivery_sent,
     defer_send: bool = False,
     extraction_attempts: int = 3,
@@ -253,6 +255,9 @@ def run(
             processed_ids.append(message_id)
             continue
 
+        # Before the duplicate check: a stray letter would make a listing
+        # that is already published look new.
+        extracted.url = clean_link_fn(extracted.url)
         card = to_card(extracted)
         decision = decide(card, post.get("posted_at", ""), existing, ledger)
 

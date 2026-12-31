@@ -26,9 +26,11 @@ try {
   await page.getByRole("button", { name: "Dark mode", exact: true }).click();
   const initialCount = await page.locator(".company-card").count();
   const search = page.locator(".search-bar input");
-  await search.fill("Airbus");
-  await expect(page.locator(".company-card")).toHaveCount(1);
-  await expect(page.locator(".company-card h2")).toContainText("Airbus");
+  // Any open listing will do: a fixed name breaks once that listing closes.
+  const sample = (await page.locator(".company-card h2").first().getAttribute("title")).split("|")[0].trim();
+  await search.fill(sample);
+  await expect.poll(() => page.locator(".company-card").count()).toBeLessThan(initialCount);
+  await expect(page.locator(".company-card h2").first()).toHaveAttribute("title", new RegExp(sample.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   await search.fill("");
   await expect(page.locator(".company-card")).toHaveCount(initialCount);
   await page.locator(".letter-filter input").check();

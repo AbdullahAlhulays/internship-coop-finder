@@ -41,7 +41,9 @@ Blocked, rate-limited, timed-out and sign-in pages are "can't be checked", never
 
 Undo in Telegram (`undo-close.yml`) reopens a listing and stops automatic closing for 30 days, except when its deadline passes. Reopening by hand in `companies.js` does the same. Approving a newer post for a listing the check closed also reopens it. Listings closed by hand stay closed.
 
-Preview without changing anything: `python agent/check_listings.py --dry-run`.
+Connection failures are retried 3 times. When more than 20% of links, or more than half of the links on one site (with at least 3 links there), cannot be reached, those failures are ignored for the day and reported as a warning.
+
+The daily run is a dry run until the GitHub repository variable `CHECKER_MODE` is `live`. A dry run prints its plan in the workflow log; it changes no listing, records no failed checks and sends nothing. Preview locally with `python agent/check_listings.py --dry-run`.
 
 ## Routes and search metadata
 

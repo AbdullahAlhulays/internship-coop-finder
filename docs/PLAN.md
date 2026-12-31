@@ -17,6 +17,9 @@ the owner's OK before any code is written.
   even when the open form needs sign-in. If a Microsoft Form's state can't be
   read reliably, it is unknown.
 - 403, 429, timeout or login page = unknown, not closed.
+- Retry connection failures 3 times with a pause, and space out requests to the
+  same site. If more than 20% of links, or most links on one site, fail to
+  connect, don't count those failures and warn the owner.
 - Don't fetch LinkedIn pages.
 - LinkedIn or unknown links with no deadline: close 30 days after addedAt. If
   addedAt is missing, count from the first check. This includes forms that need
@@ -25,6 +28,11 @@ the owner's OK before any code is written.
   delete. Save the reason.
 - Send the owner a Telegram summary with an Undo button for each of these
   closes. Telegram allows 64 bytes of button data, so Undo uses a short ID.
+
+- The daily run is a dry run until the repository variable CHECKER_MODE is set
+  to live. A dry run changes no listings and records no failed checks.
+- New links: remove stray Arabic letters or punctuation from the end, but only
+  if the cleaned link works. Published links are never changed.
 
 ## STEP 2 - Supabase (free plan)
 

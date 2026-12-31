@@ -4,8 +4,12 @@ name: Check Listings Daily
 # old undated listing whose link can't be checked. See
 # agent/check_listings.py for the rules.
 #
-# A manual run is a dry run unless you untick the box: it prints the plan
-# in the log and changes nothing.
+# Every run is a dry run until the repository variable CHECKER_MODE is
+# set to "live" (Settings -> Secrets and variables -> Actions ->
+# Variables). A dry run prints the plan in the log. It changes no listing,
+# records no failed checks and sends nothing. Delete the variable, or set
+# it to anything else, to go back. A manual run is also a dry run unless
+# you untick the box.
 
 on:
   schedule:
@@ -30,9 +34,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      DRY_RUN: ${{ vars.CHECKER_MODE != 'live' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -104,7 +108,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python agent/check_listings.py --notify "$RUNNER_TEMP/receipts.json"
+        run: |
+          python agent/check_listings.py --notify "$RUNNER_TEMP/receipts.json" \
+            --warnings-from "$RUNNER_TEMP/probes.json"
 
       - name: Record what was announced
         if: env.DRY_RUN != 'true' && steps.close.outcome == 'success'

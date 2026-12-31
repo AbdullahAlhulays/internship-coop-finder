@@ -140,6 +140,12 @@ edited = [{**old[0], "location": "Jeddah"}]
 check("a listing edited after the check is not closed", not plan_from(probes, edited, {}, NOW).closures)
 check("only running listings are opened", run_probes([card(isClosed=True), late[0]], NOW, lambda links: dict.fromkeys(links, UP))["results"] == {})
 
+down = Probe(UNKNOWN, "Timed out", failed=True)
+outage = run_probes(old, NOW, lambda links: {link: down for link in links})
+recorded = plan_from(outage, old, first.checks, NOW)
+check("during an outage a failure is not recorded", "unknown_dates" not in recorded.checks.get(LINK, {}))
+check("...and a warning is kept", len(outage["warnings"]) == 1)
+
 print("\nfiles")
 LONG = "https://a.com/coop"
 SOURCE = """const companyRecords = [
@@ -226,6 +232,14 @@ check("button data fits in 64 bytes", max(len(b.encode()) for b in buttons) <= 6
 only_deadlines = closure_messages([], 1)
 check("deadlines only: one line, no buttons", only_deadlines[0]["keyboard"] is None and "1 listing closed" in only_deadlines[0]["text"])
 check("nothing closed: no message", closure_messages([], 0) == [])
+warned = closure_messages([], 0, ["Google Forms: 9 of 13 <down>"])
+check("a warning is sent even when nothing closed", len(warned) == 1 and "⚠️ Google Forms: 9 of 13 &lt;down&gt;" in warned[0]["text"])
+
+workflow = (Path(__file__).parents[1] / ".github" / "workflows" / "check-listings.yml").read_text(encoding="utf-8")
+steps = workflow.split("      - name: ")[1:]
+writing = [s for s in steps if "--probe" in s or "--apply" in s or "--notify" in s or "--receipts" in s]
+check("the schedule is a dry run unless CHECKER_MODE is live", "DRY_RUN: ${{ vars.CHECKER_MODE != 'live' ||" in workflow)
+check("every step that writes or sends is off in a dry run", len(writing) == 4 and all("if: env.DRY_RUN != 'true'" in s for s in writing))
 
 payloads = []
 

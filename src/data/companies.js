@@ -1254,6 +1254,7 @@ const companyRecords = [
     name: "Atkins Réalis | أتكينز رياليس",
     location: "Riyadh, Saudi Arabia",
     applicationLink: "https://www.careers.atkinsrealis.com/en/jobs/intern-r-163162%D8%B1",
+    isClosed: true,
     description: {"ar": "التخصصات المستهدفة:\nالهندسة المدنية.\nالهندسة الميكانيكية.\nالهندسة الإنشائية.\nالهندسة والتخصصات ذات الصلة.\nالهندسة المعمارية.\nالمالية.\nتقنية المعلومات.\nإدارة الأعمال.\nالمتطلبات:\nأن يكون المتقدم سعودي الجنسية.\nأن يكون طالبًا أو خريجًا حديثًا من إحدى جامعات الرياض.\nألا يقل المعدل التراكمي عن 3.75 من 5 أو 2.75 من 4.\nتقديم خطاب تدريب تعاوني من الجامعة.\nإجادة اللغة الإنجليزية.\nمدة التدريب:\n3 أو 4 أو 6 أشهر.\nالمزايا:\nمكافأة شهرية قدرها 3,500 ريال سعودي.\nاكتساب خبرة عملية في مشروع حديقة الملك سلمان.", "en": "Targeted Disciplines:\nCivil Engineering.\nMechanical Engineering.\nStructural Engineering.\nEngineering and related disciplines.\nArchitecture.\nFinance.\nInformation Technology.\nBusiness Administration.\nRequirements:\nThe applicant must be a Saudi national.\nBe a student or a recent graduate from one of Riyadh's universities.\nThe cumulative GPA must be at least 3.75 out of 5 or 2.75 out of 4.\nSubmission of a cooperative training letter from the university.\nProficiency in English.\nDuration of the internship:\n3, 4 or 6 months.\nBenefits:\nA monthly stipend of SAR 3,500.\nGaining practical experience in the King Salman Park project."},
     requiresLetter: true,
     addedAt: "2026-11-16T18:18:20+03:00",

@@ -19,8 +19,12 @@ the web requests, and Telegram never hears about an unsaved change:
   python agent/check_listings.py --dry-run            print only
   python agent/check_listings.py --probe FILE         open the links
   python agent/check_listings.py --apply FILE         edit files on disk
-  python agent/check_listings.py --notify RECEIPTS    after the push
+  python agent/check_listings.py --notify RECEIPTS --warnings-from FILE
+                                                      after the push
   python agent/check_listings.py --receipts RECEIPTS  record what was sent
+
+When too many links fail to connect, those failures are ignored for the
+day and reported as a warning (link_probe.discard_outages).
 
 It writes only companies.js and state/link_checks.json.
 """
@@ -31,6 +35,7 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 import re
 import sys
 from dataclasses import asdict, dataclass
@@ -38,7 +43,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 from _console import use_utf8_stdout
-from link_probe import DEAD, LINKEDIN, OK, UNKNOWN, Probe, probe_all
+from link_probe import DEAD, LINKEDIN, OK, UNKNOWN, Probe, discard_outages, probe_all
 from notify import NotifyError, closure_messages, send_text
 from publish import PublishError, set_closed, validate_js_syntax
 from read_companies import ReadCompaniesError, read_companies
@@ -253,8 +258,9 @@ def replace_checked(path: Path, source: str, expected: list[dict]) -> None:
 def run_probes(cards: list[dict], now: datetime, probe_all_fn=probe_all) -> dict:
     """Open every listing that is still running. JSON-ready."""
     open_cards = [card for card in cards if not card.get("isClosed") and not deadline_passed(card, now)]
-    results = probe_all_fn([card["applicationLink"] for card in open_cards])
+    results, warnings = discard_outages(probe_all_fn([card["applicationLink"] for card in open_cards]))
     return {
+        "warnings": warnings,
         "results": {link: asdict(result) for link, result in results.items()},
         "fingerprints": {card["applicationLink"]: fingerprint(card) for card in open_cards},
     }
@@ -307,12 +313,14 @@ def unsent_closures(checks: dict[str, dict], cards: list[dict]) -> tuple[list[di
     return listed, deadline_ids
 
 
-def notify_closures(checks: dict, cards: list[dict], receipts_path: str | Path, send_fn=send_text) -> int:
+def notify_closures(
+    checks: dict, cards: list[dict], receipts_path: str | Path, send_fn=send_text, warnings: list[str] = ()
+) -> int:
     """Send the summary. Receipts are saved after every message, so a
     failure halfway never repeats the messages that did arrive."""
     listed, deadline_ids = unsent_closures(checks, cards)
     sent: list[str] = []
-    messages = closure_messages(listed, len(deadline_ids))
+    messages = closure_messages(listed, len(deadline_ids), warnings)
     for index, message in enumerate(messages):
         send_fn(message["text"], message["keyboard"])
         sent += message["ids"] + (deadline_ids if index == 0 else [])
@@ -348,6 +356,12 @@ def print_plan(plan: Plan) -> None:
     print("\nLinks checked: " + (", ".join(f"{n} {name}" for name, n in sorted(counts.items())) or "none"))
 
 
+def print_warnings(warnings: list[str]) -> None:
+    for warning in warnings:
+        # "::warning::" also puts it on the GitHub run's summary page.
+        print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "WARNING: ") + warning)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Hide opportunities that are over.")
     stage = parser.add_mutually_exclusive_group(required=True)
@@ -356,6 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     stage.add_argument("--apply", metavar="FILE", help="close listings on disk, using saved answers")
     stage.add_argument("--notify", metavar="RECEIPTS", help="send the Telegram summary")
     stage.add_argument("--receipts", metavar="RECEIPTS", help="record which closes were announced")
+    parser.add_argument("--warnings-from", metavar="FILE", help="with --notify: the --probe file, for its warnings")
     parser.add_argument("--companies", default=COMPANIES_JS_PATH)
     parser.add_argument("--checks", default=LINK_CHECKS_PATH)
     args = parser.parse_args(argv)
@@ -364,17 +379,24 @@ def main(argv: list[str] | None = None) -> int:
     try:
         cards, checks = read_companies(args.companies), load_link_checks(args.checks)
         if args.dry_run:
-            print_plan(plan_from(run_probes(cards, now), cards, checks, now))
+            probes = run_probes(cards, now)
+            print_plan(plan_from(probes, cards, checks, now))
+            print_warnings(probes["warnings"])
             print("\nDry run: nothing was changed or sent.")
         elif args.probe:
-            Path(args.probe).write_text(json.dumps(run_probes(cards, now), ensure_ascii=False), encoding="utf-8")
+            probes = run_probes(cards, now)
+            Path(args.probe).write_text(json.dumps(probes, ensure_ascii=False), encoding="utf-8")
+            print_warnings(probes["warnings"])
         elif args.apply:
             plan = plan_from(json.loads(Path(args.apply).read_text(encoding="utf-8")), cards, checks, now)
             write_closures(plan.closures, args.companies)
             save_link_checks(plan.checks, args.checks)
             print_plan(plan)
         elif args.notify:
-            print(f"Sent {notify_closures(checks, cards, args.notify)} message(s).")
+            warnings = []
+            if args.warnings_from:
+                warnings = json.loads(Path(args.warnings_from).read_text(encoding="utf-8"))["warnings"]
+            print(f"Sent {notify_closures(checks, cards, args.notify, warnings=warnings)} message(s).")
         else:
             mark_notified(checks, json.loads(Path(args.receipts).read_text(encoding="utf-8")))
             save_link_checks(checks, args.checks)

@@ -313,7 +313,7 @@ def _short(value: str, limit: int) -> str:
     return value if len(value) <= limit else value[: limit - 1].rstrip() + "…"
 
 
-def closure_messages(closures: list[dict], deadline_count: int) -> list[dict]:
+def closure_messages(closures: list[dict], deadline_count: int, warnings: list[str] = ()) -> list[dict]:
     """The daily summary as Telegram text + keyboard pairs. `closures`
     are {"id", "name", "link", "reason", "age_days"}; each gets an Undo
     button. Listings whose deadline passed are only counted, because the
@@ -324,10 +324,12 @@ def closure_messages(closures: list[dict], deadline_count: int) -> list[dict]:
     `ids` says which closures each message covers, for delivery receipts."""
     chunks = [
         closures[i : i + CLOSURES_PER_MESSAGE] for i in range(0, len(closures), CLOSURES_PER_MESSAGE)
-    ] or ([[]] if deadline_count else [])
+    ] or ([[]] if deadline_count or warnings else [])
     messages = []
     for index, chunk in enumerate(chunks):
         lines = ["\U0001f9f9 <b>Daily listing check</b>"]
+        if index == 0:
+            lines += [f"⚠️ {_esc(warning)}" for warning in warnings]
         if index == 0 and deadline_count:
             noun = "listing" if deadline_count == 1 else "listings"
             lines.append(f"{deadline_count} {noun} closed because the deadline passed.")

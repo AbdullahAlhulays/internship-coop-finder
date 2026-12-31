@@ -34,8 +34,16 @@ MAX_REDIRECTS = 5
 TIMEOUT = (8, 12)  # connect, read
 MAX_SECONDS = 20  # per page, for servers that drip-feed a response
 MAX_BYTES = 3_000_000
-ATTEMPTS = 3
+RETRY_PAUSES = (2, 5, 10)  # seconds before each of 3 retries, connection failures only
+GIVE_UP_AFTER = 3  # links in a row on one site; the rest get one try each
+SITE_PAUSE = 1.5  # seconds between requests to the same site
 WORKERS = 8
+
+# When this much fails to connect, the likely cause is our own network or
+# a site blocking us, so those failures say nothing about the listings.
+MAX_FAILED_SHARE = 0.20
+MAX_FAILED_SITE_SHARE = 0.50
+MIN_SITE_LINKS = 3  # "most links on one site" means nothing for 1 or 2 links
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; link-check/1.0)",
     "Accept-Language": "en,ar;q=0.8",
@@ -46,6 +54,7 @@ HEADERS = {
 class Probe:
     status: str
     detail: str
+    failed: bool = False  # never got an answer: connection failure or timeout
 
 
 @dataclass
@@ -65,6 +74,15 @@ def _host(url: str) -> str:
 def _is_host(url: str, *domains: str) -> bool:
     host = _host(url)
     return any(host == d or host.endswith("." + d) for d in domains)
+
+
+def site_of(url: str) -> str:
+    """Links that end up at the same servers count as one site."""
+    if _is_host(url, "forms.gle") or _is_google_form(url):
+        return "Google Forms"
+    if _is_microsoft_form(url):
+        return "Microsoft Forms"
+    return _host(url)
 
 
 def is_linkedin(url: str) -> bool:
@@ -182,8 +200,30 @@ def closed_phrase(text: str) -> str | None:
 # ---------------------------------------------------------- fetching
 
 
+class Pacer:
+    """Keeps requests to one site at least SITE_PAUSE seconds apart,
+    counting redirects and retries, across all worker threads."""
+
+    def __init__(self, pause: float = SITE_PAUSE, clock=time.monotonic, sleep=time.sleep):
+        self.pause, self.clock, self.sleep = pause, clock, sleep
+        self.next_slot: dict[str, float] = {}
+        self.lock = threading.Lock()
+
+    def wait(self, site: str) -> None:
+        with self.lock:
+            now = self.clock()
+            slot = max(now, self.next_slot.get(site, now))
+            self.next_slot[site] = slot + self.pause
+        if slot > now:
+            self.sleep(slot - now)
+
+
+_PACER = Pacer()
+
+
 def fetch_page(session: requests.Session, url: str) -> Page:
     """One GET, no redirects followed, bounded in time and size."""
+    _PACER.wait(site_of(url))
     with session.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=False, stream=True) as response:
         location = response.headers.get("location")
         if response.is_redirect and location:
@@ -251,12 +291,12 @@ def _judge(session, original: str, page: Page, fetch) -> Probe:
     return Probe(OK, "Page is up")
 
 
-def probe(link: str, fetch=fetch_page, sleep=time.sleep) -> Probe:
+def probe(link: str, fetch=fetch_page, sleep=time.sleep, retry: bool = True) -> Probe:
     """Check one link. `fetch` is replaceable so tests need no network."""
-    failure = Probe(UNKNOWN, "Could not connect")
-    for attempt in range(ATTEMPTS):
-        if attempt:
-            sleep(attempt * 2)
+    failure = Probe(UNKNOWN, "Could not connect", failed=True)
+    for pause in (0, *(RETRY_PAUSES if retry else ())):
+        if pause:
+            sleep(pause)
         with requests.Session() as session:
             url = link
             try:
@@ -271,29 +311,62 @@ def probe(link: str, fetch=fetch_page, sleep=time.sleep) -> Probe:
                     url = page.url
                 return Probe(UNKNOWN, "Too many redirects")
             except requests.Timeout:
-                failure = Probe(UNKNOWN, "Timed out")
-            except (requests.RequestException, ValueError):
-                failure = Probe(UNKNOWN, "Could not connect")
+                failure = Probe(UNKNOWN, "Timed out", failed=True)
+            except requests.RequestException:
+                failure = Probe(UNKNOWN, "Could not connect", failed=True)
+            except ValueError:
+                return Probe(UNKNOWN, "The link is not a valid address")
     return failure
 
 
 def probe_all(links: list[str], probe_fn=probe, workers: int = WORKERS) -> dict[str, Probe]:
-    """Check links in parallel, but never two on the same site at once."""
+    """Check links in parallel, but never two on the same site at once.
+    Once a site keeps failing, its other links are not retried."""
     by_host = defaultdict(list)
     for link in dict.fromkeys(links):
-        by_host["google-forms" if _is_host(link, "forms.gle", "docs.google.com") else _host(link)].append(link)
+        by_host[site_of(link)].append(link)
     results: dict[str, Probe] = {}
     lock = threading.Lock()
 
     def run(group: list[str]) -> None:
+        failures = 0
         for link in group:
             try:
-                result = probe_fn(link)
+                result = probe_fn(link, retry=failures < GIVE_UP_AFTER)
             except Exception as exc:  # one odd page must not stop the daily check
                 result = Probe(UNKNOWN, f"Check failed ({type(exc).__name__})")
+            failures = failures + 1 if result.failed else 0
             with lock:
                 results[link] = result
 
     with ThreadPoolExecutor(workers) as pool:
         list(pool.map(run, by_host.values()))
     return results
+
+
+def discard_outages(results: dict[str, Probe]) -> tuple[dict[str, Probe], list[str]]:
+    """Drop connection failures that look like an outage rather than dead
+    listings. Returns (results to trust, warnings). A dropped link is
+    treated as not checked at all today."""
+    checked = {link: result for link, result in results.items() if result.status != LINKEDIN}
+    failed = {link for link, result in checked.items() if result.failed}
+    if checked and len(failed) / len(checked) > MAX_FAILED_SHARE:
+        warning = (
+            f"{len(failed)} of {len(checked)} links could not be reached. "
+            "This looks like a network problem, so none of these failures were counted."
+        )
+        return {link: result for link, result in results.items() if link not in failed}, [warning]
+
+    warnings, dropped = [], set()
+    by_site = defaultdict(list)
+    for link in checked:
+        by_site[site_of(link)].append(link)
+    for site, links in sorted(by_site.items()):
+        down = failed.intersection(links)
+        if len(links) >= MIN_SITE_LINKS and len(down) / len(links) > MAX_FAILED_SITE_SHARE:
+            dropped |= down
+            warnings.append(
+                f"{site}: {len(down)} of {len(links)} links could not be reached. "
+                "The site may be blocking the checker, so these failures were not counted."
+            )
+    return {link: result for link, result in results.items() if link not in dropped}, warnings

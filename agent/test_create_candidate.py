@@ -122,4 +122,17 @@ with tempfile.TemporaryDirectory() as tmp:
         pass
     check("send-only refuses a draft that was never committed", True)
 
+    print("a stray letter at the end of a typed link")
+    dirty = {**candidate_args(), "draft_id": "manual:stray", "url": "https://test.example/jobs/1ر"}
+    quiet = {
+        "defer_send": True, "pending_path": pending_path, "ledger_path": ledger_path,
+        "read_companies_fn": fake_companies, "load_ledger_fn": no_ledger,
+        "send_result_fn": lambda *args, **kwargs: failures.append((args, kwargs)),
+    }
+    create_candidate(**dirty, **quiet, clean_link_fn=lambda link: "https://test.example/jobs/1")
+    saved = load_pending(pending_path)["manual:stray"]["extracted"]["url"]
+    check("the cleaned link is saved", saved == "https://test.example/jobs/1")
+    create_candidate(**dirty, **quiet, clean_link_fn=lambda link: link)
+    check("a workflow rerun still recognises the same draft", failures == [])
+
 print(f"\n{checks}/{checks} checks passed")
