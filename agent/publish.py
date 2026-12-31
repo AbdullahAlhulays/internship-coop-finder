@@ -99,10 +99,15 @@ def _find_array_bounds(source: str) -> tuple[int, int]:
 
 def _find_object_bounds(source: str, start: int, end: int, needle: str) -> tuple[int, int]:
     """Within source[start:end], find the single object literal whose
-    text contains `needle` (an applicationLink value -- the site's
-    real identity for a card) and return its (start, end) offsets,
-    by brace-depth counting so nested braces/strings can't fool it."""
-    matches = [m.start() for m in re.finditer(re.escape(needle), source[start:end])]
+    applicationLink is exactly `needle` (the site's real identity for a
+    card) and return its (start, end) offsets, by brace-depth counting
+    so nested braces/strings can't fool it.
+
+    Matches the whole quoted field, not the bare URL: announcement text
+    often repeats the link, and one link can be a prefix of another."""
+    quoted = f"(?:{re.escape(json.dumps(needle, ensure_ascii=False))}|'{re.escape(needle)}')"
+    pattern = rf"\bapplicationLink\s*:\s*{quoted}"
+    matches = [m.start() for m in re.finditer(pattern, source[start:end])]
     if len(matches) != 1:
         raise PublishError(
             f"expected exactly one existing card containing {needle!r}, "
@@ -231,6 +236,26 @@ def apply_decision(companies_js_source: str, decision: Decision, card: dict) -> 
         return companies_js_source[:obj_start] + new_obj_text + companies_js_source[obj_end:]
 
     raise PublishError(f"unknown decision action {decision.action!r}")
+
+
+def set_closed(source: str, link: str, closed: bool) -> str:
+    """Hide (isClosed: true) or reopen (no isClosed line) the one card
+    whose applicationLink is `link`. Nothing else in the file changes."""
+    array_start, array_end = _find_array_bounds(source)
+    obj_start, obj_end = _find_object_bounds(source, array_start, array_end, link)
+    obj_text = re.sub(r"^[ \t]*isClosed\s*:[^\n]*\n", "", source[obj_start:obj_end], flags=re.MULTILINE)
+    if closed:
+        obj_text, inserted = re.subn(
+            r"^([ \t]*)applicationLink\s*:[^\n]*\n",
+            lambda m: f"{m.group(0)}{m.group(1)}isClosed: true,\n",
+            obj_text,
+            flags=re.MULTILINE,
+        )
+        if inserted != 1:
+            raise PublishError(f"could not place isClosed on the card for {link!r}")
+    if len(re.findall(r"\bisClosed\s*:", obj_text)) != int(closed):
+        raise PublishError(f"unexpected isClosed layout on the card for {link!r}")
+    return source[:obj_start] + obj_text + source[obj_end:]
 
 
 # ------------------------------------------------------ JS validation

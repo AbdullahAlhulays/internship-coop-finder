@@ -59,6 +59,25 @@ export function buildDispatchPayload(action: string, candidateId: string): Dispa
   };
 }
 
+// The Undo button in the daily listing check's summary. The visible
+// label is "Undo", but the action is "reopen": it only ever means "show
+// this hidden listing again". It carries the listing's short id (see
+// check_listings.py's listing_id), never the link, which would not fit
+// in Telegram's 64 bytes.
+export const REOPEN_ACTION = "reopen";
+
+export interface ReopenPayload {
+  event_type: string;
+  client_payload: { listing_id: string };
+}
+
+/** Handled by undo-close.yml, not process-approval.yml: these ids are
+ * published listings, not pending candidates. Null for a malformed id. */
+export function buildReopenPayload(listingId: string): ReopenPayload | null {
+  if (!/^[0-9a-f]{12}$/.test(listingId)) return null;
+  return { event_type: "telegram-undo-close", client_payload: { listing_id: listingId } };
+}
+
 /** True if the request really came from Telegram. Telegram sends the
  * secret_token you configured during setWebhook back on this exact
  * header on every request -- this isn't a cryptographic signature,

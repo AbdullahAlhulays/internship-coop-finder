@@ -30,10 +30,22 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from extract import to_card
+from check_listings import reopen_after_update
 from company_logo import LOGOS_DIR, resolve_company_logo
 from notify import is_test_candidate, send_rejected, send_result, send_test_result
 from publish import apply_decision, validate_js_syntax
-from state import PENDING_PATH, PUBLISHED_PATH, StateError, pop_pending, record_published, record_to_decision, record_to_extracted
+from state import (
+    LINK_CHECKS_PATH,
+    PENDING_PATH,
+    PUBLISHED_PATH,
+    StateError,
+    load_link_checks,
+    pop_pending,
+    record_published,
+    record_to_decision,
+    record_to_extracted,
+    save_link_checks,
+)
 from translate_description import translate_missing_description
 
 from _console import use_utf8_stdout
@@ -68,6 +80,7 @@ def process_approval(
     translate_description_fn=translate_missing_description,
     resolve_logo_fn=None,
     logos_dir: str = LOGOS_DIR,
+    link_checks_path: str = LINK_CHECKS_PATH,
 ) -> None:
     """The injectable *_fn parameters exist so this can be tested
     offline against temp files and a stub Telegram transport, the
@@ -151,9 +164,20 @@ def process_approval(
 
         companies_js_source = Path(companies_js_path).read_text(encoding="utf-8")
         new_companies_js = apply_decision(companies_js_source, decision, card)
+        reopened_checks = None
+        if decision.action == "update":
+            # The daily check may have hidden this listing. Abood just
+            # approved newer details for it, so it must be visible again.
+            link_checks = load_link_checks(link_checks_path)
+            new_companies_js, reopened = reopen_after_update(
+                new_companies_js, card["applicationLink"], decision.changes, link_checks, now
+            )
+            reopened_checks = link_checks if reopened else None
         validate_js_syntax(new_companies_js)
 
         Path(companies_js_path).write_text(new_companies_js, encoding="utf-8")
+        if reopened_checks is not None:
+            save_link_checks(reopened_checks, link_checks_path)
 
         record_published_fn(
             card["applicationLink"],

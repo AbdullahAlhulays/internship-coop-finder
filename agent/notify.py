@@ -304,6 +304,71 @@ def send_test_result(
     return _call("sendMessage", payload, token, transport=transport)
 
 
+# ---------------------------------------------- daily listing check
+
+CLOSURES_PER_MESSAGE = 15
+
+
+def _short(value: str, limit: int) -> str:
+    return value if len(value) <= limit else value[: limit - 1].rstrip() + "…"
+
+
+def closure_messages(closures: list[dict], deadline_count: int) -> list[dict]:
+    """The daily summary as Telegram text + keyboard pairs. `closures`
+    are {"id", "name", "link", "reason", "age_days"}; each gets an Undo
+    button. Listings whose deadline passed are only counted, because the
+    site already showed them as closed.
+
+    The button says Undo but the action is "reopen": it carries only the
+    short id, since links are far longer than Telegram's 64 bytes.
+    `ids` says which closures each message covers, for delivery receipts."""
+    chunks = [
+        closures[i : i + CLOSURES_PER_MESSAGE] for i in range(0, len(closures), CLOSURES_PER_MESSAGE)
+    ] or ([[]] if deadline_count else [])
+    messages = []
+    for index, chunk in enumerate(chunks):
+        lines = ["\U0001f9f9 <b>Daily listing check</b>"]
+        if index == 0 and deadline_count:
+            noun = "listing" if deadline_count == 1 else "listings"
+            lines.append(f"{deadline_count} {noun} closed because the deadline passed.")
+        if chunk:
+            lines.append(f"\nClosed ({len(chunk)}):")
+        rows = []
+        for number, item in enumerate(chunk, start=1):
+            name = _short(item["name"], 60)
+            age = "" if item.get("age_days") is None else f" · {item['age_days']} days old"
+            lines.append(
+                f'{number}. <a href="{_esc(item["link"])}">{_esc(name)}</a>\n'
+                f"    {_esc(_short(item['reason'], 120))}{age}"
+            )
+            rows.append(
+                [{"text": f"↩️ Undo {number}: {_short(name, 30)}", "callback_data": _callback("reopen", item["id"])}]
+            )
+        messages.append(
+            {
+                "text": "\n".join(lines),
+                "keyboard": {"inline_keyboard": rows} if rows else None,
+                "ids": [item["id"] for item in chunk],
+            }
+        )
+    return messages
+
+
+def send_text(
+    text: str,
+    keyboard: dict | None = None,
+    transport: Transport = _default_transport,
+    token: str | None = None,
+    chat_id: str | None = None,
+) -> dict:
+    """Send already-escaped HTML, optionally with buttons."""
+    token, chat_id = _resolve_auth(token, chat_id)
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
+    if keyboard:
+        payload["reply_markup"] = keyboard
+    return _call("sendMessage", payload, token, transport=transport)
+
+
 # ---------------------------------------------------------------- cli
 
 # Exists so the GitHub Actions workflow can send the outcome message

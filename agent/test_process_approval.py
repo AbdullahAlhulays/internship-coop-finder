@@ -14,7 +14,7 @@ from pathlib import Path
 from dedupe import Decision
 from extract import Extracted
 from process_approval import ApprovalError, process_approval
-from state import StateError, add_pending
+from state import StateError, add_pending, save_link_checks
 
 from _console import use_utf8_stdout
 
@@ -541,6 +541,35 @@ with tmp:
             send_result_fn=send_result_fn, send_rejected_fn=send_rejected_fn, record_published_fn=record_published_fn,
         ),
     )
+
+
+print("\napprove (update): a listing the daily check had closed is reopened")
+for closed_by_check in (True, False):
+    tmp, companies_path, app_path, pending_path, ledger_path = make_temp_repo()
+    with tmp:
+        link = "https://forms.office.com/pages/abc"
+        companies_path.write_text(
+            COMPANIES_JS.replace(f'"{link}",\n', f'"{link}",\n    isClosed: true,\n'), encoding="utf-8"
+        )
+        checks_path = Path(tmp.name) / "state" / "link_checks.json"
+        if closed_by_check:
+            save_link_checks({link: {"id": "0" * 12, "closed": {"on": "2026-08-01", "kind": "dead"}}}, checks_path)
+        decision = Decision("update", "newer repost", existing_index=0, changes={"location": "Riyadh"})
+        add_pending("SALTRAI:77", replace(ARAMCO, url=link), {"channel": "@SALTRAI", "message_id": 77}, decision, path=pending_path)
+        calls, send_result_fn, send_rejected_fn, record_published_fn = stub_calls()
+        process_approval(
+            "SALTRAI:77", "approve",
+            companies_js_path=str(companies_path), app_jsx_path=str(app_path),
+            pending_path=str(pending_path), ledger_path=str(ledger_path), link_checks_path=str(checks_path),
+            send_result_fn=send_result_fn, send_rejected_fn=send_rejected_fn, record_published_fn=record_published_fn,
+            translate_description_fn=lambda extracted: extracted,
+        )
+        text = companies_path.read_text(encoding="utf-8")
+        if closed_by_check:
+            check("closed by the check: visible again", "isClosed" not in text and 'location: "Riyadh"' in text)
+            check("...and protected from the next check", "protected_until" in checks_path.read_text(encoding="utf-8"))
+        else:
+            check("closed by hand: stays closed", "isClosed: true" in text and 'location: "Riyadh"' in text)
 
 
 passed = sum(results)
