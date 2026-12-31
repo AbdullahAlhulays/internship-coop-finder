@@ -413,7 +413,7 @@ select {
 .deadline-sort {
   display: grid;
   gap: 6px;
-  flex: 0 0 116px;
+  flex: 0 0 auto;
   min-width: 116px;
 }
 
@@ -629,8 +629,11 @@ select {
   padding: 4px 10px;
 }
 
-.field-option:hover {
-  background: var(--deadline-bg);
+/* Not on touch screens, where a touched row would keep looking chosen. */
+@media (hover: hover) {
+  .field-option:hover {
+    background: var(--deadline-bg);
+  }
 }
 
 .field-option:has(:checked) {
