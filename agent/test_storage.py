@@ -71,6 +71,25 @@ class FakeDb:
             self.d.update(seen=payload["seen"], synced_commit=commit_sha)
         return {k: zero for k in payload}
 
+    def bot_preview_sync(self, payload, commit_sha):
+        before = copy.deepcopy(self.d)
+        report = self.bot_sync(payload, commit_sha, False)
+        result, self.d = self.d, before
+        return {**report, "result": result}
+
+    def call(self, method, path, body=None):
+        """The table requests of storage.try_saving()."""
+        rows = self.d["pending"]
+        key = path.split("id=eq.")[-1].split("&")[0]
+        if method == "POST":
+            rows[body["id"]] = {"record": body["record"], "version": 1}
+        elif method == "PATCH":
+            rows[key]["record"] = body["record"]
+        elif method == "DELETE":
+            rows.pop(key, None)
+        else:
+            return [{"record": rows[key]["record"]} if "select=record" in path else {"id": key}] if key in rows else []
+
     def bot_apply(self, changes):
         self.need("supabase")
         new = copy.deepcopy(self.d)
@@ -118,7 +137,7 @@ if LOCAL:
                        headers={"apikey": os.environ["SUPABASE_SECRET_KEY"]}).raise_for_status()
 else:
     db = FakeDb()
-    storage.rpc = db
+    storage.rpc, storage.call = db, db.call
 
     def force_writer(value):
         db.d["writer"] = value
@@ -277,6 +296,89 @@ del os.environ["GITHUB_ACTIONS"]
 check("it refuses to throw away changes on someone's own computer", raises(StorageError, storage.fetch_latest))
 os.environ["GITHUB_ACTIONS"] = "true"
 
+# --------------------------------------------- comparing and the dry run
+sample = {
+    "listings": [{**values, "applicationLink": "https://a"}, {"name": "B", "applicationLink": "https://b"}],
+    "pending": {"CH:1": {"status": "pending", "extracted": {"company": "X", "links": ["l"], "note": None}, "message_id": 1}},
+    "link_checks": {"https://a": {"id": "0123456789ab", "fails": 0, "closed": False}},
+    "published": {"https://a": {"channel": "CH", "message_id": 1, "posted_at": "t"}},
+    "seen": {"CH": [1, 2], "OTHER": [2]},
+}
+
+
+def as_snapshot(data):
+    data = copy.deepcopy(data)
+    return {"listings": [{"card": c} for c in data["listings"]], "seen": data["seen"],
+            **{kind: {k: {"record": r} for k, r in data[kind].items()} for kind in storage.RECORD_FILES}}
+
+
+def leaves(item, path=()):
+    """Every place in the data that holds one value."""
+    if isinstance(item, (dict, list)) and item:
+        for key, value in item.items() if isinstance(item, dict) else enumerate(item):
+            yield from leaves(value, (*path, key))
+    else:
+        yield path
+
+
+check("comparing equal data finds nothing", storage.compare(sample, as_snapshot(sample))[1] == [])
+missed, places = [], list(leaves(sample))
+for *parents, last in places:
+    for change in ("other value", "missing"):
+        changed = copy.deepcopy(sample)
+        target = changed
+        for step in parents:
+            target = target[step]
+        if change == "missing":
+            if last == "applicationLink":
+                continue  # the database can't store a listing without one
+            del target[last]
+        else:
+            old = target[last]
+            target[last] = 987 if parents[0] == "seen" else (not old if isinstance(old, bool) else bool(old) if isinstance(old, int) else "2026-05-05" if last in storage.TIME_FIELDS else f"{old}!")
+        if not storage.compare(sample, as_snapshot(changed))[1]:
+            missed.append((change, *parents, last))
+check(f"a change in any single one of {len(places)} values is found {missed or ''}", not missed)
+secret = copy.deepcopy(sample)
+secret["pending"]["CH:1"]["extracted"]["company"] = "PRIVATE"
+lines = storage.compare(sample, as_snapshot(secret))[1]
+check("a difference names the field, not its contents", lines == ["pending differs in extracted.company: CH:1"])
+swapped = {**sample, "listings": sample["listings"][::-1]}
+check("a different order is found", storage.compare(sample, as_snapshot(swapped))[1] == ["the listings are in a different order"])
+
+storage.fetch_latest()
+state = db("bot_snapshot")
+report = storage.sync(dry_run=True)
+check("the dry run compares the result of a sync with the files", storage.compare(storage.read_files(), report["result"])[1] == [])
+check("the dry run leaves nothing behind, its test row included", db("bot_snapshot") == state)
+real_call, methods = storage.call, []
+
+
+def broken(method, path, body=None):
+    methods.append(method)
+    if method == "PATCH":
+        raise StorageError("refused")
+    return real_call(method, path, body)
+
+
+storage.call = broken
+check("the dry run fails if the key can't save", raises(StorageError, storage.sync, dry_run=True))
+check("and still removes its test row", "DELETE" in methods and db("bot_snapshot") == state)
+storage.call = real_call
+real_rpc = storage.rpc
+
+
+def lossy(name, **args):
+    answer = real_rpc(name, **args)
+    if name == "bot_preview_sync":
+        answer["result"]["listings"][0]["card"]["name"] = "Wrong"
+    return answer
+
+
+storage.rpc = lossy
+check("the dry run fails if one field would be stored differently", raises(StorageError, storage.sync, dry_run=True))
+storage.rpc = real_rpc
+
 # ------------------------------------------------- switching to Supabase
 real_push = storage.commit_and_push
 
@@ -365,6 +467,16 @@ listings = {i["card"]["name"]: i["card"] for i in db("bot_snapshot")["listings"]
 check("importing brings hand edits and hand-added cards in", listings["One"]["location"] == "Dammam" and "Hand" in listings)
 storage.fetch_latest()
 check("after that the backup equals Supabase", storage.mirror_source(storage._read_source(), db("bot_snapshot")["listings"])[1:] == ([], []))
+
+if LOCAL:  # needs the real bot_restore()
+    old_backup = db("bot_backup")
+    storage.run("after the backup", script("swap('\"Abha\"', '\"Tabuk\"')\nedit('state/pending.json', lambda d: d.update({'CH:late': {}}))"), 3)
+    db("bot_restore", backup=old_backup, new_writer="supabase")
+    check("restore: the data is back to the day of the backup", "CH:late" not in pending() and '"Tabuk"' not in json.dumps(db("bot_snapshot")["listings"]))
+    storage.run("next job", script(""), 3)
+    check("restore: newer listing changes are still in the backup file", '"Tabuk"' in remote("src/data/companies.js"))
+    storage.import_edits()
+    check("restore: and can be imported", '"Tabuk"' in json.dumps([i["card"] for i in db("bot_snapshot")["listings"]]))
 
 # ------------------------------------------------- switching back
 push_after(lambda: push_other("README.md", "y"))

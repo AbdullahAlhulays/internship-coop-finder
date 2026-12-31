@@ -19,17 +19,20 @@ CVs are not part of this. They stay in the visitor's browser.
 | --- | --- | --- |
 | `SUPABASE_SECRET_KEY` (starts with `sb_secret_`) | GitHub: Settings → Secrets and variables → Actions → **Secrets** → New repository secret | **Yes** |
 | `SUPABASE_SECRET_KEY` (the same value) | Vercel: Project → Settings → Environment Variables → **Production**, then redeploy | **Yes** |
+| `BACKUP_PASSWORD` (you create it, see [Daily backup](#daily-backup)) | GitHub, the same place. Not in Vercel. Keep a copy in your password manager | **Yes** |
 | Project address and `sb_publishable_…` key | In `state/storage.json` | No, they are made to be public |
 
 Copy the secret key from Supabase: Project Settings → API Keys → Secret keys. Never put it in a file, a chat, or a variable that starts with `VITE_` (that would publish it in the website).
 
+The website never uses the secret key. As a safety net, `npm run build` stops, and Vercel publishes nothing, if a `VITE_` variable or any finished file of the site contains it (`scripts/check-secrets.mjs`).
+
 ## Switch over
 
 1. Merge the code. Nothing changes yet: the switch still says `github`.
-2. Add `SUPABASE_SECRET_KEY` in both places above, and redeploy Vercel once so the bot can see it.
+2. Add `SUPABASE_SECRET_KEY` in both places above, and redeploy Vercel once so the bot can see it. Add `BACKUP_PASSWORD` in GitHub, then run Actions → **Database backup** once and check that the run has a file under Artifacts.
 3. Wait until every job in the Actions tab has finished.
 4. GitHub → Actions → **Storage** → Run workflow on `main`:
-   - `dry-run sync to Supabase` prints before/after counts and changes nothing.
+   - `dry-run sync to Supabase` does the sync, compares every field of every listing, card, link check, history entry and seen post with the files, and undoes it. Then it tests that the key can save, with one test row in `pending_cards` that it removes again. It must end with `The dry run passed`. Differences under "Supabase now" are normal, since the bot kept working; those under "as the sync would leave it" must be 0.
    - `switch to Supabase` does a final sync, checks that both sides are equal, changes the switch, and then opens Supabase for changes.
 5. Vercel rebuilds the site by itself. Test with one Approve in Telegram.
 
@@ -42,6 +45,22 @@ GitHub → Actions → **Storage** → Run workflow on `main` → `switch back t
 If Supabase can't be reached, use `switch back to GitHub (Supabase is down)`. Listings are up to date, because `companies.js` is updated after each change. Pending cards, edits, link checks and seen posts saved since the switch are not included; a post may be sent for review a second time. When Supabase works again, switching to it needs `discard_supabase_changes`, because that replaces its newer data.
 
 A browser tab that was already open keeps its old source until it is reloaded.
+
+## Daily backup
+
+Every day at about 05:07 in Riyadh, **Database backup** copies every table, encrypts the copy with `BACKUP_PASSWORD` (AES-256), opens it again to check it, and stores it for 90 days under the run's Artifacts. The repository is public, so anyone signed in to GitHub can download that file. The password is what protects it:
+
+- Let your password manager create it: 40 random characters. Fewer than 24 are refused.
+- Keep it there too. GitHub never shows it again, and nobody can open the backups without it.
+- After a change, older backups still need the old password.
+
+Until both keys are set the job only prints a warning, as long as GitHub is the main storage. After the switch, a missing key makes it fail, and GitHub emails you.
+
+**Restore:** open the run of the backup you want and copy the long number at the end of its address (`/actions/runs/<number>`). Wait until all other jobs have finished. Then Actions → **Database backup** → Run workflow on `main` → `restore a backup`, paste the number and type `REPLACE`. It first backs up the current data, so a restore can be undone, then replaces everything or nothing. Anything saved after that backup is gone from Supabase; listings changed since then are still in `companies.js`, and **Storage** → `import hand edits of companies.js` brings them back.
+
+**Open one yourself:** unzip the download, then `gpg --decrypt fursati-backup-….json.gpg > backup.json`. This file contains private cards: don't put it in the repository.
+
+The backups live in the same GitHub account as the code. Download one now and then and keep it somewhere else.
 
 ## Changing listings by hand while Supabase is the main storage
 
@@ -71,7 +90,9 @@ Every change to the database is a file in `supabase/migrations/`.
 ## Tests
 
 ```sh
-python agent/test_storage.py      # saving, collisions, both switch directions (no network)
+python agent/test_storage.py      # saving, collisions, the dry run, both switch directions (no network)
+python agent/test_backup.py       # the encrypted backup (needs gpg)
+npm run test:secrets              # the secret key can't reach the website
 npm run test:webhook              # the Telegram bot in both modes
 npm run test:listings             # the website, including Supabase being down (needs Chrome)
 ```

@@ -22,6 +22,9 @@ in those files before a script, and saves what it changed afterwards:
 Switching (done by .github/workflows/storage.yml, see docs/SUPABASE.md):
 
   python agent/storage.py check         compare both sides, change nothing
+  python agent/storage.py sync --dry-run
+                                        compare every field with what a sync
+                                        would leave, and test saving
   python agent/storage.py to-supabase   final sync, then switch
   python agent/storage.py to-github     copy everything back, then switch
   python agent/storage.py to-github --supabase-is-down
@@ -39,6 +42,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -110,15 +114,15 @@ def _write_storage(storage: str) -> None:
 # ------------------------------------------------------------ Supabase
 
 
-def rpc(name: str, **args):
-    """Call one of the bot's database functions with the secret key."""
+def call(method: str, path: str, body=None):
+    """One request to the database with the secret key."""
     key = os.environ.get("SUPABASE_SECRET_KEY", "").strip()
     if not key:
         raise StorageError("SUPABASE_SECRET_KEY is missing (GitHub: Settings -> Secrets and variables -> Actions)")
     url = os.environ.get("SUPABASE_URL") or settings()["supabase_url"]
     try:
-        response = requests.post(
-            f"{url.rstrip('/')}/rest/v1/rpc/{name}", json=args, headers={"apikey": key}, timeout=TIMEOUT
+        response = requests.request(
+            method, f"{url.rstrip('/')}/rest/v1/{path}", json=body, headers={"apikey": key}, timeout=TIMEOUT
         )
     except requests.RequestException as exc:
         raise NoAnswer(f"Supabase did not answer ({type(exc).__name__})") from None
@@ -131,7 +135,12 @@ def rpc(name: str, **args):
     if response.status_code == 409:
         raise Conflict(message)
     error = NoAnswer if response.status_code >= 500 else StorageError
-    raise error(f"Supabase refused {name} ({response.status_code}): {message}")
+    raise error(f"Supabase refused {method} {path.split('?')[0]} ({response.status_code}): {message}")
+
+
+def rpc(name: str, **args):
+    """Call one of the bot's database functions."""
+    return call("POST", f"rpc/{name}", args)
 
 
 # --------------------------------------------------------------- cards
@@ -499,57 +508,120 @@ def run(message: str, command: list[str], attempts: int) -> int:
 # ----------------------------------------------------- sync and switch
 
 
-def compare(files: dict, snapshot: dict) -> tuple[list[tuple[str, int, int]], list[str]]:
-    """Counts on both sides, and every difference in words."""
-    database = [item["card"] for item in snapshot["listings"]]
-    here, there = by_link(files["listings"]), by_link(database)
-    rows = [("listings", len(here), len(there))]
+def _same(a, b) -> bool:
+    """Equal down to the type: Python alone calls True and 1 equal."""
+    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def _values(item) -> int:
+    """How many single values a card or record holds."""
+    if isinstance(item, (dict, list)):
+        return sum(map(_values, item.values() if isinstance(item, dict) else item))
+    return 1
+
+
+def _where(a, b, path: str = "") -> list[str]:
+    """The names of the fields that differ, never their contents: this
+    prints in a public log."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        names = []
+        for k in sorted(a.keys() | b.keys()):
+            name = f"{path}.{k}" if path else k
+            names += _where(a[k], b[k], name) if k in a and k in b else [name]
+        return names
+    return [] if _same(a, b) else [path or "everything"]
+
+
+def compare(files: dict, snapshot: dict) -> tuple[list[tuple[str, int, int, int]], list[str]]:
+    """For each kind of data: its name, the count on both sides and how many
+    values were compared. Then every difference in words."""
+    here, there = by_link(files["listings"]), by_link([item["card"] for item in snapshot["listings"]])
+    rows = [("listings", len(here), len(there), sum(_values(canon(card)) for card in here.values()))]
     differences = [f"listing only in GitHub: {here[l]['name']}" for l in here if l not in there]
     differences += [f"listing only in Supabase: {there[l]['name']}" for l in there if l not in here]
-    for link in here.keys() & there.keys():
-        a, b = canon(here[link]), canon(there[link])
-        fields = sorted(f for f in a.keys() | b.keys() if a.get(f) != b.get(f))
+    for link in (l for l in here if l in there):
+        fields = _where(canon(here[link]), canon(there[link]))
         if fields:
             differences.append(f"listing differs in {', '.join(fields)}: {here[link]['name']}")
     if not differences and list(here) != list(there):
         differences.append("the listings are in a different order")
     for kind in RECORD_FILES:
         a, b = files[kind], {k: i["record"] for k, i in snapshot[kind].items()}
-        rows.append((kind, len(a), len(b)))
-        # Ids only: this prints in a public log.
-        differences += [f"{kind} differs: {key}" for key in sorted(a.keys() | b.keys()) if a.get(key) != b.get(key)]
-    seen = {c: ids for c, ids in files["seen"].items() if ids}
-    rows.append(("seen", sum(map(len, seen.values())), sum(map(len, snapshot["seen"].values()))))
-    if {c: sorted(ids) for c, ids in seen.items()} != snapshot["seen"]:
-        differences.append("seen posts differ")
+        rows.append((kind, len(a), len(b), _values(a)))
+        for key in sorted(a.keys() | b.keys()):
+            if key not in b or key not in a:
+                differences.append(f"{kind} only in {'GitHub' if key in a else 'Supabase'}: {key}")
+            elif not _same(a[key], b[key]):
+                differences.append(f"{kind} differs in {', '.join(_where(a[key], b[key]))}: {key}")
+    a, b = ({(c, i) for c, ids in side["seen"].items() for i in ids} for side in (files, snapshot))
+    rows.append(("seen", len(a), len(b), len(a)))
+    differences += [f"seen post only in {'GitHub' if post in a else 'Supabase'}: {post[0]}:{post[1]}" for post in sorted(a ^ b)]
     return rows, differences
 
 
 def print_comparison(rows, differences) -> None:
-    print(f"{'':<14}{'GitHub':>8}{'Supabase':>10}")
-    for name, a, b in rows:
-        print(f"{name:<14}{a:>8}{b:>10}")
+    print(f"{'':<14}{'GitHub':>8}{'Supabase':>10}{'values compared':>18}")
+    for name, a, b, values in rows:
+        print(f"{name:<14}{a:>8}{b:>10}{values:>18}")
     print(f"Differences: {len(differences)}")
     for line in differences[:50]:
         print(f"  {line}")
+    if len(differences) > 50:
+        print(f"  ... and {len(differences) - 50} more")
+
+
+def try_saving() -> None:
+    """Prove that the key can add, change, read and remove, with a row made
+    for this test. pending_cards is private, and while GitHub is the main
+    storage nothing reads it."""
+    row = f"storage-test-{uuid.uuid4().hex}"
+    where = f"pending_cards?id=eq.{row}"
+    try:
+        call("POST", "pending_cards", {"id": row, "record": {"test": 1}})
+        call("PATCH", where, {"record": {"test": 2}})
+        saved = call("GET", f"{where}&select=record")
+    finally:
+        try:
+            call("DELETE", where)
+            left = call("GET", f"{where}&select=id")
+        except StorageError as exc:
+            raise StorageError(f"could not remove the test row {row} from pending_cards ({exc}); the next sync removes it") from exc
+    if saved != [{"record": {"test": 2}}]:
+        raise StorageError("the test row was not saved")
+    if left:
+        raise StorageError(f"the test row {row} is still in pending_cards; the next sync removes it")
+    print("Saving works: a test row was added, changed, read back and removed.")
 
 
 def sync(dry_run: bool) -> dict:
     """Make Supabase equal to these files. The database refuses unless
-    GitHub is the main storage, so this never overwrites newer data."""
+    GitHub is the main storage, so this never overwrites newer data.
+
+    A dry run does the same sync, compares its result, and undoes it."""
     files = read_files()
     _check_fields(files["listings"])
     by_link(files["listings"])
     commit = git("rev-parse", "HEAD").stdout.strip()
-    report = rpc("bot_sync", payload=files, commit_sha=commit, dry_run=dry_run)
-    print(f"{'Dry run' if dry_run else 'Synced'} at commit {commit[:7]}")
+    if dry_run:
+        print("Supabase now, before a sync:")
+        print_comparison(*compare(files, rpc("bot_snapshot")))
+        report = rpc("bot_preview_sync", payload=files, commit_sha=commit)
+        result = report["result"]
+    else:
+        report = rpc("bot_sync", payload=files, commit_sha=commit, dry_run=False)
+        result = rpc("bot_snapshot")
+    print(f"\n{'Dry run' if dry_run else 'Synced'} at commit {commit[:7]}")
     for name in ("listings", *RECORD_FILES, "seen"):
         print(f"  {name:<12}" + "  ".join(f"{k} {report[name][k]}" for k in ("before", "added", "changed", "removed", "after")))
-    if not dry_run:
-        rows, differences = compare(files, rpc("bot_snapshot"))
-        print_comparison(rows, differences)
-        if differences:
-            raise StorageError("Supabase doesn't match the files after the sync")
+    print(f"\nSupabase {'as the sync would leave it' if dry_run else 'after the sync'}:")
+    rows, differences = compare(files, result)
+    print_comparison(rows, differences)
+    if differences:
+        raise StorageError("Supabase doesn't match the files after the sync")
+    if dry_run:
+        print()
+        try_saving()
+        print("The dry run passed. No listings or bot data were changed.")
     return report
 
 
@@ -666,7 +738,7 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("script", nargs=argparse.REMAINDER)
     commands.add_parser("pull", help="only put the current data in the files")
     commands.add_parser("check", help="compare GitHub and Supabase, change nothing")
-    sync_parser = commands.add_parser("sync", help="copy GitHub to Supabase without switching")
+    sync_parser = commands.add_parser("sync", help="copy GitHub to Supabase without switching; --dry-run only compares and tests saving")
     sync_parser.add_argument("--dry-run", action="store_true")
     on = commands.add_parser("to-supabase", help="final sync, then make Supabase the main storage")
     on.add_argument("--discard-supabase-changes", action="store_true")

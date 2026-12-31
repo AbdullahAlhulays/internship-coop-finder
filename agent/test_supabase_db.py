@@ -76,6 +76,9 @@ before = snapshot()
 report = rpc("bot_sync", payload=DATA, commit_sha="new", dry_run=True)
 check("a dry run reports what would change", report["listings"] == {"before": 1, "added": 3, "changed": 0, "removed": 1, "after": 3})
 check("a dry run changes nothing", snapshot() == before)
+preview = rpc("bot_preview_sync", payload=DATA, commit_sha="new")
+check("a preview shows what the sync would leave", storage.compare(DATA, preview["result"])[1] == [] and preview["listings"] == report["listings"])
+check("a preview changes nothing", snapshot() == before)
 rpc("bot_sync", payload=DATA, commit_sha="new", dry_run=False)
 first = snapshot()
 check("a sync makes both sides equal", storage.compare(DATA, first)[1] == [])
@@ -122,6 +125,9 @@ for name, args in {
     "bot_sync": {"payload": DATA, "commit_sha": "x", "dry_run": False},
     "bot_set_writer": {"expected": "github", "wanted": "supabase"},
     "bot_put_listing": {"card": card(9), "new_position": 9},
+    "bot_preview_sync": {"payload": DATA, "commit_sha": "x"},
+    "bot_backup": {},
+    "bot_restore": {"backup": {}, "new_writer": "github"},
 }.items():
     response = requests.post(f"{REST}/rpc/{name}", json=args, headers=ANON)
     check(f"visitors can't call {name}", response.status_code in (401, 403, 404) and "Private" not in response.text)
@@ -141,7 +147,7 @@ rpc("bot_set_writer", expected="switching_back", wanted="supabase")
 # ------------------------------------------------------ saving, collisions
 one = {i["card"]["applicationLink"]: i for i in snapshot()["listings"]}["https://example.com/1"]
 closed = {"card": {**one["card"], "isClosed": True}, "version": one["version"]}
-rpc("bot_apply", changes={"listings": [closed], "pending": {"CH:2": {"record": None, "version": 1}}, "seen": {"CH": [3, 4], "NEW": [7]}})
+rpc("bot_apply", changes={"listings": [closed], "pending": {"CH:2": {"record": None, "version": snapshot()["pending"]["CH:2"]["version"]}}, "seen": {"CH": [3, 4], "NEW": [7]}})
 now = snapshot()
 check("a listing is changed", now["listings"][0]["card"]["isClosed"] is True and now["listings"][0]["version"] == one["version"] + 1)
 check("a card is removed", list(now["pending"]) == ["CH:1"])
@@ -172,6 +178,48 @@ with ThreadPoolExecutor(12) as pool:
     results = list(pool.map(save, range(12)))
 check("of 12 saves at the same moment exactly one wins", results.count(True) == 1)
 check("and it is the one that was stored", results[snapshot()["pending"]["CH:1"]["record"].get("n", 0)])
+
+# --------------------------------------------------- backup and restore
+def tables() -> dict:
+    return rpc("bot_backup")["tables"]
+
+
+def ordered(data: dict) -> dict:
+    return {name: sorted(rows, key=str) for name, rows in data.items() if name != "bot_settings"}
+
+
+requests.patch(f"{REST}/opportunities?name=eq.Company 5", headers=SECRET, json={
+    "title": "عنوان", "fields": ["tech", "law"], "roles": ["a"], "all_majors": True, "status": "hidden", "program": "tamheer",
+    "description": {"en": None, "ar": "س"}}).raise_for_status()
+saved = rpc("bot_backup")
+openapi = requests.get(f"{REST}/", headers=SECRET).json()["definitions"]
+check("the backup has every table", set(saved["tables"]) == set(openapi))
+check("and every column", all(set(rows[0]) == set(openapi[name]["properties"]) for name, rows in saved["tables"].items() if rows))
+state = snapshot()
+rpc("bot_apply", changes={"listings": [{"card": card(6), "version": None}], "pending": {"CH:1": {"record": None, "version": state["pending"]["CH:1"]["version"]}},
+                          "seen": {"CH": [777]}})
+requests.patch(f"{REST}/opportunities?name=eq.Company 5", json={"title": "damaged", "status": "published"}, headers=SECRET).raise_for_status()
+check("(the data is now different)", ordered(tables()) != ordered(saved["tables"]))
+after = rpc("bot_restore", backup=saved, new_writer="supabase")
+check("a restore brings back every row and column", ordered(tables()) == ordered(saved["tables"]) == ordered(after["tables"]))
+check("the bot sees the same data and versions as before", snapshot() == state)
+rpc("bot_apply", changes={"listings": [{"card": card(7), "version": None}]})
+check("new listings can be saved after a restore", snapshot()["listings"][-1]["card"]["name"] == "Company 7")
+now = tables()
+for label, broken in {
+    "without listings": {**saved, "tables": {**saved["tables"], "opportunities": []}},
+    "without a table": {**saved, "tables": {k: v for k, v in saved["tables"].items() if k != "pending_cards"}},
+    "with an unknown table": {**saved, "tables": {**saved["tables"], "students": []}},
+    "in another format": {**saved, "format": 2},
+    "with a bad row at the end": {**saved, "tables": {**saved["tables"], "seen_posts": [{"channel": "CH", "message_id": None}]}},
+}.items():
+    refused = raises(StorageError, rpc, "bot_restore", backup=broken, new_writer="supabase")
+    check(f"a backup {label} is refused and nothing is lost", refused and tables() == now)
+rpc("bot_restore", backup=saved, new_writer="github")
+check("the write gate follows today's switch, not the backup's", snapshot()["writer"] == "github" and saved["tables"]["bot_settings"][0]["writer"] == "supabase")
+older = {**saved, "tables": {**saved["tables"], "opportunities": [{k: v for k, v in row.items() if k != "roles"} for row in saved["tables"]["opportunities"]]}}
+rpc("bot_restore", backup=older, new_writer="github")
+check("a column added after the backup gets its default", all(row["roles"] == [] for row in tables()["opportunities"]))
 
 writer("github")
 print(f"\n{passed} passed, {failed} failed")
