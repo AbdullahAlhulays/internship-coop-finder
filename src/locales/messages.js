@@ -97,6 +97,29 @@ export const messages = {
       noLetterRequired: "No letter required",
       mobileNavigation: "Mobile navigation",
     },
+    fields: {
+      label: "Field",
+      choose: "Filter by field",
+      clear: "Clear",
+      allMajors: "All majors",
+      notSpecified: "Not specified",
+      cardNotSpecified: "Field not specified",
+      roles: "Roles",
+      groups: {
+        exact: "Matches your fields",
+        all: "Open to all majors",
+        none: "Field not specified",
+      },
+    },
+    tamheer: {
+      nav: "Tamheer",
+      subtitle: "Tamheer Opportunities for Graduates",
+      title: "Tamheer Opportunities in Saudi Arabia | Fursati",
+      description:
+        "Browse Tamheer on-the-job training opportunities for graduates in Saudi Arabia, with the available details, majors and application links in one place.",
+      back: "Tamheer opportunities",
+      heading: (name) => `${name} Tamheer Opportunities`,
+    },
     opportunityTypes: {
       internship: "Internship",
       coop: "COOP",
@@ -220,6 +243,29 @@ export const messages = {
       filter: "التصفية",
       noLetterRequired: "لا يتطلب خطابًا",
       mobileNavigation: "التنقل على الجوال",
+    },
+    fields: {
+      label: "المجال",
+      choose: "تصفية حسب المجال",
+      clear: "مسح",
+      allMajors: "جميع التخصصات",
+      notSpecified: "غير محدد",
+      cardNotSpecified: "المجال غير محدد",
+      roles: "المسميات",
+      groups: {
+        exact: "مطابقة لاختيارك",
+        all: "متاحة لجميع التخصصات",
+        none: "المجال غير محدد",
+      },
+    },
+    tamheer: {
+      nav: "تمهير",
+      subtitle: "فرص تمهير للخريجين",
+      title: "فرص تمهير في السعودية للخريجين | فرصتي",
+      description:
+        "تصفح فرص التدريب على رأس العمل ضمن برنامج تمهير للخريجين في المملكة العربية السعودية، مع التفاصيل والتخصصات المتاحة وروابط التقديم في مكان واحد.",
+      back: "فرص تمهير",
+      heading: (name) => `فرص تمهير لدى ${name}`,
     },
     opportunityTypes: {
       internship: "تدريب",

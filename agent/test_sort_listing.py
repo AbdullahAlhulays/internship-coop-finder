@@ -225,7 +225,7 @@ def save(data):
     saves.append(dict(data))
 
 
-options = dict(model_fn=smart, read_page_fn=lambda link: opened.append(link) or "HR form", sleep=quiet)
+options = dict(model_fn=smart, read_page_fn=lambda link, on_failure: opened.append(link) or "HR form", sleep=quiet)
 try:
     sort_listings(many, done, save, **options)
     stopped = False
@@ -246,8 +246,22 @@ sort_listings(many, done, save, **options)
 check("running it again asks nothing", smart.calls == calls_before)
 half = lambda prompt: json.dumps({"results": []}) if len(json.loads(prompt)) > 1 else smart(prompt)
 retried: dict = {}
-sort_listings(many[:3], retried, save, model_fn=half, read_page_fn=no_page, sleep=quiet)
+sort_listings(many[:3], retried, save, model_fn=half, read_page_fn=lambda link, on_failure: "", sleep=quiet)
 check("a bad batch answer is retried one by one", set(retried) == {"c", "ce", "o"} and retried["c"]["fields"] == ["law"])
+later: dict = {}
+only = [card for card in cards if card["applicationLink"] == "oe"]
+sort_listings(only, later, save, model_fn=smart, read_page_fn=lambda link, on_failure: on_failure() or "", sleep=quiet)
+check("a page that didn't open is marked", later["oe"]["page_failed"] and "didn't open" in why(later["oe"]))
+sort_listings(only, later, save, **options)
+check("and read on the next run", later["oe"]["fields"] == ["hr"] and "page_failed" not in later["oe"])
+
+
+def reset(_session, _url):
+    raise ConnectionError("reset")
+
+
+failures: list[str] = []
+check("a broken connection is reported, not raised", read_page("https://a.example/1", fetch=reset, is_public=lambda url: True, on_failure=lambda: failures.append("x")) == "" and failures == ["x"])
 
 print("loading the results")
 SOURCE = '''const companyRecords = [

@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx";
 import useClientRoute from "./hooks/useClientRoute.js";
 import useDocumentMetadata from "./hooks/useDocumentMetadata.js";
 import { getMessages } from "./locales/messages.js";
+import { isTamheerPath } from "./utils/fields.js";
 import { getHomePath, getLanguageSwitchPath, getLocaleFromPathname, normalizePathname } from "./utils/locale.js";
 import { isCvPath, loadBuildCvApp, loadPublicApp } from "./services/routeModules.js";
 
@@ -41,7 +42,7 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    document.body.classList.toggle("has-detail-page", normalizePathname(pathname) !== homeHref);
+    document.body.classList.toggle("has-detail-page", normalizePathname(pathname) !== homeHref && !isTamheerPath(pathname));
   }, [theme, locale, pathname, homeHref]);
   useEffect(() => {
     if (!activeDocument) return;

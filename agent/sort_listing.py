@@ -302,9 +302,10 @@ def _web_page_text(html: str) -> str:
     return f"{title}\n{soup.get_text(chr(10))}"
 
 
-def read_page(link: str, fetch=fetch_page, is_public=_is_public) -> str:
+def read_page(link: str, fetch=fetch_page, is_public=_is_public, on_failure=None) -> str:
     """The words on the application page or form, or "" when it can't or
-    mustn't be read. Never raises and never submits anything."""
+    mustn't be read. Never raises and never submits anything. on_failure is
+    called when the page didn't open, which may work another time."""
     url = link
     try:
         with requests.Session() as session:
@@ -331,6 +332,8 @@ def read_page(link: str, fetch=fetch_page, is_public=_is_public) -> str:
         return re.sub(r"\s*\n\s*", "\n", re.sub(r"[ \t\xa0]+", " ", text)).strip()[:MAX_TEXT]
     except Exception as exc:  # any odd page: the listing just stays unsorted
         print(f"  [sort]    the application page could not be read ({type(exc).__name__})")
+        if on_failure:
+            on_failure()
         return ""
 
 

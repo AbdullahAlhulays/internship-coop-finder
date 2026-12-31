@@ -74,14 +74,14 @@ Row Level Security is on for every table. Visitors (the publishable key) can rea
 
 | Table | Contents |
 | --- | --- |
-| `opportunities` | Listings, plus `program`, `title`, `fields`, `roles`, `all_majors`, `majors_specified` for STEP 3. `expires_at` is calculated from the deadline |
+| `opportunities` | Listings, plus `program`, `title`, `fields`, `roles`, `all_majors`, `majors_specified` (see [Program, fields and roles](MAINTAINING_LISTINGS.md#program-fields-and-roles)). `expires_at` is calculated from the deadline |
 | `companies` | One row per company name, filled automatically |
 | `pending_cards` | Cards waiting for Approve or Reject |
 | `link_checks` | The daily check's history and close reasons |
 | `published_posts`, `seen_posts` | Which posts were published or already read |
 | `bot_settings` | Which side the bot may write to |
 
-Every change to the database is a file in `supabase/migrations/`.
+Every change to the database is a file in `supabase/migrations/`. Apply a new one to the live project before merging the code that needs it.
 
 ## How saving works
 
@@ -95,6 +95,7 @@ python agent/test_backup.py       # the encrypted backup (needs gpg)
 npm run test:secrets              # the secret key can't reach the website
 npm run test:webhook              # the Telegram bot in both modes
 npm run test:listings             # the website, including Supabase being down (needs Chrome)
+npm run test:filters              # field filters and /tamheer, from Supabase and from the backup (needs Chrome)
 ```
 
 The security rules need a local database. With Docker running, in an empty folder outside this repository: `npx supabase init`, copy `supabase/migrations` into its `supabase` folder, `npx supabase start`. Then set `SUPABASE_URL`, `SUPABASE_SECRET_KEY` and `PUBLISHABLE_KEY` to the local values it prints and run `python agent/test_supabase_db.py`. It refuses any address that isn't local. The first two tests above also use that database when these variables are set.

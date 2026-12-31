@@ -7,7 +7,8 @@
 
 `sort` changes nothing on the site. It takes open listings first, a few per
 call, and saves after every call, so it can be stopped at any moment and
-continues where it stopped. At Groq's daily limit it stops by itself.
+continues where it stopped. At Groq's daily limit it stops by itself. A
+listing whose application page didn't open is tried again on the next run.
 
 `apply` runs inside storage.py (the Storage workflow, "load the sorted
 listings"), which saves to the main storage. It fills in only listings that
@@ -101,8 +102,9 @@ def sort_listings(cards: list[dict], results: dict, save, model_fn=None, read_pa
     now = datetime.now(RIYADH)
     is_open = {c["applicationLink"]: not c.get("isClosed") and not deadline_passed(c, now) for c in cards}
     by = {c["applicationLink"]: c for c in cards}
-    todo = [link for link in sorted(by, key=lambda link: not is_open[link]) if link not in results]
-    print(f"{len(todo)} listings to sort ({sum(is_open[link] for link in todo)} open), {len(results)} already done")
+    todo = [link for link in sorted(by, key=lambda link: not is_open[link]) if link not in results or results[link].get("page_failed")]
+    print(f"{len(todo)} listings to sort ({sum(is_open[link] for link in todo)} open), {len(by) - len(todo)} already done")
+    failed: set[str] = set()  # their page didn't open
 
     def hidden(link: str, text: str) -> str:
         return hide_name(text, by[link]["name"])
@@ -112,7 +114,7 @@ def sort_listings(cards: list[dict], results: dict, save, model_fn=None, read_pa
         found = ask_all([(link, text) for link, text in group if link not in empty], model_fn, sleep)
         found.update({link: Sorting() for link in empty})
         # Closed listings' pages are gone, so only open ones are read.
-        pages = {link: read_page_fn(link) for link, result in found.items() if is_open[link] and not result.specified}
+        pages = {link: read_page_fn(link, on_failure=lambda link=link: failed.add(link)) for link, result in found.items() if is_open[link] and not result.specified}
         pages = {link: text for link, text in pages.items() if plain(text)}
         for small in batches([(link, hidden(link, text)) for link, text in pages.items()]):
             for link, second in ask_all(small, model_fn, sleep).items():
@@ -125,6 +127,8 @@ def sort_listings(cards: list[dict], results: dict, save, model_fn=None, read_pa
             if result.program == INTERNSHIP and _TAMHEER.search(everything):
                 result.reasons["program"] = "Tamheer and student training in one ad"
             results[link] = {"name": by[link]["name"], "open": is_open[link], "described": bool(everything), **asdict(result)}
+            if link in failed:
+                results[link]["page_failed"] = True
         save(results)
         print(f"  {len(results)} of {len(by)} done")
 
@@ -140,7 +144,9 @@ def why(result: dict) -> str:
     if said:
         return "; ".join(said) + where
     if not result["described"]:
-        return "The listing has no description, and its page named no major or role"
+        return "The listing has no description, and its page " + ("didn't open" if result.get("page_failed") else "named no major or role")
+    if result.get("page_failed"):
+        return "The ad names no major or role, and its page didn't open"
     return "The ad names no major or role we could confirm"
 
 
@@ -153,7 +159,7 @@ def report(results: dict) -> None:
     rows = list(results.values())
 
     def count(label: str, test) -> None:
-        print(f"{label:<28}{sum(r['open'] and test(r) for r in rows):>6}{sum(map(test, rows)):>6}")
+        print(f"{label:<28}{sum(bool(r['open'] and test(r)) for r in rows):>6}{sum(bool(test(r)) for r in rows):>6}")
 
     print(f"{'':<28}{'open':>6}{'all':>6}")
     count("Listings sorted", lambda r: True)
@@ -161,6 +167,7 @@ def report(results: dict) -> None:
         count(name["en"], lambda r: key in r["fields"])
     count("All majors", lambda r: r["all_majors"])
     count("Not specified", lambda r: not r["fields"] and not r["all_majors"])
+    count("(page didn't open)", lambda r: r.get("page_failed"))
     count("Tamheer", lambda r: r["program"] == TAMHEER)
     Path(REVIEW_PATH).parent.mkdir(parents=True, exist_ok=True)
     with open(REVIEW_PATH, "w", encoding="utf-8-sig", newline="") as f:

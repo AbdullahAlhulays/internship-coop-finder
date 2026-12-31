@@ -528,6 +528,59 @@ select {
   color: var(--action-text);
 }
 
+.field-filter {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.field-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.field-chips .filter {
+  flex: 0 0 auto;
+  min-height: 36px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.filter:focus-visible,
+.field-clear:focus-visible {
+  outline: 2px solid var(--leaf-deep);
+  outline-offset: 2px;
+}
+
+.field-clear {
+  flex: 0 0 auto;
+  min-height: 36px;
+  border: 0;
+  background: none;
+  color: var(--leaf-deep);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 820;
+  padding: 0 8px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.field-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 26px 0 12px;
+  color: var(--heading);
+  font-size: 1rem;
+  font-weight: 820;
+}
+
+.field-filter + .field-group-heading {
+  margin-top: 0;
+}
+
 .company-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -550,8 +603,8 @@ select {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 60px 34px 26px 40px;
-  height: 224px;
+  grid-template-rows: 60px 34px 44px 40px;
+  height: 242px;
   min-height: 0;
   gap: 10px;
   overflow: hidden;
@@ -563,7 +616,7 @@ select {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   content-visibility: auto;
-  contain-intrinsic-size: auto 224px;
+  contain-intrinsic-size: auto 242px;
   transition: transform 180ms ease;
 }
 
@@ -803,12 +856,25 @@ select {
 }
 
 .card-summary {
-  display: flex;
+  display: grid;
+  grid-template-rows: 18px 26px;
   min-height: 0;
   min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+}
+
+.card-fields {
+  margin: 0;
+  overflow: hidden;
+  color: var(--soft-ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-fields.unspecified {
+  color: var(--muted);
 }
 
 .deadline-line .letter-requirement {
@@ -827,7 +893,6 @@ select {
 .letter-requirement:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 
 .card-summary .card-details-link {
-  flex: 1;
   overflow: hidden;
 }
 
@@ -1579,14 +1644,14 @@ select {
 @media (max-width: 680px) {
   .site-navigation { margin-bottom: 26px; }
   .site-navigation-inner { width: calc(100% - 28px); grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 0; }
-  .site-navigation .primary-nav { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1fr); justify-content: center; align-items: stretch; gap: 6px; }
+  .site-navigation .primary-nav { grid-column: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: center; align-items: stretch; gap: 6px; }
   .site-navigation .primary-nav a { min-width: 0; max-width: none; padding: 9px 6px; font-size: .75rem; text-align: center; }
   .site-navigation .header-actions { grid-column: 1; justify-content: center; gap: 8px; }
   .site-navigation :is(.language-switcher, .theme-toggle) { min-height: 32px; font-size: .72rem; }
   .detail-header-inner { flex-wrap: wrap; }
   .detail-header .primary-nav { order: 3; flex-basis: 100%; margin-top: 10px; }
   .detail-header .primary-nav a { flex: 1; }
-  .detail-header .primary-nav { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+  .detail-header .primary-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-header .primary-nav a { min-width: 0; padding-inline: 6px; font-size: .75rem; text-align: center; }
   .detail-header-actions { margin-inline-start: auto; }
 }
@@ -1709,6 +1774,19 @@ select {
 
   .controls .filter-panel {
     display: block;
+  }
+
+  .field-filter {
+    margin-bottom: 16px;
+  }
+
+  /* One line that scrolls sideways, up to the edge of the screen. */
+  .field-chips {
+    flex-wrap: nowrap;
+    margin-inline: -14px;
+    padding: 3px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .controls .filter-group {
@@ -1954,14 +2032,15 @@ select {
   }
 
   .company-card .card-summary {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: start;
-    gap: 2px;
+    grid-template-rows: 14px 22px;
+  }
+
+  .company-card .card-fields {
+    font-size: .64rem;
+    line-height: 14px;
   }
 
   .company-card .card-details-link {
-    flex: 0 0 auto;
     min-height: 22px;
     gap: 4px;
     font-size: .68rem;
@@ -2215,11 +2294,11 @@ select {
     z-index: 60;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: stretch;
-    gap: 4px;
+    gap: 2px;
     margin: 0;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
     border: 0;
     border-top: 1px solid var(--line);
     border-radius: 0;
@@ -2235,13 +2314,13 @@ select {
     gap: 5px;
     min-width: 0;
     min-height: 60px;
-    padding: 5px 4px;
+    padding: 5px 2px;
     border: 0;
     border-radius: 10px;
     background: transparent;
     color: var(--muted);
-    font-size: .75rem;
-    line-height: 1.35;
+    font-size: .7rem;
+    line-height: 1.3;
     text-align: center;
   }
 

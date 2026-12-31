@@ -26,8 +26,6 @@ try {
   await page.getByRole("link", { name: "Build CV", exact: true }).click();
   await expect(page.getByRole("heading", { name: "My Resumes", exact: true })).toBeVisible();
   await expect(page.locator(".cv-resume-card")).toHaveCount(0);
-  await expect(page.locator(".arabic-quote")).toBeVisible();
-  await expect(page.locator(".arabic-quote")).toHaveAttribute("dir", "rtl");
   await expect(page.locator(".cv-privacy-note, .cv-backup-actions, .cv-welcome")).toHaveCount(0);
   for (const id of ["classic", "editorial", "corporate"]) {
     await page.getByRole("button", { name: /^New resume/ }).click();

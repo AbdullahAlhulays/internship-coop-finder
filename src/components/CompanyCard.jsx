@@ -12,6 +12,7 @@ import {
   formatNumber,
   getLocalizedLocation,
 } from "../utils/locale.js";
+import { getFieldSummary } from "../utils/fields.js";
 import { formatDeadline } from "../utils/status.js";
 
 function getDeadlineContent(
@@ -90,6 +91,7 @@ function CompanyCard({
     messages,
   );
   const displayName = getCompanyDisplayName(company.name);
+  const fields = getFieldSummary(company, locale, messages);
   const hasDescription = hasPublishableCompanyContent(company);
 
   return (
@@ -127,6 +129,9 @@ function CompanyCard({
       </div>
 
       <div className="card-summary">
+      <p className={fields ? "card-fields" : "card-fields unspecified"} title={fields || undefined}>
+        {fields || messages.fields.cardNotSpecified}
+      </p>
       {hasDescription ? (
         <InternalLink
           className="card-details-link"

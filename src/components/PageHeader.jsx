@@ -11,6 +11,7 @@ export default function PageHeader({
   messages,
   homeHref,
   languageHref,
+  section,
 }) {
   return (
     <header className="detail-header">
@@ -39,7 +40,7 @@ export default function PageHeader({
           <span>{messages.siteName}</span>
         </InternalLink>
 
-        <PrimaryNav locale={locale} navigate={navigate} />
+        <PrimaryNav locale={locale} navigate={navigate} section={section} />
         <div className="detail-header-actions">
           <LanguageSwitcher
             href={languageHref}

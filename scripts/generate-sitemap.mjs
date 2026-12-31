@@ -6,6 +6,7 @@ import {
   getCompanyPath,
   SITE_ORIGIN,
 } from "../src/utils/companyRoutes.js";
+import { getTamheerPath } from "../src/utils/fields.js";
 import { getSitePageEntries } from "../src/utils/siteRoutes.js";
 
 // All company routes come from the same source as the UI. Add future standalone
@@ -28,6 +29,8 @@ const homeLastmod = [PAGE_TEMPLATE_UPDATED, latestListingDate]
 const routes = [
   { path: "/", lastmod: homeLastmod },
   { path: "/ar", lastmod: homeLastmod },
+  { path: getTamheerPath("en"), lastmod: homeLastmod },
+  { path: getTamheerPath("ar"), lastmod: homeLastmod },
   ...getSitePageEntries().map(({ path, page, locale }) => ({
     path,
     lastmod: [INFORMATION_SCHEMA_UPDATED, page[locale]?.updatedAt ?? SITE_CONTENT_UPDATED].sort().at(-1),
