@@ -12,9 +12,11 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from check_listings import RIYADH, deadline_passed
 from clean_link import clean_new_link
 from dedupe import decide
 from extract import ModelError, UnpublishableError, ValidationError, extract_opportunity, to_card
@@ -169,7 +171,9 @@ def run(
     extraction_attempts: int = 3,
     max_consecutive_rate_limit_failures: int = MAX_CONSECUTIVE_RATE_LIMIT_FAILURES,
     max_extractions: int = MAX_EXTRACTIONS,
+    now: datetime | None = None,
 ) -> dict:
+    now = now or datetime.now(RIYADH)
     existing = read_companies(companies_path)
     ledger = load_ledger(ledger_path)
     pending = load_pending(pending_path)
@@ -183,7 +187,7 @@ def run(
     summary = {"read": len(posts), "skipped_seen": 0, "skipped_no_link": 0, "not_opportunity": 0,
                "unpublishable": 0, "duplicate": 0, "failed": 0,
                "queued": 0, "sent": 0, "candidate_ids": [], "provider_blocked": False,
-               "rate_limited": False, "failures": [], "waiting": 0}
+               "rate_limited": False, "failures": [], "waiting": 0, "expired": 0}
     extractions = 0
     processed_ids: list[int] = []
     consecutive_rate_limit_failures = 0
@@ -314,6 +318,11 @@ def run(
         # that is already published look new.
         extracted.url = clean_link_fn(extracted.url)
         card = to_card(extracted)
+        if deadline_passed(card, now):
+            print(f"  [expired] {candidate_id}: its deadline was {card['deadline']}")
+            summary["expired"] += 1
+            processed_ids.append(message_id)
+            continue
         decision = decide(card, post.get("posted_at", ""), existing, ledger)
 
         if decision.action == "skip":
@@ -410,6 +419,7 @@ def main() -> int:
         f" | no external link {summary['skipped_no_link']}"
         f" | not opportunities {summary['not_opportunity']}"
         f" | unpublishable {summary['unpublishable']}"
+        f" | deadline passed {summary['expired']}"
         f" | duplicates {summary['duplicate']}"
         f" | failed {summary['failed']}"
         f" | waiting {summary['waiting']}"

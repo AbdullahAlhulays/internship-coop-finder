@@ -11,8 +11,10 @@ Run with:
 
 import json
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
+from check_listings import RIYADH
 from extract import ModelError
 from read_companies import ReadCompaniesError, read_companies
 from run import MAX_PAGES, RunError, as_plain_text, fetch_new_posts, has_usable_external_link, is_usable_external_link, retry_delay_seconds, run
@@ -405,6 +407,17 @@ with tempfile.TemporaryDirectory() as tmp:
     scan(Path(tmp), burst, plain_course, max_extractions=3)
     last = scan(Path(tmp), burst, plain_course, max_extractions=3)
     check("the next runs finish it, reading each post once", len(asked) == 7 and last["waiting"] == 0)
+
+print("\nrun: a post whose deadline has passed sends no card")
+for now, kept, label in [
+    (datetime(2026, 12, 4, 0, 1, tzinfo=RIYADH), 0, "the day after the deadline it is dropped"),
+    (datetime(2026, 12, 3, 23, 0, tzinfo=RIYADH), 1, "on the last day it is still sent"),
+]:
+    with tempfile.TemporaryDirectory() as tmp:
+        late = stub_model(opportunity_json(deadline="2026-12-03", deadline_raw="3 Dec"))
+        summary = scan(Path(tmp), [POST], late, now=now)
+        check(label, summary["sent"] == kept and summary["expired"] == 1 - kept and len(load_pending(Path(tmp) / "p.json")) == kept)
+        check("and it isn't read again", load_seen(Path(tmp) / "s.json") == {"SALTRAI": [5478]})
 
 print("\nfetch_new_posts: posts older than the first page aren't missed")
 

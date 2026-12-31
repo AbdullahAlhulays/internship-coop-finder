@@ -51,5 +51,5 @@ Every scheduled run since December 28, 22:35 UTC was marked failed. Two separate
 
 - Each run now reads at least 3 pages per channel and continues, up to 10, while a page has no handled post.
 - At most 10 posts per channel are sent to Groq in one run, oldest first. The rest wait for the next run and are counted as `waiting`.
-- A manual run can look back 5 or 10 pages to pick up older gaps.
+- A manual run can look back 5 or 10 pages to pick up older gaps. A post whose deadline has passed sends no card.
 - The reason for each failure is shown on the run's page, so an invalid key can be told apart from a post that can't be read.
