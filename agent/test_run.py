@@ -15,7 +15,7 @@ from pathlib import Path
 
 from extract import ModelError
 from read_companies import ReadCompaniesError, read_companies
-from run import as_plain_text, has_usable_external_link, is_usable_external_link, retry_delay_seconds, run
+from run import MAX_PAGES, RunError, as_plain_text, fetch_new_posts, has_usable_external_link, is_usable_external_link, retry_delay_seconds, run
 from state import DELIVERY_QUEUED, DELIVERY_SENT, delivery_status_of, load_pending, load_seen
 
 from _console import use_utf8_stdout
@@ -336,7 +336,7 @@ with tempfile.TemporaryDirectory() as tmp:
     model_calls = []
     sent = []
 
-    def flaky_json_model(prompt):
+    def flaky_json_model(prompt, json_mode=True):
         model_calls.append(prompt)
         if "poison post" in prompt:
             raise ModelError(
@@ -362,6 +362,79 @@ with tempfile.TemporaryDirectory() as tmp:
     check("poison post retried twice then skipped without blocking provider", not summary["provider_blocked"] and summary["failed"] == 1)
     check("subsequent post was still extracted and sent", summary["sent"] == 1 and sent == ["nobthacv1:2369"])
     check("only the succeeded post is marked seen", load_seen(tmpp / "s.json") == {"nobthacv1": [2369]})
+    check("the reason is kept for the workflow", summary["failures"] == [
+        "nobthacv1:2368: Groq returned HTTP 400 (json_validate_failed): model output did not validate as JSON."])
+
+
+def scan(folder: Path, posts: list[dict], model_fn, **options) -> dict:
+    return run(
+        "@SALTRAI", posts, str(write_companies(folder)), pending_path=str(folder / "p.json"),
+        ledger_path=str(folder / "l.json"), seen_path=str(folder / "s.json"), model_fn=model_fn,
+        send_fn=lambda extracted, cid, post=None: None, **options)
+
+
+print("\nrun: a post whose JSON always fails is read without Groq's JSON mode")
+with tempfile.TemporaryDirectory() as tmp:
+    modes = []
+
+    def strict_fails(prompt, json_mode=True):
+        modes.append(json_mode)
+        if json_mode:
+            raise ModelError("bad JSON", status_code=400, error_code="json_validate_failed")
+        if modes.count(False) < 4:
+            raise ModelError("slow down", status_code=429, error_code="rate_limit_exceeded")
+        return json.dumps(opportunity_json(), ensure_ascii=False)
+
+    summary = scan(Path(tmp), [POST], strict_fails, extraction_attempts=3)
+    check("it turns JSON mode off, waits out the rate limit and succeeds",
+          modes == [True, False, False, False, False] and summary["sent"] == 1 and summary["failed"] == 0)
+
+print("\nrun: a burst of posts is spread over several runs")
+with tempfile.TemporaryDirectory() as tmp:
+    burst = [{**POST, "message_id": n, "links": [f"https://newco.example.com/{n}"]} for n in range(1, 8)]
+    burst.insert(4, {**POST, "message_id": 100, "links": []})
+    asked = []
+
+    def plain_course(prompt):
+        asked.append(prompt)
+        return json.dumps(opportunity_json(is_opportunity=False), ensure_ascii=False)
+
+    first = scan(Path(tmp), burst, plain_course, max_extractions=3)
+    check("the first run stops at its limit and says how many are left", len(asked) == 3 and first["waiting"] == 4)
+    check("nothing after that point is marked handled", load_seen(Path(tmp) / "s.json") == {"SALTRAI": [1, 2, 3]})
+    scan(Path(tmp), burst, plain_course, max_extractions=3)
+    last = scan(Path(tmp), burst, plain_course, max_extractions=3)
+    check("the next runs finish it, reading each post once", len(asked) == 7 and last["waiting"] == 0)
+
+print("\nfetch_new_posts: posts older than the first page aren't missed")
+
+
+class Channel:
+    def __init__(self, newest: int, broken_at: int = 0):
+        self.newest, self.broken_at, self.calls = newest, broken_at, 0
+
+    def __call__(self, channel, limit, before=None):
+        self.calls += 1
+        if self.calls == self.broken_at:
+            raise RunError("Telegram is down")
+        end = (before or self.newest + 1) - 1
+        return [{"message_id": n} for n in range(max(1, end - limit + 1), end + 1)]
+
+
+def ids(feed: Channel, seen: list[int], pages: int = 3) -> list[int]:
+    return [post["message_id"] for post in fetch_new_posts("@SALTRAI", 20, {"SALTRAI": seen} if seen else {}, pages, fetch=feed)]
+
+
+feed = Channel(500)
+check("it always looks 3 pages back, so an old gap is found", ids(feed, list(range(1, 501))) == list(range(441, 501)) and feed.calls == 3)
+feed = Channel(500)
+check("after a long break it goes back to the last handled post", ids(feed, [390]) == list(range(381, 501)))
+feed = Channel(5000)
+check("but not forever", len(ids(feed, [1])) == 20 * MAX_PAGES and feed.calls == MAX_PAGES)
+feed = Channel(500)
+check("a new channel starts with one page", len(ids(feed, [])) == 20 and feed.calls == 1)
+check("the start of a channel is fine", ids(Channel(25), [25]) == list(range(1, 26)))
+check("an older page that fails doesn't lose the newest posts", ids(Channel(500, broken_at=2), [500]) == list(range(481, 501)))
 
 
 print("\nrun: repeated 429 exhaustion trips rate-limit circuit breaker while preserving earlier progress")

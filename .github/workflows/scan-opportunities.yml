@@ -6,6 +6,12 @@ on:
     # scheduler minute. GitHub Actions cron uses UTC.
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      look_back_pages:
+        description: "How far back to look for missed posts (20 posts per page and channel)"
+        type: choice
+        options: ["3", "5", "10"]
+        default: "3"
 
 permissions:
   contents: write
@@ -13,10 +19,11 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       CHANNELS: "SALTRAI nobthacv1 cooptraning_inksa"
       POST_LIMIT: "20"
+      LOOK_BACK_PAGES: ${{ inputs.look_back_pages || '3' }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -114,4 +121,6 @@ jobs:
         run: |
           echo "${{ steps.scan.outputs.extraction_failures }} post(s) could not be extracted after retries." >&2
           echo "They were deliberately left unseen and will be retried next hour." >&2
+          # Shows the reason on the run's page, without opening the log.
+          sed 's/%/%25/g; s/^/::error title=Post not read::/' "$RUNNER_TEMP/extraction-failure-reasons.txt"
           exit 1

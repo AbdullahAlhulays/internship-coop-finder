@@ -108,6 +108,12 @@ with patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}):
                 and "SECRET_POST_LEAK" not in str(exc),
             )
 
+    good = SimpleNamespace(status_code=200, ok=True, json=lambda: {"choices": [{"message": {"content": "{}"}}]})
+    with patch.object(extract_module.requests, "post", return_value=good) as post:
+        extract_module.call_model("test")
+        extract_module.call_model("test", json_mode=False)
+        check("JSON mode is on, unless it is turned off", ["response_format" in call.kwargs["json"] for call in post.call_args_list] == [True, False])
+
     other_400 = SimpleNamespace(
         status_code=400,
         ok=False,

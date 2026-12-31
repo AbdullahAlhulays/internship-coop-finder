@@ -40,3 +40,16 @@ Implemented fixes:
 - `agent/extract.py`: classify HTTP 400 `json_validate_failed` as a retryable per-post error with sanitized messaging; guard against empty/malformed 200 payloads; parse `Retry-After` text fallback from 429 JSON error bodies; set `max_completion_tokens=4096` and `reasoning_effort="low"` for `openai/gpt-oss-*` models; remove `evidence.description` from `SYSTEM_PROMPT` to stop doubling output tokens on long Arabic posts.
 - `agent/run.py` & `.github/workflows/scan-opportunities.yml`: add a consecutive 429 exhaustion circuit breaker (`rate_limited`) so sustained rate limits pause remaining channels while still committing and delivering cards extracted earlier in the run.
 - `agent/test_extract.py` & `agent/test_run.py`: added offline test coverage; all 12 Python test suites pass.
+
+## Remediation — January 1, 2027
+
+Every scheduled run since December 28, 22:35 UTC was marked failed. Two separate problems were found.
+
+**One post failed on every run.** For `nobthacv1:2412` the model closes a quote it never opened, so Groq answers HTTP 400 `json_validate_failed`. At temperature 0 every retry repeats the mistake. The post was read correctly in a test without `response_format`. `agent/run.py` now turns JSON mode off after this error, and `validate()` still checks the answer.
+
+**Bursts of posts were never read.** The scanner read only the newest 20 posts of a channel, and GitHub starts the hourly schedule only 3 to 5 times a day. On December 29, 18 posts in `SALTRAI` (6254 to 6271) were pushed off the page between two runs. These runs would have been green without the first problem. An older gap is `cooptraning_inksa` 4627 to 4679, December 2 to 6.
+
+- Each run now reads at least 3 pages per channel and continues, up to 10, while a page has no handled post.
+- At most 10 posts per channel are sent to Groq in one run, oldest first. The rest wait for the next run and are counted as `waiting`.
+- A manual run can look back 5 or 10 pages to pick up older gaps.
+- The reason for each failure is shown on the run's page, so an invalid key can be told apart from a post that can't be read.

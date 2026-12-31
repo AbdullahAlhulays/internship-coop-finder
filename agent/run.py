@@ -41,10 +41,20 @@ use_utf8_stdout()
 FETCH_TIMEOUT = 60
 MAX_PROVIDER_RETRY_DELAY_SECONDS = 60
 MAX_CONSECUTIVE_RATE_LIMIT_FAILURES = 2
+# GitHub skips many of the hourly runs, and a channel can publish dozens of
+# posts at once, so one page of posts isn't enough.
+LOOK_BACK_PAGES = 3
+MAX_PAGES = 10
+# About 30 seconds each at Groq's free limit. The rest wait for the next run.
+MAX_EXTRACTIONS = 10
 
 
 class RunError(RuntimeError):
     ...
+
+
+def first_line(exc: Exception) -> str:
+    return (str(exc).strip() or type(exc).__name__).splitlines()[0]
 
 
 def is_rate_limit_error(exc: Exception) -> bool:
@@ -97,7 +107,28 @@ def as_plain_text(message: str) -> str:
     return html_module.unescape(text)
 
 
-def fetch_posts(channel: str, limit: int) -> list[dict]:
+def fetch_new_posts(channel: str, limit: int, seen: dict, pages: int = LOOK_BACK_PAGES, fetch=None) -> list[dict]:
+    """The newest posts, oldest first. Reads `pages` pages, and goes on while
+    a page has no post an earlier run handled: older ones may be missing too."""
+    fetch = fetch or fetch_posts
+    posts = page = fetch(channel, limit)
+    if not seen.get(channel.lstrip("@")):
+        return posts  # a new channel: don't bring up its whole history
+    for number in range(2, MAX_PAGES + 1):
+        if number > pages and any(is_seen(channel, post["message_id"], seen) for post in page):
+            break
+        try:
+            page = fetch(channel, limit, before=posts[0]["message_id"])
+        except (RunError, subprocess.TimeoutExpired) as exc:
+            print(f"  [warning] older posts could not be read: {exc}")
+            break
+        if not page:
+            break
+        posts = page + posts
+    return posts
+
+
+def fetch_posts(channel: str, limit: int, before: int | None = None) -> list[dict]:
     script = Path(__file__).with_name("fetch_posts.py")
     if not script.exists():
         raise RunError(
@@ -105,7 +136,8 @@ def fetch_posts(channel: str, limit: int) -> list[dict]:
         )
     child_env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     result = subprocess.run(
-        [sys.executable, "-X", "utf8", str(script), channel, "--limit", str(limit), "--json"],
+        [sys.executable, "-X", "utf8", str(script), channel, "--limit", str(limit), "--json",
+         *(["--before", str(before)] if before else [])],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -136,6 +168,7 @@ def run(
     defer_send: bool = False,
     extraction_attempts: int = 3,
     max_consecutive_rate_limit_failures: int = MAX_CONSECUTIVE_RATE_LIMIT_FAILURES,
+    max_extractions: int = MAX_EXTRACTIONS,
 ) -> dict:
     existing = read_companies(companies_path)
     ledger = load_ledger(ledger_path)
@@ -150,7 +183,8 @@ def run(
     summary = {"read": len(posts), "skipped_seen": 0, "skipped_no_link": 0, "not_opportunity": 0,
                "unpublishable": 0, "duplicate": 0, "failed": 0,
                "queued": 0, "sent": 0, "candidate_ids": [], "provider_blocked": False,
-               "rate_limited": False}
+               "rate_limited": False, "failures": [], "waiting": 0}
+    extractions = 0
     processed_ids: list[int] = []
     consecutive_rate_limit_failures = 0
 
@@ -183,25 +217,45 @@ def run(
             processed_ids.append(message_id)
             continue
 
+        if extractions == max_extractions:
+            # Stop here instead of skipping it: posts are read oldest first,
+            # so the next run finds everything from this one on.
+            summary["waiting"] = sum(
+                has_usable_external_link(p) and not is_seen(channel, p.get("message_id"), seen)
+                and make_candidate_id(channel, p.get("message_id")) not in pending
+                for p in posts[posts.index(post):]
+            )
+            print(f"  [waiting] {summary['waiting']} more post(s) are left for the next run")
+            break
+        extractions += 1
+
         extracted = None
         extraction_errors: list[Exception] = []
-        for extraction_attempt in range(1, extraction_attempts + 1):
+        kwargs = {"model_fn": model_fn} if model_fn else {}
+        extraction_attempt, attempts_allowed = 0, extraction_attempts
+        while extraction_attempt < attempts_allowed:
+            extraction_attempt += 1
             try:
-                kwargs = {"model_fn": model_fn} if model_fn else {}
                 extracted = extract_opportunity(
                     post.get("text", ""), post.get("posted_at"), post.get("links"), **kwargs
                 )
                 break
             except (ModelError, ValidationError) as exc:
                 extraction_errors.append(exc)
+                if isinstance(exc, ModelError) and exc.error_code == "json_validate_failed" and "json_mode" not in kwargs:
+                    # The same request fails the same way every time. The
+                    # two extra attempts leave room for its rate limit.
+                    kwargs["json_mode"] = False
+                    attempts_allowed += 2
                 if isinstance(exc, ModelError) and not exc.retryable:
                     print(f"  [blocked] {candidate_id}: {exc}; stopping this scan until the provider is fixed")
                     summary["failed"] += 1
+                    summary["failures"].append(f"{candidate_id}: {first_line(exc)}")
                     summary["provider_blocked"] = True
                     break
-                if extraction_attempt == extraction_attempts:
+                if extraction_attempt == attempts_allowed:
                     outcome = "invalid" if isinstance(exc, UnpublishableError) else "failed"
-                    print(f"  [{outcome}]  {candidate_id} after {extraction_attempts} attempt(s): {exc}")
+                    print(f"  [{outcome}]  {candidate_id} after {extraction_attempt} attempt(s): {exc}")
                     break
                 print(f"  [retry]   {candidate_id}: extraction attempt {extraction_attempt} failed: {exc}")
                 # Tests inject a deterministic model and should remain
@@ -224,6 +278,7 @@ def run(
                 continue
 
             summary["failed"] += 1
+            summary["failures"].append(f"{candidate_id}: {first_line(extraction_errors[-1])}")
             if extraction_errors and all(is_rate_limit_error(exc) for exc in extraction_errors):
                 consecutive_rate_limit_failures += 1
                 if consecutive_rate_limit_failures >= max_consecutive_rate_limit_failures:
@@ -303,7 +358,8 @@ def run(
 def main() -> int:
     parser = argparse.ArgumentParser(description="One end-to-end run of the opportunity agent.")
     parser.add_argument("--channel", help="channel username, e.g. SALTRAI")
-    parser.add_argument("--limit", type=int, default=10, help="how many recent posts to read")
+    parser.add_argument("--limit", type=int, default=10, help="how many posts to read per page (Telegram shows 20)")
+    parser.add_argument("--pages", type=int, default=LOOK_BACK_PAGES, help="how many pages to look back at least")
     parser.add_argument("--posts-file", help="a posts.json from fetch_posts.py, instead of fetching live")
     parser.add_argument("--companies", default="src/data/companies.js", help="path to the site's companies.js")
     parser.add_argument("--dry-run", action="store_true", help="print what would be sent; send and save nothing")
@@ -326,7 +382,7 @@ def main() -> int:
             channel = args.channel or (posts[0].get("channel", "unknown") if posts else "unknown")
         else:
             channel = args.channel
-            posts = fetch_posts(channel, args.limit)
+            posts = fetch_new_posts(channel, args.limit, load_seen(SEEN_PATH), args.pages)
 
         print(f"{len(posts)} posts from {channel}" + ("  (DRY RUN -- nothing will be sent or saved)" if args.dry_run else ""))
         summary = run(
@@ -356,6 +412,7 @@ def main() -> int:
         f" | unpublishable {summary['unpublishable']}"
         f" | duplicates {summary['duplicate']}"
         f" | failed {summary['failed']}"
+        f" | waiting {summary['waiting']}"
         f" | queued {summary['queued']}"
         f" | {'would send' if args.dry_run else 'sent'} {summary['sent']}"
     )
