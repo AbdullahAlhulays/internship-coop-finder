@@ -27,6 +27,7 @@ import re
 import socket
 import time
 from dataclasses import dataclass, field
+from functools import partial
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -48,7 +49,8 @@ from link_probe import (
 FIELDS: dict[str, dict[str, str]] = json.loads(
     (Path(__file__).resolve().parent.parent / "src/data/fields.json").read_text(encoding="utf-8")
 )
-INTERNSHIP, TAMHEER = "internship_coop", "tamheer"
+INTERNSHIP, TAMHEER, BOTH = "internship_coop", "tamheer", "both"
+PROGRAM_NAMES = {INTERNSHIP: "Internship / CO-OP", TAMHEER: "Tamheer", BOTH: "Both (Internship / CO-OP and Tamheer)"}
 
 # A different model from the scanner's: Groq counts its free limits per
 # model, so sorting never uses up what reading new posts needs.
@@ -77,7 +79,8 @@ role or department of the training. Use only these values:
   engineering   every engineering major except software engineering
   finance       accounting, finance, economics, banking, insurance, risk, audit, tax
   business      business administration, management, projects, strategy, operations,
-                public administration, office administration, secretarial
+                public administration, government relations, consulting,
+                product management, office administration, secretarial
   hr            human resources, recruitment, training and development
   marketing     marketing, media, communications, public relations, journalism, content
   sales         sales, customer service, customer care, business development
@@ -89,12 +92,16 @@ role or department of the training. Use only these values:
   science_other any stated major that fits none of the above: mathematics, statistics,
                 chemistry, physics, biology, languages, translation, tourism,
                 education, psychology, environment and so on
+If the ad names majors, list every field they belong to. If it names no major but
+the role or its duties are clear, pick the one or two fields that role belongs to
+("Government Relations Intern" is business, "build and maintain the intranet" is
+tech). A bare "Trainee", "CO-OP program" or "graduate intern" is not a clear role.
 quote: the exact words in the ad that show it, copied letter for letter, at most
 12 words. One entry per field, with its best quote.
 
 all_majors: the exact words saying that every major may apply ("all majors",
-"any discipline", "جميع التخصصات"), otherwise null. Not for "related majors",
-and not for "all universities" or "all students". If the ad lists majors and
+"any discipline", "various majors", "جميع التخصصات", "مختلف التخصصات"), otherwise
+null. Not for "most majors", "related majors" or "various related majors", and not for "all universities" or "all students". If the ad lists majors and
 also accepts all others, give both.
 
 roles: the job or training titles the ad names, copied letter for letter in the
@@ -102,7 +109,7 @@ ad's own language. Never translate, shorten or invent one. A list of majors is
 not a list of roles. "Trainee", "Intern", "CO-OP" or "متدرب" alone is not a role.
 
 Never guess. Do not use what you know about the employer, or what the ad says the
-employer does ("a leading law firm", "a technology company"). Ignore website
+employer or its sector does ("a leading law firm", "experience in fintech"). Ignore website
 menus, other jobs, dates, documents and cities. If the ad names no major and no
 role, return empty lists and null: that is a normal answer.
 
@@ -174,12 +181,22 @@ def is_role(words: str) -> bool:
     return any(word not in _NOT_A_ROLE and not word.isdigit() for word in plain(words).split())
 
 
+_NO_TAMHEER = re.compile(
+    r"(?:\bnot?\b|\bexcept|\bexclud\w*|ليس|لا يشمل|لا تشمل|غير|عدا|باستثناء)[^.\n،,]{0,25}?(?:تمهير|\btamheer\b)", re.IGNORECASE)
+
+
 def program_of(text: str) -> str:
-    """Tamheer only when the ad says so. An ad that also offers student
-    training (CO-OP or summer) stays with the internships."""
-    if _TAMHEER.search(text) and not _STUDENT_TRAINING.search(text):
-        return TAMHEER
-    return INTERNSHIP
+    """Tamheer only when the ad says so, and both when it also offers student
+    training (CO-OP or summer)."""
+    if not _TAMHEER.search(_NO_TAMHEER.sub(" ", text)):
+        return INTERNSHIP
+    return BOTH if _STUDENT_TRAINING.search(text) else TAMHEER
+
+
+def program_of_page(page: str) -> str:
+    """The same for an application page: only when its heading names Tamheer,
+    not when it is somewhere in a list of other jobs."""
+    return program_of(page) if _TAMHEER.search("\n".join(page.split("\n")[:3])) else INTERNSHIP
 
 
 # --------------------------------------------------------------- Groq
@@ -253,10 +270,14 @@ def _is_evidence(text: str, quote: object) -> bool:
     return says(text, quote) and plain(quote.replace("[employer]", " ")) != ""
 
 
+def ask_groq(prompt: str, json_mode: bool = True) -> str:
+    return call_model(prompt, system_prompt=SYSTEM_PROMPT, model=SORT_MODEL, max_tokens=MAX_ANSWER, json_mode=json_mode)
+
+
 def ask(texts: list[str], model_fn=None) -> list[Sorting]:
     """Sort several ads with one call. The texts must already have their
     employer's name hidden. Raises when the answer can't be used."""
-    model_fn = model_fn or (lambda prompt: call_model(prompt, system_prompt=SYSTEM_PROMPT, model=SORT_MODEL, max_tokens=MAX_ANSWER))
+    model_fn = model_fn or ask_groq
     texts = [text[:MAX_TEXT] for text in texts]
     prompt = json.dumps([{"id": n, "text": text} for n, text in enumerate(texts, 1)], ensure_ascii=False)
     try:
@@ -397,6 +418,7 @@ def read_page(link: str, fetch=fetch_page, is_public=_is_public, on_failure=None
 
 def _ask_patiently(text: str, model_fn, sleep) -> Sorting:
     """One retry: after a short rate limit, or after an unusable answer."""
+    model_fn = model_fn or ask_groq
     try:
         return ask([text], model_fn)[0]
     except ModelError as exc:
@@ -404,6 +426,8 @@ def _ask_patiently(text: str, model_fn, sleep) -> Sorting:
         if not exc.retryable or wait > MAX_WAIT:
             raise
         sleep(wait)
+        if exc.error_code == "json_validate_failed":
+            model_fn = partial(model_fn, json_mode=False)  # else it fails the same way again
         return ask([text], model_fn)[0]
 
 
@@ -424,9 +448,8 @@ def sort_ad(text: str, name: str | None, link: str, model_fn=None, read_page_fn=
             result.fields, result.all_majors, result.reasons = found.fields, found.all_majors, found.reasons
             result.roles = result.roles or found.roles
             result.source = "page"
-            if not plain(ad) and _TAMHEER.search("\n".join(page.split("\n")[:3])):
-                # In its heading, not just somewhere in a list of other jobs.
-                result.program = program_of(page)
+            if not plain(ad):
+                result.program = program_of_page(page)
     except Exception as exc:  # never lose a post because it couldn't be sorted
         print(f"  [sort]    not sorted, the owner can set it on the card: {exc}")
     return result

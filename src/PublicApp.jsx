@@ -13,7 +13,7 @@ import Header from "./components/Header.jsx";
 import { loadInformationPage, loadCompanyPage } from "./services/routeModules.js";
 import SearchBar from "./components/SearchBar.jsx";
 import FilterButtons from "./components/FilterButtons.jsx";
-import FieldFilter from "./components/FieldFilter.jsx";
+import FieldFilter, { FieldTags } from "./components/FieldFilter.jsx";
 import CitySelect from "./components/CitySelect.jsx";
 import DeadlineSortToggle from "./components/DeadlineSortToggle.jsx";
 import LetterRequirementToggle from "./components/LetterRequirementToggle.jsx";
@@ -30,7 +30,17 @@ import {
 } from "./services/companiesApi.js";
 import { getCompanyCities } from "./utils/cities.js";
 import TamheerNote from "./components/TamheerNote.jsx";
-import { FIELD_KEYS, getFieldGroup, getTamheerPath, isTamheer, isTamheerPath } from "./utils/fields.js";
+import {
+  getFieldGroup,
+  getFieldOptions,
+  getSavedFields,
+  getTamheerPath,
+  isOnMainList,
+  isTamheer,
+  isTamheerPath,
+  NOT_SPECIFIED,
+  saveFields,
+} from "./utils/fields.js";
 import { isFeaturedClosedCompany } from "./utils/closedCompanies.js";
 import {
   getCanonicalUrl,
@@ -65,6 +75,7 @@ import {
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const MIN_REFRESH_GAP_MS = 60 * 1000;
 const FEW_TAMHEER = 5;
+const NO_FIELDS = new Set();
 const APPLIED_STORAGE_KEY = "internship-coop-applied";
 const InformationPage = lazy(loadInformationPage);
 const CompanyPage = lazy(loadCompanyPage);
@@ -139,7 +150,8 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
   const languageHref = getLanguageSwitchPath(pathname);
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("open");
-  const [activeFields, setActiveFields] = useState(() => new Set());
+  const [chosenFields, setChosenFields] = useState(getSavedFields);
+  const fieldButtonRef = useRef(null);
   const [activeCity, setActiveCity] = useState("all");
   const [sortByDeadline, setSortByDeadline] = useState(false);
   const [showNoLetterOnly, setShowNoLetterOnly] = useState(false);
@@ -294,12 +306,26 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
   }, [companyEntries, statusTime]);
 
   const showsTamheer = isTamheerPath(pathname);
+  const [cameFromTamheer, setCameFromTamheer] = useState(false);
+  useEffect(() => {
+    if (!isCompanyPath(pathname)) setCameFromTamheer(isTamheerPath(pathname));
+  }, [pathname]);
   const visibleCompanyRecords = useMemo(
     () => companyRecords.filter(({ company, statusKey }) =>
-      isTamheer(company) === showsTamheer &&
+      (showsTamheer ? isTamheer(company) : isOnMainList(company)) &&
       (statusKey !== "closed" || isFeaturedClosedCompany(company))),
     [companyRecords, showsTamheer],
   );
+
+  const openCompanies = useMemo(
+    () => visibleCompanyRecords.filter(({ statusKey }) => statusKey !== "closed").map(({ company }) => company),
+    [visibleCompanyRecords],
+  );
+  // With so few Tamheer listings there is nothing to filter, so a choice
+  // made on the main page must not hide any of them either.
+  const showsFieldFilter = !showsTamheer || openCompanies.length >= FEW_TAMHEER;
+  const activeFields = showsFieldFilter ? chosenFields : NO_FIELDS;
+  useEffect(() => saveFields(chosenFields), [chosenFields]);
 
   const companySlug = getCompanySlugFromPathname(pathname);
   const activeCompanyRecord = useMemo(
@@ -454,9 +480,14 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
     return groups;
   }, [cityRecords, activeFields, sortByDeadline]);
 
-  const fieldCounts = useMemo(() => Object.fromEntries(
-    FIELD_KEYS.map((key) => [key, cityRecords.filter(({ company }) => company.fields?.includes(key)).length]),
-  ), [cityRecords]);
+  const shownGroups = Object.keys(recordGroups).filter((group) => recordGroups[group].length);
+
+  const fieldOptions = useMemo(
+    () => getFieldOptions(cityRecords.map(({ company }) => company), openCompanies),
+    [cityRecords, openCompanies],
+  );
+  // The listings in the ticked fields themselves, as their counts say.
+  const fieldMatchCount = recordGroups.exact.length + (activeFields.has(NOT_SPECIFIED) ? recordGroups.none.length : 0);
 
   const opportunityCounts = useMemo(() => {
     return visibleCompanyRecords.reduce(
@@ -538,6 +569,7 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
           messages={messages}
           homeHref={homeHref}
           languageHref={languageHref}
+          fromTamheer={cameFromTamheer}
         />
         <Analytics beforeSend={excludeResumeAnalytics} />
       </>
@@ -603,6 +635,17 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
             onSearchChange={setSearchTerm}
             messages={messages}
           />
+          {showsFieldFilter && (
+            <FieldFilter
+              options={fieldOptions}
+              selected={activeFields}
+              matchCount={fieldMatchCount}
+              onChange={setChosenFields}
+              locale={locale}
+              messages={messages}
+              buttonRef={fieldButtonRef}
+            />
+          )}
           <button
             type="button"
             className="mobile-filter-toggle"
@@ -647,12 +690,12 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
           </div>
         </section>
 
-        <FieldFilter
+        <FieldTags
           selected={activeFields}
-          counts={fieldCounts}
-          onChange={setActiveFields}
+          onChange={setChosenFields}
           locale={locale}
           messages={messages}
+          buttonRef={fieldButtonRef}
         />
 
         {dataError && (
@@ -662,10 +705,7 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
           </p>
         )}
 
-        {!nothingOpen && (activeFields.size && cityRecords.length
-          ? Object.keys(recordGroups).filter((group) => recordGroups[group].length)
-          : ["exact"]
-        ).map((group) => (
+        {!nothingOpen && (shownGroups.length ? shownGroups : ["exact"]).map((group) => (
           <Fragment key={group}>
             {activeFields.size > 0 && recordGroups[group].length > 0 && (
               <h2 className="field-group-heading">

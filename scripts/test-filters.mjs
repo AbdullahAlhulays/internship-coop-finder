@@ -12,6 +12,7 @@ import { chromium } from "@playwright/test";
 import { build, preview } from "vite";
 import { companies } from "../src/data/companies.js";
 import { getCompanyPageEntries, hasPublishableCompanyContent } from "../src/utils/companyRoutes.js";
+import { isFeaturedClosedCompany } from "../src/utils/closedCompanies.js";
 import { getCompanyStatus } from "../src/utils/status.js";
 
 const DB = "https://listings.test";
@@ -21,7 +22,10 @@ const root = realpathSync.native(process.cwd());
 // Real listings with known fields, so the test doesn't depend on today's data.
 const entries = getCompanyPageEntries(companies);
 const open = entries.filter(({ company }) => getCompanyStatus(company, new Date()).key === "open" && hasPublishableCompanyContent(company));
-const [tech, both, finance, every, hr, tamheer] = open;
+const [tech, both, finance, every, hr, tamheer, mixed, ...others] = open;
+const moreTamheer = others.slice(1, 5); // enough for the Field button on /tamheer
+// A closed listing in a field that no open listing has.
+const closed = entries.find(({ company }) => company.isClosed && isFeaturedClosedCompany(company));
 const sorting = new Map([
   [tech, { fields: ["tech"], roles: ["Data Analyst"] }],
   [both, { fields: ["tech", "finance"], allMajors: true }],
@@ -29,6 +33,9 @@ const sorting = new Map([
   [every, { allMajors: true }],
   [hr, { fields: ["hr"] }],
   [tamheer, { fields: ["tech"], program: "tamheer" }],
+  [mixed, { fields: ["law"], program: "both" }],
+  ...moreTamheer.map((entry) => [entry, { fields: ["sales"], program: "tamheer" }]),
+  [closed, { fields: ["health", "tech"] }],
 ].map(([{ company }, value]) => [company.applicationLink, value]));
 const strip = ({ program, fields, roles, allMajors, ...company }) => company;
 const sorted = companies.map((company) => ({ ...strip(company), ...sorting.get(company.applicationLink) }));
@@ -84,8 +91,19 @@ async function visit(source, path, options = {}, listings = sorted) {
   return { page, errors, close: () => context.close() };
 }
 const shot = (page, name) => process.env.SHOTS && page.screenshot({ path: join(process.env.SHOTS, `${name}.png`) });
-const chip = (page, name) => page.locator(".field-chips .filter").filter({ hasText: name });
-const count = async (page, name) => Number(await chip(page, name).locator(".filter-count").innerText());
+const button = (page) => page.locator(".field-button");
+const option = (page, key) => page.locator(`.field-option input[value="${key}"]`);
+const tags = (page) => page.locator(".field-tag");
+/** [[field, count], ...] as listed, top to bottom. */
+const options = (page) => page.locator(".field-option").evaluateAll((all) => all.map((item) =>
+  [item.querySelector("input").value, Number(item.querySelector(".filter-count").textContent)]));
+const isOpen = (page) => page.locator("#field-panel").evaluate((panel) => panel.open);
+async function choose(page, ...keys) {
+  await button(page).click();
+  for (const key of keys) await option(page, key).check();
+  await page.locator(".field-done").click();
+  assert.equal(await isOpen(page), false);
+}
 /** [[heading, number of cards], ...] as shown on the page. */
 const groups = (page) => page.locator("main").evaluate((main) => [...main.querySelectorAll(".field-group-heading")]
   .map((heading) => [heading.firstChild.textContent, heading.nextElementSibling.querySelectorAll(".company-card").length]));
@@ -93,28 +111,52 @@ const names = (page) => page.locator(".company-card h2").evaluateAll((all) => al
 const links = (page) => page.locator(".company-card a.card-details-link").evaluateAll((all) => all.map((item) => item.getAttribute("href")));
 
 for (const source of ["Supabase", "backup"]) {
-  test(`${source}: chips, counts and the order of the groups`, async () => {
+  test(`${source}: the Field list, its counts and the order of the groups`, async () => {
     const { page, errors, close } = await visit(source, "/");
     const total = await page.locator(".company-card").count();
-    assert.deepEqual([await count(page, "Technology"), await count(page, "Finance"), await count(page, "Human")], [2, 2, 1]);
-    assert.equal(await page.locator(".field-chips .filter").count(), 3, "fields nobody asks for are not offered");
+    assert.equal(await button(page).innerText(), "Field");
+    await button(page).click();
+    const listed = await options(page);
+    assert.deepEqual(listed.slice(0, 2), [["tech", 2], ["finance", 2]]);
+    assert.deepEqual(listed.slice(2).map(([, n]) => n), [1, 1, total - 6], "highest first");
+    assert.equal(listed.at(-1)[0], "none", "Not specified is last");
+    assert.ok(!listed.some(([key]) => key === "health"), "a field without open listings is never offered");
     assert.equal(await page.locator(".field-group-heading").count(), 0);
 
-    await chip(page, "Technology").click();
-    assert.deepEqual(await groups(page), [["Matches your fields", 2], ["Open to all majors", 1], ["Field not specified", total - 5]]);
+    await option(page, "tech").check();
+    assert.ok(await isOpen(page), "the list stays open");
+    assert.deepEqual(await groups(page), [["Matches your fields", 2], ["Open to all majors", 1], ["Field not specified", total - 6]]);
     const shown = await names(page);
     assert.deepEqual(new Set(shown.slice(0, 2)), new Set([tech.company.name, both.company.name]));
     assert.equal(shown[2], every.company.name);
     assert.ok(!(await links(page)).includes(`/companies/${hr.slug}`), "an ad for other majors only is hidden");
 
     await shot(page, `${source}-desktop`);
-    await chip(page, "Human").click();
+    await page.locator(".field-panel .field-clear").click();
+    assert.equal(await page.locator(".company-card").count(), total);
+    await page.keyboard.press("Escape");
+    await page.locator(".controls .filter-group .filter").nth(1).click();
+    await page.waitForFunction((n) => document.querySelectorAll(".company-card").length !== n, total);
+    await button(page).click();
+    assert.deepEqual((await options(page)).filter(([key]) => key !== "none"), [["tech", 1]], "counts follow the view");
+    await page.keyboard.press("Escape");
+    await page.locator(".controls .filter-group .filter").nth(0).click();
+    await choose(page, "tech", "hr");
     assert.equal((await groups(page))[0][1], 3, "several fields can be chosen");
-    assert.equal(await chip(page, "Human").getAttribute("aria-pressed"), "true");
+    assert.equal(await button(page).innerText(), "Field (2)");
+    assert.deepEqual(await tags(page).allInnerTexts(), ["Technology", "Human resources"]);
     await page.locator(".search-bar input").fill("no such company");
     await page.locator(".empty-state").waitFor();
     await page.locator(".search-bar input").fill("");
-    await page.getByRole("button", { name: "Clear" }).click();
+    await page.getByRole("button", { name: "Remove Technology" }).click();
+    assert.equal((await groups(page))[0][1], 1);
+    assert.equal(await button(page).evaluate((item) => item === document.activeElement), true);
+    await page.locator(".field-tags .field-clear").click();
+    assert.equal(await tags(page).count(), 0);
+
+    await choose(page, "none");
+    assert.deepEqual(await groups(page), [["Field not specified", total - 6]], "only the ads without a field");
+    await page.locator(".field-tags .field-clear").click();
     assert.equal(await page.locator(".company-card").count(), total);
     assert.deepEqual(errors, []);
     await close();
@@ -126,35 +168,119 @@ for (const source of ["Supabase", "backup"]) {
     assert.ok(!(await links(page)).includes(path), "not on the main page");
     await page.getByRole("link", { name: "Tamheer", exact: true }).click();
     await page.waitForURL("**/tamheer");
-    await page.waitForFunction(() => document.querySelectorAll(".company-card").length === 1);
-    assert.deepEqual(await links(page), [path]);
-    assert.equal(await count(page, "Technology"), 1);
+    await page.waitForFunction(() => document.querySelectorAll(".company-card").length === 6);
+    assert.deepEqual(new Set(await links(page)), new Set([tamheer, mixed, ...moreTamheer].map(({ slug }) => `/companies/${slug}`)));
+    await button(page).click();
+    assert.deepEqual(await options(page), [["sales", 4], ["tech", 1], ["law", 1]]);
+    await page.keyboard.press("Escape");
     assert.match(await page.title(), /^Tamheer/);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://internship-coop-finder.vercel.app/tamheer");
     assert.equal(await page.locator(".primary-nav a.active").innerText(), "Tamheer");
 
-    await page.locator(".company-card a.card-details-link").click();
+    await page.locator(`.company-card a.card-details-link[href="${path}"]`).click();
     await page.locator(".company-detail-card").waitFor();
     assert.equal(new URL(page.url()).pathname, path, "the company keeps its address");
     assert.match(await page.locator("h1").innerText(), /Tamheer/);
     assert.equal(await page.locator(".primary-nav a.active").innerText(), "Tamheer");
     await page.locator(".back-link").click();
     await page.waitForURL("**/tamheer");
-    await page.locator(".company-card").waitFor();
+    await page.locator(".company-card").first().waitFor();
     await page.locator(".language-switcher").first().click();
     await page.waitForURL("**/ar/tamheer");
-    await page.locator('html[lang="ar"] .company-card').waitFor();
-    assert.deepEqual(await links(page), [`/ar${path}`]);
-    await chip(page, "التقنية").click();
+    await page.locator('html[lang="ar"] .company-card').first().waitFor();
+    assert.ok((await links(page)).includes(`/ar${path}`));
+    await choose(page, "tech");
+    assert.equal(await button(page).innerText(), "المجال (١)");
     assert.deepEqual((await groups(page))[0], ["مطابقة لاختيارك", 1]);
     assert.deepEqual(errors, []);
     await close();
   });
 }
 
+test("a listing that offers both programs is on both lists, and leads back to the right one", async () => {
+  const path = `/companies/${mixed.slug}`;
+  for (const [list, active] of [["/tamheer", "Tamheer"], ["/", "CO-OP Training Opportunities"]]) {
+    const { page, errors, close } = await visit("Supabase", list);
+    await page.locator(`.company-card a.card-details-link[href="${path}"]`).click();
+    await page.locator(".company-detail-card").waitFor();
+    assert.equal(await page.locator(".primary-nav a.active").innerText(), active);
+    assert.doesNotMatch(await page.locator("h1").innerText(), /Tamheer/);
+    await page.locator(".back-link").click();
+    await page.locator(".company-card").first().waitFor();
+    assert.equal(new URL(page.url()).pathname, list);
+    assert.deepEqual(errors, []);
+    await close();
+  }
+});
+
+test("the Field list: closing it, the keyboard, screen readers, and coming back", async () => {
+  const { page, errors, close } = await visit("Supabase", "/");
+  const focused = () => page.evaluate(() => document.activeElement.value || document.activeElement.className);
+  await button(page).focus();
+  assert.equal(await button(page).getAttribute("aria-expanded"), "false");
+  await page.keyboard.press("Enter");
+  assert.equal(await button(page).getAttribute("aria-expanded"), "true");
+  assert.equal(await focused(), "tech", "focus starts on the first field");
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await focused(), "finance");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("End");
+  assert.equal(await focused(), "none");
+  assert.equal(await page.getByRole("dialog", { name: "Filter by field" }).count(), 1);
+  assert.equal(await page.getByRole("checkbox", { name: "Finance & accounting, 2 opportunities" }).isChecked(), true);
+  assert.equal(await page.locator(".field-status").innerText(), "2 opportunities");
+  await page.keyboard.press("Escape");
+  assert.equal(await isOpen(page), false);
+  assert.equal(await focused(), "field-button active", "focus goes back to the button");
+
+  await button(page).click();
+  assert.ok(await page.locator(".field-done").evaluate((item) => item.getBoundingClientRect().bottom <= innerHeight), "Done is in view");
+  await page.locator("main").click({ position: { x: 5, y: 5 } });
+  assert.equal(await isOpen(page), false, "a click outside closes it");
+  await button(page).click();
+  await page.locator(".search-bar input").click();
+  assert.equal(await isOpen(page), false);
+  assert.ok(await page.locator(".search-bar input").evaluate((item) => item === document.activeElement), "and doesn't take the focus back");
+  await button(page).click();
+  await page.locator(".field-done").focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await isOpen(page), false, "so does moving on with Tab");
+  assert.notEqual(await focused(), "field-button active");
+  await button(page).click();
+  await button(page).click();
+  assert.equal(await isOpen(page), false, "and the button itself");
+
+  await page.locator(`.company-card a.card-details-link[href="/companies/${finance.slug}"]`).click();
+  await page.locator(".company-detail-card").waitFor();
+  await page.locator(".back-link").click();
+  await page.locator(".company-card").first().waitFor();
+  assert.equal(await button(page).innerText(), "Field (1)", "the choice is still there");
+  await page.goto(`${base}/companies/${finance.slug}`);
+  await page.locator(".company-detail-card").waitFor();
+  await page.goto(`${base}/`);
+  await page.locator(".company-card").first().waitFor();
+  assert.equal(await button(page).innerText(), "Field (1)", "also after a full page load");
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test("Tamheer with fewer than 5 open listings has no Field button, and a choice from the main page hides nothing", async () => {
+  const few = sorted.filter((company) => company.applicationLink !== mixed.company.applicationLink && company.applicationLink !== moreTamheer[0].company.applicationLink);
+  const { page, errors, close } = await visit("Supabase", "/", {}, few);
+  await choose(page, "tech");
+  await page.getByRole("link", { name: "Tamheer", exact: true }).click();
+  await page.waitForURL("**/tamheer");
+  await page.waitForFunction(() => document.querySelectorAll(".company-card").length === 4);
+  assert.equal(await button(page).count(), 0);
+  assert.equal(await tags(page).count(), 0);
+  assert.equal(await page.locator(".field-group-heading").count(), 0);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
 test("Tamheer with few or no open listings shows a friendly note", async () => {
   const note = (page) => page.locator(".tamheer-note");
-  const { page, errors, close } = await visit("Supabase", "/tamheer");
+  const { page, errors, close } = await visit("Supabase", "/tamheer", {}, sorted.filter((company) => !["tamheer", "both"].includes(company.program) || company.applicationLink === tamheer.company.applicationLink));
   await page.locator(".company-card").waitFor();
   assert.match(await note(page).innerText(), /Only a few Tamheer opportunities/);
   await shot(page, "tamheer-few");
@@ -171,7 +297,7 @@ test("Tamheer with few or no open listings shows a friendly note", async () => {
   await close();
 
   for (const [path, title, home] of [["/tamheer", /No Tamheer opportunities are open/, "/"], ["/ar/tamheer", /لا توجد فرص تمهير/, "/ar"]]) {
-    const empty = await visit("Supabase", path, { viewport: { width: 360, height: 780 } }, sorted.filter((company) => company.program !== "tamheer"));
+    const empty = await visit("Supabase", path, { viewport: { width: 360, height: 780 } }, sorted.filter((company) => !["tamheer", "both"].includes(company.program)));
     await note(empty.page).waitFor();
     assert.match(await note(empty.page).innerText(), title);
     assert.equal(await empty.page.locator(".empty-state").count(), 1);
@@ -185,7 +311,7 @@ test("Tamheer with few or no open listings shows a friendly note", async () => {
 });
 
 test("a listing's page shows its field and roles", async () => {
-  for (const [entry, expected] of [[tech, ["Technology", "Data Analyst"]], [every, ["All majors"]], [open[6], ["Not specified"]]]) {
+  for (const [entry, expected] of [[tech, ["Technology", "Data Analyst"]], [every, ["All majors"]], [others[0], ["Not specified"]]]) {
     const { page, close } = await visit("Supabase", `/companies/${entry.slug}`);
     const facts = await page.locator(".company-facts").innerText();
     for (const text of expected) assert.ok(facts.includes(text), `${entry.slug}: ${text}`);
@@ -193,15 +319,34 @@ test("a listing's page shows its field and roles", async () => {
   }
 });
 
-test("phones: nothing sticks out sideways, and every chip can be reached", async () => {
+test("phones: the Field list is a panel from the bottom, and nothing sticks out sideways", async () => {
   for (const path of ["/", "/ar", "/tamheer", "/ar/tamheer", `/ar/companies/${tamheer.slug}`]) {
-    const { page, close } = await visit("Supabase", path, { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
-    if (await page.locator(".field-chips .filter").count()) {
-      await page.locator(".field-chips .filter").last().tap();
-      assert.equal(await page.locator(".field-chips .filter").last().getAttribute("aria-pressed"), "true", path);
+    const { page, errors, close } = await visit("Supabase", path, { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
+    const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    assert.ok(await fits(), path);
+    if (!path.includes("companies")) {
+      await button(page).tap();
+      await page.waitForTimeout(300);
+      const panel = await page.locator("#field-panel").evaluate((item) => ({ modal: item.matches(":modal"), ...item.getBoundingClientRect().toJSON() }));
+      assert.ok(panel.modal && panel.width === 360 && Math.abs(panel.bottom - 780) < 1, `${path}: ${JSON.stringify(panel)}`);
+      const heights = await page.locator(".field-option, .field-done").evaluateAll((all) => all.map((item) => item.offsetHeight));
+      assert.ok(Math.min(...heights) >= 48, "large tap areas");
+      await page.locator(".field-option").first().tap();
+      const n = Number((await options(page))[0][1]) || 0;
+      const label = await page.locator(".field-done").innerText();
+      if (!path.startsWith("/ar")) assert.equal(label, `Show ${n} ${n === 1 ? "opportunity" : "opportunities"}`);
+      else assert.equal(label, path === "/ar" ? "عرض فرصتين" : "عرض ٤ فرص");
+      assert.equal(await page.locator("#field-panel").evaluate((item) => getComputedStyle(item).direction), path.startsWith("/ar") ? "rtl" : "ltr");
       await shot(page, `phone${path.replaceAll("/", "-")}`);
+      await page.locator(".field-done").tap();
+      assert.equal(await isOpen(page), false);
+      assert.equal(await tags(page).count(), 1);
+      await button(page).tap();
+      await page.touchscreen.tap(180, 20);
+      assert.equal(await isOpen(page), false, "a tap above the panel closes it");
+      assert.ok(await fits(), path);
     }
+    assert.deepEqual(errors, []);
     await close();
   }
 });

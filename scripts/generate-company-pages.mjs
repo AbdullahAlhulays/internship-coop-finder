@@ -19,7 +19,7 @@ import {
   getRestoredArabicCompanyName,
   hasRestoredCompanyPage,
 } from "../src/utils/companyRoutes.js";
-import { getFieldSummary, getTamheerPath, isTamheer } from "../src/utils/fields.js";
+import { getFieldSummary, getTamheerPath, isOnMainList, isTamheer } from "../src/utils/fields.js";
 import {
   getSitePageEntries,
   getSitePagePath,
@@ -76,7 +76,7 @@ function renderListFallback(locale, tamheer) {
     ? { ...messages.tamheer, other: link(locale === "ar" ? "/ar" : "/", messages.companyPage.allOpportunities) }
     : { title: messages.seo.homeTitle, description: messages.seo.homeDescription, other: link(getTamheerPath(locale), messages.tamheer.back) };
   const links = publishedCompanies
-    .filter(({ company }) => isTamheer(company) === tamheer)
+    .filter(({ company }) => (tamheer ? isTamheer(company) : isOnMainList(company)))
     .map(({ company, slug }) =>
       `<li><a href="${escapeHtml(getCompanyPath(slug, locale))}">${escapeHtml(getEnglishCompanyName(company.name))}</a></li>`,
     )
@@ -160,7 +160,7 @@ function renderCompanyFallback(company, locale, slug) {
     locale === "ar" && hasRestoredCompanyPage(company)
       ? getRestoredArabicCompanyName(company)
       : getEnglishCompanyName(company.name);
-  return `<main><a href="${locale === "ar" ? "/ar" : "/"}">${escapeHtml(messages.companyPage.allOpportunities)}</a>${isTamheer(company) ? ` ${link(getTamheerPath(locale), messages.tamheer.back)}` : ""}<article><h1>${escapeHtml((isTamheer(company) ? messages.tamheer : messages.companyPage).heading(name))}</h1>${location}${closed}${deadline}${fields}${roles}${letter}${verified}${sections}${overviewHtml}${application}</article></main>`;
+  return `<main><a href="${locale === "ar" ? "/ar" : "/"}">${escapeHtml(messages.companyPage.allOpportunities)}</a>${isTamheer(company) ? ` ${link(getTamheerPath(locale), messages.tamheer.back)}` : ""}<article><h1>${escapeHtml((isOnMainList(company) ? messages.companyPage : messages.tamheer).heading(name))}</h1>${location}${closed}${deadline}${fields}${roles}${letter}${verified}${sections}${overviewHtml}${application}</article></main>`;
 }
 
 function renderDocument({

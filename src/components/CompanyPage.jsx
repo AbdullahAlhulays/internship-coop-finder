@@ -16,7 +16,7 @@ import {
 } from "../utils/locale.js";
 import { formatDeadline } from "../utils/status.js";
 import { getCompanyOverview } from "../data/companyOverviews.js";
-import { getFieldSummary, getTamheerPath, isTamheer } from "../utils/fields.js";
+import { getFieldSummary, getTamheerPath, isOnMainList, isTamheer } from "../utils/fields.js";
 
 const detailLabels = {
   en: {
@@ -103,6 +103,7 @@ export default function CompanyPage({
   messages,
   homeHref,
   languageHref,
+  fromTamheer,
 }) {
   const englishName = getEnglishCompanyName(company.name);
   const displayName = getCompanyDisplayName(company.name);
@@ -112,8 +113,10 @@ export default function CompanyPage({
         ? getRestoredArabicCompanyName(company)
         : displayName
       : englishName;
-  const tamheer = isTamheer(company);
-  const listHref = tamheer ? getTamheerPath(locale) : homeHref;
+  const onlyTamheer = !isOnMainList(company);
+  // A listing on both lists goes back to the one the visitor came from.
+  const toTamheer = onlyTamheer || (fromTamheer && isTamheer(company));
+  const listHref = toTamheer ? getTamheerPath(locale) : homeHref;
   const fields = getFieldSummary(company, locale, messages);
   const canApply = statusKey === "open";
   const isOpenSoon = statusKey === "open-soon";
@@ -146,7 +149,7 @@ export default function CompanyPage({
         messages={messages}
         homeHref={homeHref}
         languageHref={languageHref}
-        section={tamheer ? "tamheer" : undefined}
+        section={toTamheer ? "tamheer" : undefined}
       />
 
       <main className="company-detail-shell">
@@ -169,7 +172,7 @@ export default function CompanyPage({
           }}
         >
           <span aria-hidden="true">{locale === "ar" ? "\u2192" : "\u2190"}</span>
-          {tamheer ? messages.tamheer.back : messages.companyPage.allOpportunities}
+          {toTamheer ? messages.tamheer.back : messages.companyPage.allOpportunities}
         </a>
 
         <article className="company-detail-card">
@@ -179,7 +182,7 @@ export default function CompanyPage({
               <p className="company-detail-name" dir="auto">
                 {displayName}
               </p>
-              <h1 dir="auto">{(tamheer ? messages.tamheer : messages.companyPage).heading(headingName)}</h1>
+              <h1 dir="auto">{(onlyTamheer ? messages.tamheer : messages.companyPage).heading(headingName)}</h1>
               {company.location?.trim() && (
                 <p className="company-detail-location" dir="auto">
                   {getLocalizedLocation(company.location, locale)}

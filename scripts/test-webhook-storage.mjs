@@ -165,6 +165,9 @@ for (const storage of ["github", "supabase"]) {
     await tap("editset:program:tamheer:CH:1");
     assert.equal((await here())["CH:1"].extracted.program, "tamheer");
     assert.match(telegram.at(-1).text, /Program: Tamheer\n/);
+    await tap("editset:program:both:CH:1");
+    assert.equal((await here())["CH:1"].extracted.program, "both");
+    assert.match(telegram.at(-1).text, /Program: Both \(Internship \/ CO-OP and Tamheer\)\n/);
     await tap("editset:program:coop:CH:1");
     assert.equal((await here())["CH:1"].extracted.program, "internship_coop");
     await tap("editfield:roles:CH:1");
@@ -341,7 +344,7 @@ test("the bot, the site and the scanner show the same fields and the same card",
     contact: null, requires_letter: false, deadline: null, deadline_raw: null, location: "Riyadh", confidence: 1,
     program: "tamheer", fields: ["law", "supply_chain"], roles: ["محلل", "<Lead>"], all_majors: true,
   };
-  for (const card of [extracted, { ...extracted, program: "internship_coop", fields: [], roles: [], all_majors: false }]) {
+  for (const card of [extracted, { ...extracted, program: "both" }, { ...extracted, program: "internship_coop", fields: [], roles: [], all_majors: false }]) {
     const python = spawnSync("python", ["-X", "utf8", "-c",
       "import json,sys; sys.path.insert(0,'agent'); from extract import Extracted; from notify import format_card_message; print(format_card_message(Extracted(**json.load(sys.stdin))), end='')"],
     { input: JSON.stringify(card), encoding: "utf8" });

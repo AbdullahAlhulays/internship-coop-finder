@@ -423,10 +423,10 @@
     "open": true,
     "program": "internship_coop",
     "reasons": {
-      "finance": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
-      "tech": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
       "business": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
-      "law": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia"
+      "finance": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
+      "law": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
+      "tech": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia"
     },
     "roles": [],
     "source": "ad"
@@ -464,15 +464,19 @@
   "https://careers.bcg.com/global/en/locations/saudi-arabia/visiting-associate": {
     "all_majors": false,
     "described": true,
-    "fields": [],
+    "fields": [
+      "business"
+    ],
     "name": "BCG",
     "open": true,
     "program": "internship_coop",
-    "reasons": {},
+    "reasons": {
+      "business": "Visiting Associate program"
+    },
     "roles": [
       "Visiting Associate program"
     ],
-    "source": "page"
+    "source": "ad"
   },
   "https://careers.catrion.com/en/saudi-arabia/jobs/internship-program-1100093064/": {
     "all_majors": false,
@@ -730,9 +734,9 @@
       "business": "Business Administration (Human Resources, Procurement, Finance or a related discipline)",
       "engineering": "Engineering.",
       "finance": "Finance",
+      "hr": "Business Administration (Human Resources, Procurement, Finance or a related discipline)",
       "law": "Law.",
-      "tech": "Information Technology and Cybersecurity.",
-      "hr": "Business Administration (Human Resources, Procurement, Finance or a related discipline)"
+      "tech": "Information Technology and Cybersecurity."
     },
     "roles": [
       "\"Future Power\" Cooperative Training Programme"
@@ -1175,9 +1179,10 @@
     ],
     "name": "National Transport Safety Center | المركز الوطني لسلامة النقل",
     "open": true,
-    "program": "internship_coop",
+    "program": "both",
     "reasons": {
-      "science_other": "لغات وترجمه (لغه انجليزيه)"
+      "science_other": "لغات وترجمه (لغه انجليزيه)",
+      "program": "Tamheer and student training in one ad"
     },
     "roles": [],
     "source": "page"
@@ -1319,11 +1324,17 @@
   "https://forms.gle/SzRQSgoJMzkJfoFAA": {
     "all_majors": false,
     "described": true,
-    "fields": [],
+    "fields": [
+      "marketing",
+      "sales"
+    ],
     "name": "Al-Bader Digital | البدر ديجيتال",
     "open": false,
     "program": "internship_coop",
-    "reasons": {},
+    "reasons": {
+      "marketing": "Developing digital marketing plans",
+      "sales": "Training on Al-Badr Power Sales Software"
+    },
     "roles": [],
     "source": "ad"
   },
@@ -2004,8 +2015,8 @@
     "open": false,
     "program": "internship_coop",
     "reasons": {
-      "tech": "Computer Science, Software Engineering, Computer Engineering, Information Systems",
-      "engineering": "Computer Science, Software Engineering, Computer Engineering, Information Systems"
+      "engineering": "Computer Science, Software Engineering, Computer Engineering, Information Systems",
+      "tech": "Computer Science, Software Engineering, Computer Engineering, Information Systems"
     },
     "roles": [],
     "source": "ad"
@@ -2135,13 +2146,17 @@
   "https://sa.linkedin.com/jobs/view/transformation-intern-digital-workplace-process-improvement-at-mirai-4496742976": {
     "all_majors": false,
     "described": true,
-    "fields": [],
+    "fields": [
+      "tech"
+    ],
     "name": "Mirai | ميراي",
     "open": true,
     "program": "internship_coop",
-    "reasons": {},
+    "reasons": {
+      "tech": "Build and maintain a Google Sites intranet"
+    },
     "roles": [
-      "Six-month Transformation Internship"
+      "Transformation Internship"
     ],
     "source": "ad"
   },
@@ -2206,10 +2221,11 @@
     "fields": [],
     "name": "MBC Academy",
     "open": true,
+    "page_failed": true,
     "program": "internship_coop",
     "reasons": {},
     "roles": [],
-    "source": "page"
+    "source": "ad"
   },
   "https://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027": {
     "all_majors": false,
@@ -2265,8 +2281,8 @@
     "reasons": {
       "design": "Graphic Design",
       "marketing": "Public Relations, Languages/Translation, Marketing Communication",
-      "tech": "IT, Graphic Design, Computer Science",
-      "science_other": "Public Relations, Languages/Translation, Marketing Communication"
+      "science_other": "Public Relations, Languages/Translation, Marketing Communication",
+      "tech": "IT, Graphic Design, Computer Science"
     },
     "roles": [],
     "source": "ad"
@@ -2413,6 +2429,7 @@
     "fields": [],
     "name": "Tetco | تطوير لتقنيات التعليم",
     "open": true,
+    "page_failed": true,
     "program": "internship_coop",
     "reasons": {},
     "roles": [],
@@ -2596,10 +2613,10 @@
     "open": false,
     "program": "internship_coop",
     "reasons": {
-      "law": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
-      "tech": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
       "finance": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
-      "hr": "law, Sharia, human resources, cybersecurity, accounting, secretarial"
+      "hr": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
+      "law": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
+      "tech": "law, Sharia, human resources, cybersecurity, accounting, secretarial"
     },
     "roles": [],
     "source": "ad"
@@ -2709,16 +2726,16 @@
     ],
     "name": "Zid | زد",
     "open": true,
-    "program": "internship_coop",
+    "program": "both",
     "reasons": {
       "business": "Merchant Care and Operations.",
       "engineering": "Product, Technology and Engineering.",
       "finance": "Human Resources, Finance, and corporate functions.",
       "hr": "Human Resources, Finance, and corporate functions.",
       "marketing": "Sales, Marketing and Growth.",
-      "program": "Tamheer and student training in one ad",
       "sales": "Sales, Marketing and Growth.",
-      "tech": "Product, Technology and Engineering."
+      "tech": "Product, Technology and Engineering.",
+      "program": "Tamheer and student training in one ad"
     },
     "roles": [],
     "source": "ad"
@@ -2735,9 +2752,9 @@
     "open": false,
     "program": "internship_coop",
     "reasons": {
+      "business": "Administrative",
       "engineering": "Engineering",
-      "tech": "Technical",
-      "business": "Administrative"
+      "tech": "Technical"
     },
     "roles": [],
     "source": "ad"
@@ -3265,8 +3282,8 @@
     "open": true,
     "program": "internship_coop",
     "reasons": {
-      "tech": "Computer Science research, Data Science, Statistics",
-      "science_other": "Computer Science research, Data Science, Statistics"
+      "science_other": "Computer Science research, Data Science, Statistics",
+      "tech": "Computer Science research, Data Science, Statistics"
     },
     "roles": [
       "Visiting Forward Deployed AI Scientist internship"
@@ -3402,9 +3419,9 @@
     "reasons": {
       "business": "Business Administration",
       "finance": "Finance",
+      "sales": "Inside Sales internship",
       "supply_chain": "Supply Chain",
-      "tech": "Management Information Systems",
-      "sales": "Inside Sales internship"
+      "tech": "Management Information Systems"
     },
     "roles": [
       "Inside Sales internship"
@@ -3423,9 +3440,9 @@
     "open": false,
     "program": "internship_coop",
     "reasons": {
-      "sales": "Sales, Pre-Sales",
       "business": "Business Development",
-      "marketing": "Marketing"
+      "marketing": "Marketing",
+      "sales": "Sales, Pre-Sales"
     },
     "roles": [
       "Go-to-Market Student Internship"
@@ -3500,11 +3517,15 @@
   "https://www.linkedin.com/jobs/view/4478323750/": {
     "all_majors": false,
     "described": true,
-    "fields": [],
+    "fields": [
+      "business"
+    ],
     "name": "Ecolab",
     "open": false,
     "program": "tamheer",
-    "reasons": {},
+    "reasons": {
+      "business": "Government Relations Intern"
+    },
     "roles": [
       "Government Relations Intern"
     ],
@@ -3549,11 +3570,15 @@
   "https://www.linkedin.com/jobs/view/4479311542/": {
     "all_majors": false,
     "described": true,
-    "fields": [],
+    "fields": [
+      "business"
+    ],
     "name": "Meituan",
     "open": false,
     "program": "internship_coop",
-    "reasons": {},
+    "reasons": {
+      "business": "Search Product Manager internship"
+    },
     "roles": [
       "Search Product Manager internship"
     ],
@@ -3726,8 +3751,8 @@
     "open": false,
     "program": "internship_coop",
     "reasons": {
-      "tech": "Computer Science, IT, Software Engineering, Computer Engineering",
-      "engineering": "Computer Science, IT, Software Engineering, Computer Engineering"
+      "engineering": "Computer Science, IT, Software Engineering, Computer Engineering",
+      "tech": "Computer Science, IT, Software Engineering, Computer Engineering"
     },
     "roles": [],
     "source": "ad"
@@ -3799,13 +3824,15 @@
     "source": "ad"
   },
   "https://www.linkedin.com/jobs/view/4494844979/": {
-    "all_majors": false,
+    "all_majors": true,
     "described": true,
     "fields": [],
     "name": "Moyasar",
     "open": true,
     "program": "internship_coop",
-    "reasons": {},
+    "reasons": {
+      "all_majors": "students of various academic disciplines"
+    },
     "roles": [],
     "source": "ad"
   },

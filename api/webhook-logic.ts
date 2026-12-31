@@ -309,6 +309,7 @@ export const CONSTRAINED_CHOICES: Partial<Record<EditableField, { value: string;
   program: [
     { value: "coop", label: "Internship / CO-OP" },
     { value: "tamheer", label: "Tamheer" },
+    { value: "both", label: "Both" },
   ],
 };
 
@@ -341,7 +342,7 @@ export function editSetCallback(field: EditableField, value: string, candidateId
 /** What a tapped choice is stored as. */
 export function constrainedValue(field: EditableField, value: string): unknown {
   if (field === "requires_letter") return value === "true";
-  if (field === "program") return value === "tamheer" ? "tamheer" : "internship_coop";
+  if (field === "program") return value === "tamheer" || value === "both" ? value : "internship_coop";
   return value;
 }
 
@@ -413,11 +414,17 @@ export function fieldValueFromText(field: EditableField, text: string): unknown 
   return field === "roles" ? parseRoles(text) : text.trim();
 }
 
+/** Same names as PROGRAM_NAMES in agent/sort_listing.py. */
+function programName(program: unknown): string {
+  if (program === "tamheer") return "Tamheer";
+  return program === "both" ? "Both (Internship / CO-OP and Tamheer)" : "Internship / CO-OP";
+}
+
 function sortingLines(extracted: Record<string, unknown>): string[] {
   const fields = stringList(extracted.fields).filter((key) => Object.hasOwn(FIELD_NAMES, key)).map((key) => FIELD_NAMES[key]);
   if (extracted.all_majors === true) fields.push("All majors");
   return [
-    `Program: ${extracted.program === "tamheer" ? "Tamheer" : "Internship / CO-OP"}`,
+    `Program: ${programName(extracted.program)}`,
     `Fields: ${escapeTelegramHtml(fields.join(", ") || "Not specified")}`,
     `Roles: ${escapeTelegramHtml(stringList(extracted.roles).join(", ") || "Not specified")}`,
   ];

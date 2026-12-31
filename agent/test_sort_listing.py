@@ -16,7 +16,7 @@ from extract import Extracted, ModelError, to_card
 from link_probe import Page
 from notify import format_card_message
 from sort_listing import (
-    FIELDS, INTERNSHIP, SYSTEM_PROMPT, TAMHEER, Sorting, _is_public, ask, complete, hide_name, is_role, program_of, read_page, says, sort_ad, sort_extracted,
+    BOTH, FIELDS, INTERNSHIP, SYSTEM_PROMPT, TAMHEER, Sorting, _is_public, ask, complete, hide_name, is_role, program_of, read_page, says, sort_ad, sort_extracted,
 )
 from sort_listings import BATCH, DailyLimit, apply_results, as_table, batches, retry, sort_listings, why
 from state import load_pending, record_to_extracted
@@ -97,8 +97,9 @@ check("[employer] itself is not evidence", ask(["[employer] hires"], replies([fo
 print("Tamheer only when the ad says so")
 check("Arabic and English", program_of("فرصة تمهير") == TAMHEER and program_of("Tamheer trainee") == TAMHEER)
 check("graduates alone are not Tamheer", program_of("Fresh graduates program") == INTERNSHIP)
-check("an ad with CO-OP and Tamheer stays with the internships",
-      program_of("CO-OP, Summer Internship, and Tamheer") == program_of("تدريب تعاوني وتمهير") == INTERNSHIP)
+check("an ad with CO-OP and Tamheer is both",
+      program_of("CO-OP, Summer Internship, and Tamheer") == program_of("تدريب تعاوني وتمهير") == BOTH)
+check("saying it is not Tamheer doesn't count", {program_of("CO-OP training, not Tamheer"), program_of("تدريب تعاوني، لا يشمل برنامج تمهير")} == {INTERNSHIP})
 
 print("the application page is read only when the ad names nothing")
 opened = []
@@ -114,7 +115,21 @@ check("Tamheer in a list of other jobs doesn't count", sort_ad("", "Co", "u", mo
 top = lambda link: "Tamheer program form\nYour major"
 check("Tamheer in the form's title does", sort_ad("", "Co", "u", model_fn=replies([NOTHING]), read_page_fn=top, sleep=quiet).program == TAMHEER)
 
+pair = lambda link: "برنامج التدريب التعاوني/ تمهير\nالتخصص"
+check("a form for both is both", sort_ad("", "Co", "u", model_fn=replies([NOTHING]), read_page_fn=pair, sleep=quiet).program == BOTH)
+
 print("a failure never stops a post")
+modes: list[bool] = []
+
+
+def strict_fails(prompt, json_mode=True):
+    modes.append(json_mode)
+    if json_mode:
+        raise ModelError("bad JSON", status_code=400, error_code="json_validate_failed")
+    return replies([found(("finance", "Accounting"))])(prompt)
+
+
+check("broken JSON is retried without Groq's JSON mode", sort_ad("Accounting", "Co", "u", model_fn=strict_fails, read_page_fn=no_page, sleep=quiet).fields == ["finance"] and modes == [True, False])
 waits = []
 limited = lambda seconds: ModelError("rate limit", retry_after_seconds=seconds, status_code=429)
 result = sort_ad("Accounting", "Co", "u", model_fn=replies(limited(3), [found(("finance", "Accounting"))]), read_page_fn=no_page, sleep=waits.append)
@@ -329,6 +344,8 @@ check("one listing is filled in", changed == 1 and after["o"] == {
     "fields": ["tech", "law"], "roles": ["محلل", 'A "B"'], "allMajors": True})
 check("a listing that already has fields is left alone", after["e"]["fields"] == ["design"] and "program" not in after["u"])
 check("loading twice changes nothing", apply_results(new, load) == (new, 0))
+both = {"u": {**blank, "program": BOTH, "fields": ["law"]}}
+check("both programs are saved", {c["applicationLink"]: c for c in read_records(apply_results(SOURCE, both)[0])}["u"]["program"] == "both")
 half_done = {"u": {**blank, "roles": ["Clerk"]}}
 once, _ = apply_results(SOURCE, half_done)
 later_found = {"u": {**blank, "program": TAMHEER, "fields": ["law"], "roles": ["Other"]}}

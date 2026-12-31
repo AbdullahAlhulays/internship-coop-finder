@@ -556,7 +556,7 @@ def to_card(extracted: Extracted, added_at: str | None = None) -> dict:
     }
     if extracted.location:
         card["location"] = extracted.location
-    if extracted.program == "tamheer":
+    if extracted.program in ("tamheer", "both"):
         card["program"] = extracted.program
     if extracted.fields:
         card["fields"] = list(extracted.fields)

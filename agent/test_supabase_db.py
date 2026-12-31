@@ -182,6 +182,10 @@ check("visitors can read them", five_row() == {
     "program": "tamheer", "fields": ["tech", "law"], "roles": ["محلل بيانات", 'A "B"'], "all_majors": True, "majors_specified": True})
 check("a field that isn't in the list is refused", raises(StorageError, rpc, "bot_apply", changes={"listings": [
     {"card": card(5, fields=["cooking"]), "version": five()["version"]}]}) and five()["card"] == sorted_card)
+rpc("bot_apply", changes={"listings": [{"card": card(5, program="both"), "version": five()["version"]}]})
+check("a listing can offer both programs", five()["card"] == card(5, program="both") and five_row()["program"] == "both")
+check("but no unknown program", raises(StorageError, rpc, "bot_apply", changes={"listings": [
+    {"card": card(5, program="other"), "version": five()["version"]}]}))
 rpc("bot_apply", changes={"listings": [{"card": card(5), "version": five()["version"]}]})
 check("and they can be cleared", five()["card"] == card(5) and five_row()["majors_specified"] is False)
 

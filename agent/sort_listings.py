@@ -38,7 +38,7 @@ from _console import use_utf8_stdout
 from check_listings import deadline_passed
 from extract import ModelError
 from read_companies import read_companies
-from sort_listing import FIELDS, INTERNSHIP, MAX_TEXT, TAMHEER, Sorting, _TAMHEER, ask, hide_name, plain, program_of, read_page
+from sort_listing import FIELDS, BOTH, INTERNSHIP, MAX_TEXT, PROGRAM_NAMES, TAMHEER, Sorting, ask, hide_name, plain, program_of, program_of_page, read_page
 from state import _read_json, _write_json_atomic
 from storage import COMPANIES_PATH, _checked, by_link, put_card, read_records
 
@@ -131,8 +131,8 @@ def sort_listings(cards: list[dict], results: dict, save, model_fn=None, read_pa
                 found[link] = second
         for link, result in found.items():
             everything = texts_of(by[link])[1]
-            result.program = program_of(everything)
-            if result.program == INTERNSHIP and _TAMHEER.search(everything):
+            result.program = program_of(everything) if plain(everything) else program_of_page(pages.get(link, ""))
+            if result.program == BOTH:
                 result.reasons["program"] = "Tamheer and student training in one ad"
             results[link] = {"name": by[link]["name"], "open": is_open[link], "described": bool(everything), **asdict(result)}
             if link in failed:
@@ -178,14 +178,14 @@ def report(results: dict) -> None:
     count("All majors", lambda r: r["all_majors"])
     count("Not specified", lambda r: not r["fields"] and not r["all_majors"])
     count("(page didn't open)", lambda r: r.get("page_failed"))
-    count("Tamheer", lambda r: r["program"] == TAMHEER)
+    count("Tamheer only", lambda r: r["program"] == TAMHEER)
+    count("Tamheer and CO-OP", lambda r: r["program"] == BOTH)
     Path(REVIEW_PATH).parent.mkdir(parents=True, exist_ok=True)
     with open(REVIEW_PATH, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["Company", "Open", "Program", "Fields", "Roles", "Reason", "Link"])
         for link, r in results.items():
-            program = "Tamheer" if r["program"] == TAMHEER else "Internship / CO-OP"
-            row = [r["name"], "yes" if r["open"] else "no", program, field_names(r), ", ".join(r["roles"]), why(r), link]
+            row = [r["name"], "yes" if r["open"] else "no", PROGRAM_NAMES[r["program"]], field_names(r), ", ".join(r["roles"]), why(r), link]
             # A spreadsheet must not read an ad's text as a formula.
             writer.writerow([f"'{cell}" if cell[:1] in "=+-@" else cell for cell in row])
     print(f"\nEvery listing with its reason: {REVIEW_PATH}")
@@ -216,7 +216,7 @@ def as_table(results: dict) -> str:
 
     lines = ["| Company | Program | Fields | Roles | Reason |", "| --- | --- | --- | --- | --- |"]
     for r in results.values():
-        program = "Tamheer" if r["program"] == TAMHEER else "Internship / CO-OP"
+        program = PROGRAM_NAMES[r["program"]]
         lines.append(f"| {' | '.join(map(cell, [r['name'], program, field_names(r), ', '.join(r['roles']), why(r)]))} |")
     return "\n".join(lines if results else ["Nothing new was found."]) + "\n"
 
@@ -235,7 +235,7 @@ def apply_results(source: str, results: dict) -> tuple[str, int]:
         untouched = not card.get("program") and not card.get("roles")
         new = {
             **card,
-            **({"program": TAMHEER} if untouched and result["program"] == TAMHEER else {}),
+            **({"program": result["program"]} if untouched and result["program"] in (TAMHEER, BOTH) else {}),
             **({"fields": [key for key in FIELDS if key in result["fields"]]} if result["fields"] else {}),
             **({"roles": result["roles"]} if result["roles"] and not card.get("roles") else {}),
             **({"allMajors": True} if result["all_majors"] else {}),

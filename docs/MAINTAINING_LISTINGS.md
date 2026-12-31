@@ -35,12 +35,13 @@ A listing carries these keys only when they differ from the default:
 
 | Key | Meaning |
 | --- | --- |
-| `program: "tamheer"` | Shown on `/tamheer` and not on the main page. An ad for both Tamheer and student training has no key and stays on the main page |
+| `program: "tamheer"` | Shown on `/tamheer` and not on the main page |
+| `program: "both"` | The ad offers Tamheer and student training (CO-OP, internship). Shown on both pages |
 | `fields: ["tech", "law"]` | Keys from `src/data/fields.json`, in that order. Nothing else is accepted |
 | `roles: ["Data Analyst"]` | Copied from the ad, never invented |
-| `allMajors: true` | The ad says it is open to every major |
+| `allMajors: true` | The ad says it is open to every major. An ad that lists majors and accepts all others has both keys |
 
-No `fields` and no `allMajors` means "Not specified". Never guess a field from the company.
+When an ad names no major, a clear role decides the field (a Government Relations intern is `business`). No `fields` and no `allMajors` means "Not specified": neither a major nor a clear role. Never guess a field from the company. The site offers a field as a filter only while it has open listings.
 
 **New posts** are sorted by `agent/sort_listing.py`. Groq has to quote the words it relied on, and the code drops any field whose words aren't in the ad. It adds a field only when those quoted words or the roles clearly name one of its majors. When the ad names no major or role, the application page or the form's questions are read. LinkedIn is never opened. If sorting fails, the card still arrives as "Not specified". The Telegram review card has Edit buttons for the program, fields and roles.
 

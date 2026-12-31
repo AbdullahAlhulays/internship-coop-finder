@@ -81,7 +81,7 @@ Row Level Security is on for every table. Visitors (the publishable key) can rea
 | `published_posts`, `seen_posts` | Which posts were published or already read |
 | `bot_settings` | Which side the bot may write to |
 
-Every change to the database is a file in `supabase/migrations/`. Apply a new one to the live project before merging the code that needs it.
+Every change to the database is a file in `supabase/migrations/`. Apply a new one to the live project before merging the code that needs it. `supabase/rollback/` holds the version of the functions from before STEP 3.
 
 ## How saving works
 

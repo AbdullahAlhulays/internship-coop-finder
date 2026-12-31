@@ -11,7 +11,7 @@ import {
   hasPublishableCompanyContent,
   getPublishableCompanyPageEntries,
 } from "../src/utils/companyRoutes.js";
-import { getTamheerPath, isTamheer } from "../src/utils/fields.js";
+import { getTamheerPath, isOnMainList, isTamheer } from "../src/utils/fields.js";
 import { getSitePageEntries } from "../src/utils/siteRoutes.js";
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
@@ -117,12 +117,12 @@ for (const { company, slug } of getCompanyPageEntries(companies)) {
   }
 }
 
-// Every company page is linked from exactly one of the two lists.
+// Every company page is linked from its list, or from both.
 for (const [file, tamheer] of [["index.html", false], ["ar.html", false], ["tamheer.html", true], ["ar/tamheer.html", true]]) {
   const html = await readFile(path.join(dist, file), "utf8");
   const prefix = file.startsWith("ar") ? "/ar" : "";
   const linked = [...html.matchAll(/<a href="([^"]*\/companies\/[^"]+)"/g)].map(m => m[1]);
-  const expected = published.filter(({ company }) => isTamheer(company) === tamheer).map(({ slug }) => prefix + "/companies/" + slug);
+  const expected = published.filter(({ company }) => (tamheer ? isTamheer(company) : isOnMainList(company))).map(({ slug }) => prefix + "/companies/" + slug);
   assert.deepEqual(linked.sort(), expected.sort(), file);
   assert.ok(html.includes(`href="${tamheer ? prefix || "/" : prefix + "/tamheer"}"`), file + ": link to the other list");
 }

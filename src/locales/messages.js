@@ -99,8 +99,15 @@ export const messages = {
     },
     fields: {
       label: "Field",
+      selected: (count) => `Field (${count})`,
       choose: "Filter by field",
-      clear: "Clear",
+      chosen: "Chosen fields",
+      count: (n, count) => `${count} ${n === 1 ? "opportunity" : "opportunities"}`,
+      show: (opportunities) => `Show ${opportunities}`,
+      done: "Done",
+      clear: "Clear all",
+      remove: (field) => `Remove ${field}`,
+      empty: "No fields to choose from here.",
       allMajors: "All majors",
       notSpecified: "Not specified",
       cardNotSpecified: "Field not specified",
@@ -250,8 +257,19 @@ export const messages = {
     },
     fields: {
       label: "المجال",
+      selected: (count) => `المجال (${count})`,
       choose: "تصفية حسب المجال",
-      clear: "مسح",
+      chosen: "المجالات المختارة",
+      count: (n, count) => {
+        if (n === 1) return "فرصة واحدة";
+        if (n === 2) return "فرصتين";
+        return `${count} ${n % 100 >= 3 && n % 100 <= 10 ? "فرص" : "فرصة"}`;
+      },
+      show: (opportunities) => `عرض ${opportunities}`,
+      done: "تم",
+      clear: "مسح الكل",
+      remove: (field) => `إزالة ${field}`,
+      empty: "لا توجد مجالات للاختيار هنا.",
       allMajors: "جميع التخصصات",
       notSpecified: "غير محدد",
       cardNotSpecified: "المجال غير محدد",

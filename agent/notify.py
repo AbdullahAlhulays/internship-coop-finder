@@ -26,7 +26,7 @@ from typing import Any, Callable
 import requests
 
 from _console import use_utf8_stdout
-from sort_listing import FIELDS, TAMHEER
+from sort_listing import FIELDS, PROGRAM_NAMES
 
 use_utf8_stdout()
 
@@ -132,7 +132,7 @@ def _sorting_lines(extracted) -> list[str]:
     if extracted.all_majors:
         fields.append("All majors")
     return [
-        f"Program: {'Tamheer' if extracted.program == TAMHEER else 'Internship / CO-OP'}",
+        f"Program: {PROGRAM_NAMES.get(extracted.program, PROGRAM_NAMES['internship_coop'])}",
         f"Fields: {_esc(', '.join(fields) or 'Not specified')}",
         f"Roles: {_esc(', '.join(extracted.roles) or 'Not specified')}",
     ]
