@@ -36,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       DRY_RUN: ${{ vars.CHECKER_MODE != 'live' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     steps:
       - name: Check out the repo
@@ -54,50 +55,32 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r agent/requirements.txt
 
+      - name: Configure git identity
+        run: |
+          git config user.name "opportunity-agent"
+          git config user.email "actions@users.noreply.github.com"
+
+      - name: Get the current listings
+        run: python agent/storage.py pull
+
       - name: Dry run
         if: env.DRY_RUN == 'true'
         run: python agent/check_listings.py --dry-run
 
-      # The links are opened once. If a push below collides with another
-      # workflow, only the file edits are redone, from these answers.
+      # The links are opened once. If saving below collides with another
+      # workflow, only the edits are redone, from these answers.
       - name: Open the links
         if: env.DRY_RUN != 'true'
         run: python agent/check_listings.py --probe "$RUNNER_TEMP/probes.json"
 
-      - name: Close listings, then commit and push (retrying on collisions)
+      # Always starts from the newest data: the links took a while, and an
+      # approval may have landed in the meantime.
+      - name: Close listings and save (retrying on collisions)
         id: close
         if: env.DRY_RUN != 'true'
         run: |
-          set -euo pipefail
-          git config user.name "opportunity-agent"
-          git config user.email "actions@users.noreply.github.com"
-
-          MAX_ATTEMPTS=5
-          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
-            echo "Attempt $attempt of $MAX_ATTEMPTS"
-            # Always start from the newest state: the links took a while,
-            # and an approval may have landed since the checkout.
-            git fetch origin "$GITHUB_REF_NAME"
-            git reset --hard "origin/$GITHUB_REF_NAME"
-
+          python agent/storage.py run -m "Daily listing check: $GITHUB_RUN_ID" --attempts 5 -- \
             python agent/check_listings.py --apply "$RUNNER_TEMP/probes.json"
-
-            git add -- src/data/companies.js state/link_checks.json
-            if git diff --cached --quiet; then
-              echo "Nothing to commit."
-              break
-            fi
-            git commit -m "Daily listing check: $GITHUB_RUN_ID"
-            if git push; then
-              echo "Pushed successfully."
-              break
-            fi
-            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
-              echo "Could not save after $MAX_ATTEMPTS attempts. Nothing was closed; tomorrow's run tries again." >&2
-              exit 1
-            fi
-            sleep $(( (RANDOM % 5) + 2 ))
-          done
 
       # Only now are the listings really closed. If Telegram is down, the
       # closes stay marked as unannounced and go into tomorrow's summary.
@@ -121,25 +104,8 @@ jobs:
             echo "Nothing was announced."
             exit 0
           fi
-          MAX_ATTEMPTS=5
-          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
-            git fetch origin "$GITHUB_REF_NAME"
-            git reset --hard "origin/$GITHUB_REF_NAME"
+          python agent/storage.py run -m "Record listing check summary: $GITHUB_RUN_ID" --attempts 5 -- \
             python agent/check_listings.py --receipts "$RECEIPTS"
-            git add -- state/link_checks.json
-            if git diff --cached --quiet; then
-              break
-            fi
-            git commit -m "Record listing check summary: $GITHUB_RUN_ID"
-            if git push; then
-              break
-            fi
-            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
-              echo "Could not record the summary; it may be sent again tomorrow." >&2
-              exit 1
-            fi
-            sleep $(( (RANDOM % 5) + 2 ))
-          done
 
       - name: Report a failed summary
         if: steps.notify.outcome == 'failure'

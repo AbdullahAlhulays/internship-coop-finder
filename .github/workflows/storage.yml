@@ -1,0 +1,85 @@
+name: Storage
+
+# The switch between GitHub and Supabase as the main storage.
+# Run it by hand from the Actions tab. See docs/SUPABASE.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        default: check
+        options:
+          - check
+          - dry-run sync to Supabase
+          - switch to Supabase
+          - switch back to GitHub
+          - switch back to GitHub (Supabase is down)
+          - import hand edits of companies.js
+      discard_supabase_changes:
+        description: "Only after an emergency switch back: replace the newer Supabase data with GitHub's"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: storage-switch
+  cancel-in-progress: false
+
+jobs:
+  storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      ACTION: ${{ inputs.action }}
+      DISCARD: ${{ inputs.discard_supabase_changes }}
+    steps:
+      # Switching any other branch would leave the live bot where it is.
+      - name: Only on main
+        if: github.ref_name != github.event.repository.default_branch
+        run: |
+          echo "Run this workflow on the main branch." >&2
+          exit 1
+
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node (companies.js is read and validated with Node)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: pip install -r agent/requirements.txt
+
+      - name: Configure git identity
+        run: |
+          git config user.name "opportunity-agent"
+          git config user.email "actions@users.noreply.github.com"
+
+      - name: Do it
+        run: |
+          set -euo pipefail
+          case "$ACTION" in
+            "check") python agent/storage.py check ;;
+            "dry-run sync to Supabase") python agent/storage.py sync --dry-run ;;
+            "switch to Supabase")
+              if [ "$DISCARD" = "true" ]; then
+                python agent/storage.py to-supabase --discard-supabase-changes
+              else
+                python agent/storage.py to-supabase
+              fi ;;
+            "switch back to GitHub") python agent/storage.py to-github ;;
+            "switch back to GitHub (Supabase is down)") python agent/storage.py to-github --supabase-is-down ;;
+            "import hand edits of companies.js") python agent/storage.py import-edits ;;
+            *) echo "Unknown action: $ACTION" >&2; exit 1 ;;
+          esac

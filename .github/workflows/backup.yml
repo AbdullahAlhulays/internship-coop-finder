@@ -1,0 +1,105 @@
+name: Database backup
+
+# A daily encrypted copy of Supabase, kept for 90 days under the run's
+# "Artifacts". This repository is public, so anyone can download those
+# files: agent/backup.py encrypts them first. See docs/SUPABASE.md.
+
+on:
+  schedule:
+    # 05:07 in Riyadh (cron is UTC), before the daily check closes listings.
+    - cron: "7 2 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        default: back up now
+        options:
+          - back up now
+          - restore a backup
+      run_number:
+        description: "Restore only: the long number in the address of the backup's run"
+        type: string
+      confirm:
+        description: "Restore only: type REPLACE to replace the data in Supabase"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+# A restore never overlaps a switch of the main storage.
+concurrency:
+  group: ${{ inputs.action == 'restore a backup' && 'storage-switch' || 'database-backup' }}
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RESTORE: ${{ inputs.action == 'restore a backup' }}
+    steps:
+      # Scheduled runs are always on main.
+      - name: Only on main
+        if: github.event_name == 'workflow_dispatch' && github.ref_name != github.event.repository.default_branch
+        run: |
+          echo "Run this workflow on the main branch." >&2
+          exit 1
+
+      - name: Check the restore request
+        if: env.RESTORE == 'true'
+        env:
+          RUN_NUMBER: ${{ inputs.run_number }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          [[ "$CONFIRM" == "REPLACE" ]] || { echo "Type REPLACE to confirm." >&2; exit 1; }
+          [[ "$RUN_NUMBER" =~ ^[0-9]+$ ]] || { echo "The run number is needed." >&2; exit 1; }
+
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install -r agent/requirements.txt
+
+      # Also before a restore, so that a restore can be undone.
+      - name: Back up and encrypt
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: python agent/backup.py make backup
+
+      - name: Store the encrypted backup
+        if: hashFiles('backup/*.json.gpg') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: fursati-backup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backup/*.json.gpg
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+
+      - name: Get the backup to restore
+        if: env.RESTORE == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_number }}
+          github-token: ${{ github.token }}
+          pattern: fursati-backup-*
+          path: restore
+          merge-multiple: true
+
+      - name: Restore
+        if: env.RESTORE == 'true'
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: |
+          files=(restore/*.json.gpg)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" ]] || { echo "That run doesn't have exactly one backup." >&2; exit 1; }
+          python agent/backup.py restore "${files[0]}" --replace-everything

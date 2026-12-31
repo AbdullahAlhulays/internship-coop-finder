@@ -21,6 +21,8 @@ permissions:
 jobs:
   create:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -43,15 +45,10 @@ jobs:
           git config user.name "opportunity-agent"
           git config user.email "actions@users.noreply.github.com"
 
-      # Same push-collision retry as process-approval.yml's "Apply the
-      # decision" step, and the same reason: a /new draft finishing at
-      # the same moment an Approve/Reject (or another /new) is being
-      # processed would otherwise silently lose whichever one pushed
-      # second. On a rejected push, reset to the fresh remote and redo
-      # the whole thing against it -- this step only ever writes
-      # state/pending.json, never companies.js, so a clean redo here is
-      # cheap and cannot half-apply anything to the live site.
-      - name: Create the candidate, then commit and push (retrying on collisions)
+      # Same retry as process-approval.yml's "Apply the decision" step, and
+      # the same reason: a /new draft finishing at the same moment as an
+      # approval would otherwise lose whichever one saved second.
+      - name: Create the candidate and save it (retrying on collisions)
         id: create
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -65,57 +62,26 @@ jobs:
         run: |
           set -euo pipefail
 
-          LETTER_FLAG=""
+          letter=()
           if [ "$REQUIRES_LETTER" = "true" ]; then
-            LETTER_FLAG="--requires-letter"
+            letter=(--requires-letter)
           fi
 
-          MAX_ATTEMPTS=5
-          for attempt in $(seq 1 $MAX_ATTEMPTS); do
-            echo "::group::Attempt $attempt of $MAX_ATTEMPTS"
-
-            if [ "$attempt" -gt 1 ]; then
-              git fetch origin "$GITHUB_REF_NAME"
-              git reset --hard "origin/$GITHUB_REF_NAME"
-            fi
-
-            # --defer-send: add to state/pending.json, but don't send the
-            # Telegram review card yet -- nothing is real until the push
-            # below succeeds. A genuine problem (duplicate link, invalid
-            # type, read_companies failure) raises here and Abood is
-            # already told why by create_candidate.py itself -- that's
-            # not deferred, since there's nothing to roll back on a
-            # failure that never wrote anything.
+          # --defer-send: save the candidate, but don't send the Telegram
+          # review card yet. A genuine problem (duplicate link, invalid
+          # type) is reported to Telegram by create_candidate.py itself.
+          code=0
+          python agent/storage.py run -m "Telegram /new: $DRAFT_ID ($COMPANY)" --attempts 5 -- \
             python agent/create_candidate.py "$DRAFT_ID" "$COMPANY" "internship_or_coop" "$URL" \
-              --location "$LOCATION" --deadline "$DEADLINE" $LETTER_FLAG --defer-send
+            --location "$LOCATION" --deadline "$DEADLINE" "${letter[@]}" --defer-send || code=$?
+          if [ "$code" -eq 75 ]; then
+            python agent/notify.py "$DRAFT_ID" --failed \
+              --detail "couldn't save it (too much happening at once, or the storage is down) -- please try /new again"
+          fi
+          exit "$code"
 
-            # Stage only the file this command is allowed to change.
-            # This prevents Python bytecode or other runner-generated
-            # files from leaking into production commits.
-            git add -- state/pending.json
-            if git diff --cached --quiet; then
-              echo "Nothing to commit -- this draft was already saved by an earlier attempt."
-              break
-            fi
-
-            git commit -m "Telegram /new: $DRAFT_ID ($COMPANY)"
-            if git push; then
-              echo "Pushed successfully."
-              break
-            fi
-
-            echo "Push rejected -- another approval or creation landed first."
-            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
-              python agent/notify.py "$DRAFT_ID" --failed \
-                --detail "couldn't save after $MAX_ATTEMPTS tries (too much happening at once) -- please try /new again"
-              exit 1
-            fi
-            sleep $(( (RANDOM % 5) + 2 ))
-            echo "::endgroup::"
-          done
-
-      # Only now is the candidate genuinely committed and pushed. A
-      # failure leaves it queued in the repo, so the hourly scanner can
+      # Only now is the candidate genuinely saved. A failure leaves it
+      # queued, so the hourly scanner can
       # recover it without any terminal command.
       - name: Deliver the queued review card
         id: delivery
@@ -143,37 +109,8 @@ jobs:
             exit 0
           fi
 
-          MAX_ATTEMPTS=5
-          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
-            echo "::group::Receipt push attempt $attempt of $MAX_ATTEMPTS"
-            if [ "$attempt" -gt 1 ]; then
-              git fetch origin "$GITHUB_REF_NAME"
-              git reset --hard "origin/$GITHUB_REF_NAME"
-            fi
+          python agent/storage.py run -m "Record Telegram delivery: $DRAFT_ID" --attempts 5 -- \
             python agent/deliver_pending.py --apply-receipts "$RECEIPTS_FILE"
-
-            git add -- state/pending.json
-            if git diff --cached --quiet; then
-              echo "Receipt was already applied or the card was already handled."
-              echo "::endgroup::"
-              break
-            fi
-
-            git commit -m "Record Telegram delivery: $DRAFT_ID"
-            if git push; then
-              echo "Delivery receipt pushed successfully."
-              echo "::endgroup::"
-              break
-            fi
-
-            echo "Receipt push collided with another state update."
-            echo "::endgroup::"
-            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
-              echo "Could not persist the Telegram delivery receipt after $MAX_ATTEMPTS attempts." >&2
-              exit 1
-            fi
-            sleep $(( (RANDOM % 5) + 2 ))
-          done
 
       - name: Report deferred delivery
         if: steps.delivery.outcome == 'failure'

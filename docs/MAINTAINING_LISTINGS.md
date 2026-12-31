@@ -2,6 +2,8 @@
 
 This guide describes current source and review boundaries. The root [opportunity data specification](../OPPORTUNITY_DATA_SPEC.md) is a historical snapshot; its old counts and workflow assumptions are not current operating instructions.
 
+These steps are for editing the files while `state/storage.json` says `github`. When it says `supabase`, edit listings in Supabase instead; see [SUPABASE.md](SUPABASE.md).
+
 ## Data and ownership boundaries
 
 | Source | Role |
@@ -37,7 +39,7 @@ The remote loader accepts an array or `{ "companies": [...] }`, requires string 
 | Dead link: 404/410, redirect to a general careers page, closed text, closed form | Second dead check on a different day | Max 15 a day, with Undo |
 | No deadline, and the link is on LinkedIn or can't be checked | 30 days after `addedAt`, or after the first check when it is missing. Links that can't be checked also need two different days | Max 15 a day, with Undo |
 
-Blocked, rate-limited, timed-out and sign-in pages are "can't be checked", never "dead". LinkedIn pages are never opened. History and close reasons are in `state/link_checks.json`.
+Blocked, rate-limited, timed-out and sign-in pages are "can't be checked", never "dead". LinkedIn pages are never opened. History and close reasons are in `state/link_checks.json`, or the `link_checks` table in Supabase.
 
 Undo in Telegram (`undo-close.yml`) reopens a listing and stops automatic closing for 30 days, except when its deadline passes. Reopening by hand in `companies.js` does the same. Approving a newer post for a listing the check closed also reopens it. Listings closed by hand stay closed.
 

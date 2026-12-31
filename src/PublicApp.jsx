@@ -196,12 +196,10 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
         }
       } catch (error) {
         if (isMounted && error.name !== "AbortError") {
-          setDataError(error.message);
-
-          if (!haveSameCompanies(companiesRef.current, fallbackCompanies)) {
-            companiesRef.current = fallbackCompanies;
-            setCompanies(fallbackCompanies);
-            setStatusTime(new Date());
+          // Keep what is on screen. That is the bundled backup unless an
+          // earlier load worked, and then it is newer than the backup.
+          if (companiesRef.current === fallbackCompanies) {
+            setDataError(error.message);
           }
         }
       } finally {

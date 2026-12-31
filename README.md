@@ -38,6 +38,7 @@ Browser suites additionally require their Playwright browser setup. Run automati
 
 - [System architecture and data boundaries](docs/ARCHITECTURE.md)
 - [Listing schema, localization, metadata and maintenance](docs/MAINTAINING_LISTINGS.md)
+- [Supabase: the storage switch, keys and security rules](docs/SUPABASE.md)
 - [CV implementation](docs/BUILD_CV.md)
 - [Performance methodology](docs/PERFORMANCE.md)
 - [Scanner incident and recovery considerations](docs/SCANNER_OPERATIONS.md)

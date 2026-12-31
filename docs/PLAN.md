@@ -42,6 +42,9 @@ the owner's OK before any code is written.
 - Row Level Security: public reads published listings only. No student login.
 - Migration with dry run and before/after counts. Keep companies.js as backup
   until the owner confirms. Keep SEO pages. CVs stay in the browser.
+- One switch, state/storage.json, changed only by the Storage workflow, which
+  also switches back. Everything else is in SUPABASE.md.
+- Daily encrypted backup, with a way to restore it.
 
 ## STEP 3 - Filters and Tamheer
 

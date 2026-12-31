@@ -13,7 +13,14 @@
 // GITHUB_DISPATCH_TOKEN (repo scope) already has the write access
 // this needs -- no new secret required.
 
+//
+// That is while "storage" in state/storage.json says "github". When it says
+// "supabase", the same reads and writes go to Supabase instead, with
+// SUPABASE_SECRET_KEY (see docs/SUPABASE.md). The switch is read on every
+// use, so flipping it needs no redeploy and the two are never mixed.
+
 const PENDING_PATH = "state/pending.json";
+const STORAGE_PATH = "state/storage.json";
 
 function contentsUrl(repo: string, path: string): string {
   return `https://api.github.com/repos/${repo}/contents/${path}`;
@@ -73,16 +80,86 @@ function encodeUtf8Base64(text: string): string {
   return btoa(binary);
 }
 
-async function fetchPendingFile(repo: string, token: string): Promise<FetchedFile> {
-  const response = await fetch(contentsUrl(repo, PENDING_PATH), {
+async function fetchRepoFile(repo: string, token: string, path: string): Promise<{ text: string; sha: string }> {
+  const response = await fetch(contentsUrl(repo, path), {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
   });
   if (!response.ok) {
-    throw new Error(`GitHub rejected reading ${PENDING_PATH} (${response.status}): ${await response.text()}`);
+    throw new Error(`GitHub rejected reading ${path} (${response.status}): ${await response.text()}`);
   }
   const body = (await response.json()) as { content: string; sha: string };
-  return { data: JSON.parse(decodeBase64Utf8(body.content)) as PendingFile, sha: body.sha };
+  return { text: decodeBase64Utf8(body.content), sha: body.sha };
 }
+
+async function fetchPendingFile(repo: string, token: string): Promise<FetchedFile> {
+  const { text, sha } = await fetchRepoFile(repo, token, PENDING_PATH);
+  return { data: JSON.parse(text) as PendingFile, sha };
+}
+
+// ------------------------------------------------------------ Supabase
+
+/** Supabase's address when it is the main storage, null for GitHub. */
+async function supabaseUrl(repo: string, token: string): Promise<string | null> {
+  const settings = JSON.parse((await fetchRepoFile(repo, token, STORAGE_PATH)).text) as { storage?: string; supabase_url?: string };
+  if (settings.storage === "github") return null;
+  if (settings.storage === "supabase" && settings.supabase_url) return settings.supabase_url;
+  throw new Error(`${STORAGE_PATH} doesn't name a storage`);
+}
+
+async function supabaseFetch(url: string, path: string, init: RequestInit = {}): Promise<Response> {
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!key) throw new Error("SUPABASE_SECRET_KEY is not set in Vercel");
+  const response = await fetch(`${url}/rest/v1/${path}`, {
+    ...init,
+    headers: { apikey: key, "Content-Type": "application/json" },
+  });
+  if (response.status === 409) throw new WriteConflictError(`Supabase: ${await response.text()}`);
+  if (!response.ok) throw new Error(`Supabase rejected ${path.split("?")[0]} (${response.status}): ${await response.text()}`);
+  return response;
+}
+
+interface VersionedPending {
+  data: PendingFile;
+  versions: Record<string, number>;
+}
+
+const PAGE_SIZE = 1000;
+
+async function fetchPendingRows(url: string): Promise<VersionedPending> {
+  const result: VersionedPending = { data: {}, versions: {} };
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const response = await supabaseFetch(url, `pending_cards?select=id,record,version&order=id&limit=${PAGE_SIZE}&offset=${offset}`);
+    const rows = (await response.json()) as { id: string; record: PendingRecord; version: number }[];
+    for (const row of rows) {
+      result.data[row.id] = row.record;
+      result.versions[row.id] = row.version;
+    }
+    if (rows.length < PAGE_SIZE) return result;
+  }
+}
+
+/** Only the cards a patch touched, each with the version it was based on
+ * (null: it didn't exist yet). Patches never edit a record in place. */
+export function pendingChanges(before: VersionedPending, after: PendingFile) {
+  const changes: Record<string, { record: PendingRecord | null; version: number | null }> = {};
+  for (const id of new Set([...Object.keys(before.data), ...Object.keys(after)])) {
+    if (JSON.stringify(before.data[id]) === JSON.stringify(after[id])) continue;
+    changes[id] = { record: after[id] ?? null, version: before.versions[id] ?? null };
+  }
+  return changes;
+}
+
+async function patchPendingRows(url: string, patch: (data: PendingFile) => PendingFile): Promise<PendingFile> {
+  const before = await fetchPendingRows(url);
+  const patched = patch(before.data);
+  const pending = pendingChanges(before, patched);
+  if (Object.keys(pending).length) {
+    await supabaseFetch(url, "rpc/bot_apply", { method: "POST", body: JSON.stringify({ changes: { pending } }) });
+  }
+  return patched;
+}
+
+// -------------------------------------------------------------- GitHub
 
 class WriteConflictError extends Error {}
 
@@ -106,7 +183,8 @@ async function writePendingFile(repo: string, token: string, data: PendingFile, 
 }
 
 /**
- * Read-modify-write with retry on a stale sha -- someone else (e.g. an
+ * Read-modify-write with retry on a conflict (a stale sha in GitHub, a
+ * stale version in Supabase) -- someone else (e.g. an
  * in-flight Approve running through GitHub Actions) committed to
  * pending.json between the read and this write. Retries with a fresh
  * read each time rather than failing on the first collision, same
@@ -122,9 +200,16 @@ export async function patchPending(
   maxAttempts = 5,
 ): Promise<PendingFile> {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const { data, sha } = await fetchPendingFile(repo, token);
-    const patched = patch(data);
     try {
+      const supabase = await supabaseUrl(repo, token);
+      if (supabase) return await patchPendingRows(supabase, patch);
+
+      const { data, sha } = await fetchPendingFile(repo, token);
+      const patched = patch(data);
+      // The switch commit also changes pending.json. So if the storage is
+      // still GitHub now, after reading `sha`, a later switch makes GitHub
+      // refuse this write and the next attempt goes to the right place.
+      if (await supabaseUrl(repo, token)) throw new WriteConflictError("the main storage was switched");
       await writePendingFile(repo, token, patched, sha, commitMessage);
       return patched;
     } catch (err) {
@@ -140,7 +225,8 @@ export async function patchPending(
  * write anything at all (an unrelated message shouldn't produce a
  * commit). */
 export async function readPending(repo: string, token: string): Promise<PendingFile> {
-  return (await fetchPendingFile(repo, token)).data;
+  const supabase = await supabaseUrl(repo, token);
+  return supabase ? (await fetchPendingRows(supabase)).data : (await fetchPendingFile(repo, token)).data;
 }
 
 // -------------------------------------------------------- pure patches
