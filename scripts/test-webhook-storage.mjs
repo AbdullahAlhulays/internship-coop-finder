@@ -190,6 +190,122 @@ for (const storage of ["github", "supabase"]) {
     assert.deepEqual(Object.keys(await here()).sort(), ["CH:1", "CH:2"]);
   });
 
+  // The buttons of the last message the bot sent or edited.
+  const buttons = () => telegram.findLast((message) => message.reply_markup).reply_markup.inline_keyboard.flat().map((button) => button.callback_data);
+  const shown = () => telegram.findLast((message) => message.reply_markup).text;
+  const startDraft = async (location) => {
+    await use(storage);
+    await say("/new", 60);
+    await say("New Company", 61);
+    await say("https://example.com/apply", 62);
+    const id = Object.keys(await here()).find((key) => key.startsWith("manual:"));
+    if (location) await say(location, 63);
+    else await tap(`newskip:${id}`);
+    return { id, draft: async () => (await here())[id] };
+  };
+  const isCalendar = () => buttons().some((data) => data.startsWith("calpick:"));
+
+  test(`${storage}: /new asks if there is a deadline before showing a calendar`, async () => {
+    for (const location of ["Riyadh", null]) {
+      const { id, draft } = await startDraft(location);
+      assert.equal(shown(), "Is there a deadline?");
+      assert.deepEqual(buttons(), [`newdeadline:yes:${id}`, `newdeadline:no:${id}`, `newcancel:${id}`]);
+      assert.equal((await draft()).creating_step, "deadline");
+    }
+  });
+
+  test(`${storage}: /new, No: no calendar, no deadline, straight to the letter`, async () => {
+    const { id, draft } = await startDraft("Riyadh");
+    await tap(`newdeadline:no:${id}`);
+    assert.ok(!telegram.some((message) => JSON.stringify(message).includes("calpick:")));
+    assert.match(shown(), /letter\?$/);
+    assert.deepEqual(buttons(), [`newletter:true:${id}`, `newletter:false:${id}`, `newcancel:${id}`]);
+    assert.equal((await draft()).extracted.deadline, null);
+    assert.equal((await draft()).creating_step, "letter");
+    await tap(`newletter:false:${id}`);
+    assert.deepEqual(events.map((event) => event.client_payload), [
+      { draft_id: id, company: "New Company", url: "https://example.com/apply", location: "Riyadh", deadline: "", requires_letter: "false" },
+    ]);
+  });
+
+  test(`${storage}: /new, Yes: the calendar, then the letter`, async () => {
+    const { id, draft } = await startDraft("Riyadh");
+    await tap(`newdeadline:yes:${id}`);
+    assert.equal(shown(), "Pick the deadline:");
+    assert.ok(isCalendar());
+    assert.equal((await draft()).creating_step, "deadline");
+    await tap(`cal:2027:3:${id}`);
+    assert.ok(buttons().includes(`calpick:2027:3:4:${id}`));
+    await tap(`calpick:2027:3:4:${id}`);
+    assert.match(shown(), /letter\?$/);
+    await tap(`newletter:true:${id}`);
+    assert.equal(events[0].client_payload.deadline, "2027-03-04");
+    assert.equal(events[0].client_payload.requires_letter, "true");
+  });
+
+  test(`${storage}: /new, Back on the calendar returns to the question and saves nothing`, async () => {
+    const { id, draft } = await startDraft("Riyadh");
+    await tap(`newdeadline:yes:${id}`);
+    await tap(`calback:${id}`);
+    assert.equal(shown(), "Is there a deadline?");
+    assert.equal((await draft()).creating_step, "deadline");
+    assert.ok(!("deadline" in (await draft()).extracted));
+  });
+
+  test(`${storage}: a second tap on Yes or No never changes a saved deadline`, async () => {
+    const { id, draft } = await startDraft("Riyadh");
+    await tap(`calpick:2027:3:4:${id}`);
+    for (const late of [`newdeadline:no:${id}`, `newdeadline:yes:${id}`, `calback:${id}`]) {
+      await tap(late);
+      assert.match(shown(), /letter\?$/);
+      assert.equal((await draft()).extracted.deadline, "2027-03-04");
+      assert.equal((await draft()).creating_step, "letter");
+    }
+  });
+
+  test(`${storage}: drafts from before this change keep working`, async () => {
+    const id = "manual:1700000000000";
+    const old = (step, extra = {}) => ({ extracted: { company: "Old", url: "https://example.com/old", location: "", ...extra }, post: {}, decision: {}, creating_step: step });
+    // Its calendar is already on the screen: every button of it still works.
+    for (const [data, deadline] of [[`calpick:2027:3:4:${id}`, "2027-03-04"], [`calnone:${id}`, null]]) {
+      await use(storage, { [id]: old("deadline") });
+      await tap(data);
+      assert.equal((await here())[id].extracted.deadline, deadline);
+      assert.match(shown(), /letter\?$/);
+    }
+    // Asked again with /new, it gets the new question.
+    await use(storage, { [id]: old("deadline") });
+    await say("/new", 70);
+    assert.equal(shown(), "Is there a deadline?");
+    await say("tomorrow", 71);
+    assert.match(telegram.at(-1).text, /use the buttons/);
+    // At the letter it finishes as before, and at the location it goes on.
+    await use(storage, { [id]: old("letter", { deadline: "2027-03-04" }) });
+    await tap(`newletter:true:${id}`);
+    assert.equal(events.at(-1).client_payload.deadline, "2027-03-04");
+    await use(storage, { [id]: old("location") });
+    await say("Jeddah", 72);
+    assert.equal(shown(), "Is there a deadline?");
+  });
+
+  test(`${storage}: a button of a cancelled draft changes nothing`, async () => {
+    const { id } = await startDraft("Riyadh");
+    await tap(`newcancel:${id}`);
+    const before = await here();
+    await tap(`newdeadline:no:${id}`);
+    assert.match(telegram.at(-1).text, /no longer being created/);
+    assert.deepEqual(await here(), before);
+  });
+
+  test(`${storage}: "Change deadline" on a review card still opens the calendar at once`, async () => {
+    await use(storage);
+    await tap("deadline:CH:1");
+    assert.ok(isCalendar());
+    await tap("calback:CH:1");
+    assert.deepEqual(buttons().slice(0, 3), ["approve:CH:1", "reject:CH:1", "deadline:CH:1"]);
+    assert.equal((await here())["CH:1"].extracted.deadline, "2027-01-01");
+  });
+
   test(`${storage}: Approve and Undo still go to GitHub Actions`, async () => {
     await use(storage);
     await tap("approve:CH:1");

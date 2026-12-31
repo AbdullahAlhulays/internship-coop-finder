@@ -695,7 +695,8 @@ export function validateFieldValue(field: EditableField, value: string): string 
 // in progress. Steps are asked in this fixed order:
 //
 //   company -> type (buttons) -> link -> location (skippable) ->
-//   deadline (the same calendar as everywhere else) -> letter (buttons)
+//   deadline (Yes/No; Yes opens the same calendar as everywhere else) ->
+//   letter (buttons)
 //
 // Company/link/location are collected as ordinary text replies, reusing
 // the SAME "is anything awaiting a reply" plumbing as the edit-a-field
@@ -715,9 +716,12 @@ export const CREATION_PROMPTS: Record<CreationStep, string> = {
   company: "Creating a new card. What's the company name?",
   link: "Application link?",
   location: "Location? (or tap Skip if unknown)",
-  deadline: "Deadline?",
+  deadline: "Is there a deadline?",
   letter: "Does it require an enrollment/proof-of-enrollment letter?",
 };
+
+// Shown above the calendar once the answer to the deadline question is Yes.
+export const CREATION_CALENDAR_PROMPT = "Pick the deadline:";
 
 export function nextCreationStep(step: CreationStep): CreationStep | "done" {
   const idx = CREATION_STEPS.indexOf(step);
@@ -756,10 +760,10 @@ export function isCancelCommand(text: string): boolean {
 // locally via the Contents API, never through GitHub Actions, since
 // each is just advancing a draft one step (or bailing out of it), not
 // touching companies.js/App.jsx.
-export const CREATION_ACTIONS = new Set(["newtype", "newletter", "newskip", "newcancel"]);
+export const CREATION_ACTIONS = new Set(["newtype", "newletter", "newskip", "newdeadline", "newcancel"]);
 
 // "newtype:VALUE:draftId", "newletter:VALUE:draftId", "newskip:draftId",
-// "newcancel:draftId" -- same colon-counting rules as the edit-flow
+// "newdeadline:yes|no:draftId", "newcancel:draftId" -- same colon-counting rules as the edit-flow
 // callbacks above (parseLeadingWords / parseCallbackData).
 
 export function newLetterCallback(value: string, draftId: string): string {
@@ -785,6 +789,18 @@ export function buildLetterChoiceKeyboard(draftId: string): InlineKeyboard {
   return {
     inline_keyboard: [
       ...choices.map((c) => [{ text: c.label, callback_data: newLetterCallback(c.value, draftId) }]),
+      [{ text: "Cancel", callback_data: withinLimit(`newcancel:${draftId}`) }],
+    ],
+  };
+}
+
+export function buildDeadlineQuestionKeyboard(draftId: string): InlineKeyboard {
+  return {
+    inline_keyboard: [
+      [
+        { text: "Yes", callback_data: withinLimit(`newdeadline:yes:${draftId}`) },
+        { text: "No", callback_data: withinLimit(`newdeadline:no:${draftId}`) },
+      ],
       [{ text: "Cancel", callback_data: withinLimit(`newcancel:${draftId}`) }],
     ],
   };
