@@ -56,11 +56,13 @@ import {
   buildConstrainedChoiceKeyboard,
   buildCreateDispatchPayload,
   buildFieldChoiceKeyboard,
+  buildFieldsKeyboard,
   buildDispatchPayload,
   buildLetterChoiceKeyboard,
   buildLocationPromptKeyboard,
   buildReopenPayload,
   CALENDAR_ACTIONS,
+  constrainedValue,
   CREATION_ACTIONS,
   CREATION_PROMPTS,
   CREATION_STEP_FIELD,
@@ -68,6 +70,7 @@ import {
   EDIT_ACTIONS,
   EditableField,
   FIELD_LABELS,
+  fieldValueFromText,
   formatCandidateCardMessage,
   formatIsoDate,
   isCancelCommand,
@@ -86,6 +89,7 @@ import {
   parseEditSet,
   parseNewChoice,
   REOPEN_ACTION,
+  toggleField,
   validateCreationValue,
   validateFieldValue,
 } from "./webhook-logic";
@@ -94,6 +98,7 @@ import {
   applyAwaitingEditPatch,
   applyCreationFieldAndAdvance,
   applyDeadlinePatch,
+  applyExtractedPatch,
   applyFieldValuePatch,
   clearAwaitingEdit,
   createDraft,
@@ -222,8 +227,10 @@ async function sendEditReplyPrompt(
   token: string,
   chatId: number | string,
   cardMessageId: number,
-  fieldLabel: string,
+  field: EditableField,
 ): Promise<void> {
+  const fieldLabel = FIELD_LABELS[field];
+  const hint = field === "roles" ? " Separate them with commas, or send - for none." : "";
   let response: Response;
   try {
     response = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
@@ -231,7 +238,7 @@ async function sendEditReplyPrompt(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: `Send the new ${fieldLabel.toLowerCase()} below. To cancel, tap Back on the card.`,
+        text: `Send the new ${fieldLabel.toLowerCase()} below.${hint} To cancel, tap Back on the card.`,
         reply_parameters: {
           message_id: cardMessageId,
           allow_sending_without_reply: true,
@@ -301,6 +308,10 @@ async function dispatchToGitHub(repo: string, ghToken: string, action: string, c
 function currentDeadlineOf(pending: PendingFile, candidateId: string): string | null {
   const raw = pending[candidateId]?.extracted?.deadline;
   return typeof raw === "string" ? raw : null;
+}
+
+function shownValue(value: unknown): string {
+  return Array.isArray(value) ? value.join(", ") : String(value ?? "");
 }
 
 function storedCardMessageId(record: PendingRecord | undefined): number | undefined {
@@ -444,7 +455,12 @@ async function handleLocalAction(
         const parsed = parseEditField(rest);
         if (!parsed || !isEditableField(parsed.field)) throw new Error("malformed edit-field button");
         const { field, candidateId } = parsed;
-        if (isConstrainedField(field)) {
+        if (field === "fields") {
+          const record = (await readPending(repo, ghToken))[candidateId];
+          if (!record) throw new PatchError(`${candidateId} is no longer pending`);
+          await answerCallbackQuery(token, callbackQueryId);
+          await editMessageReplyMarkup(token, chatId, messageId, buildFieldsKeyboard(record.extracted, candidateId));
+        } else if (isConstrainedField(field)) {
           await answerCallbackQuery(token, callbackQueryId);
           await editMessageReplyMarkup(token, chatId, messageId, buildConstrainedChoiceKeyboard(field, candidateId));
         } else {
@@ -459,8 +475,26 @@ async function handleLocalAction(
             await sendPlainMessage(token, chatId, editStateFailureMessage(err));
             return new Response("ok", { status: 200 });
           }
-          await sendEditReplyPrompt(token, chatId, messageId, FIELD_LABELS[field]);
+          await sendEditReplyPrompt(token, chatId, messageId, field);
         }
+        return new Response("ok", { status: 200 });
+      }
+
+      case "fld": {
+        const parsed = parseEditField(rest);
+        if (!parsed || !toggleField({}, parsed.field)) throw new Error("malformed fields button");
+        const { field: key, candidateId } = parsed;
+        const pending = await patchPending(repo, ghToken, `Telegram: fields for ${candidateId}`, (data) =>
+          applyExtractedPatch(data, candidateId, (extracted) => toggleField(extracted, key)!));
+        await answerCallbackQuery(token, callbackQueryId);
+        const { extracted, post } = pending[candidateId];
+        await editMessageText(
+          token,
+          chatId,
+          messageId,
+          formatCandidateCardMessage(candidateId, extracted, post),
+          buildFieldsKeyboard(extracted, candidateId),
+        );
         return new Response("ok", { status: 200 });
       }
 
@@ -468,7 +502,7 @@ async function handleLocalAction(
         const parsed = parseEditSet(rest);
         if (!parsed || !isEditableField(parsed.field)) throw new Error("malformed edit-set button");
         const { field, value, candidateId } = parsed;
-        const typedValue: unknown = field === "requires_letter" ? value === "true" : value;
+        const typedValue = constrainedValue(field, value);
         await answerCallbackQuery(token, callbackQueryId);
         let pending: PendingFile;
         try {
@@ -875,7 +909,7 @@ async function handleTextMessage(update: TelegramUpdate, token: string): Promise
       await sendPlainMessage(
         token,
         message.chat.id,
-        `Updated. ${FIELD_LABELS[appliedRetry.field]}: "${String(appliedRetry.value ?? "")}"`,
+        `Updated. ${FIELD_LABELS[appliedRetry.field]}: "${shownValue(appliedRetry.value)}"`,
       );
       return new Response("ok", { status: 200 });
     }
@@ -903,7 +937,7 @@ async function handleTextMessage(update: TelegramUpdate, token: string): Promise
     return new Response("ok", { status: 200 });
   }
 
-  const value = message.text.trim();
+  const value = fieldValueFromText(field, message.text);
   const cardMessageId = lookup.cardMessageId ?? storedCardMessageId(pending[candidateId]);
   let updated: PendingFile;
   try {
@@ -922,7 +956,7 @@ async function handleTextMessage(update: TelegramUpdate, token: string): Promise
   if (cardMessageId !== undefined) {
     await refreshPendingCard(token, message.chat.id, cardMessageId, candidateId, updated);
   }
-  await sendPlainMessage(token, message.chat.id, `Updated. ${FIELD_LABELS[field]}: "${value}"`);
+  await sendPlainMessage(token, message.chat.id, `Updated. ${FIELD_LABELS[field]}: "${shownValue(value)}"`);
   return new Response("ok", { status: 200 });
 }
 

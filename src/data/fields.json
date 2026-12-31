@@ -1,0 +1,14 @@
+{
+  "tech": { "en": "Technology", "ar": "التقنية" },
+  "engineering": { "en": "Engineering", "ar": "الهندسة" },
+  "finance": { "en": "Finance & accounting", "ar": "المالية والمحاسبة" },
+  "business": { "en": "Business & management", "ar": "إدارة الأعمال" },
+  "hr": { "en": "Human resources", "ar": "الموارد البشرية" },
+  "marketing": { "en": "Marketing & media", "ar": "التسويق والإعلام" },
+  "sales": { "en": "Sales & customer service", "ar": "المبيعات وخدمة العملاء" },
+  "supply_chain": { "en": "Supply chain & logistics", "ar": "سلاسل الإمداد واللوجستيات" },
+  "law": { "en": "Law", "ar": "القانون" },
+  "health": { "en": "Health", "ar": "الصحة" },
+  "design": { "en": "Design", "ar": "التصميم" },
+  "science_other": { "en": "Science & other majors", "ar": "العلوم وتخصصات أخرى" }
+}

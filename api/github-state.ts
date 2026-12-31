@@ -256,6 +256,19 @@ export function applyDeadlinePatch(data: PendingFile, candidateId: string, isoDa
   };
 }
 
+/** Changes some of a card's values, worked out from its current ones. */
+export function applyExtractedPatch(
+  data: PendingFile,
+  candidateId: string,
+  change: (extracted: Record<string, unknown>) => Record<string, unknown>,
+): PendingFile {
+  const record = requireRecord(data, candidateId);
+  return {
+    ...data,
+    [candidateId]: { ...record, extracted: { ...record.extracted, ...change(record.extracted) } },
+  };
+}
+
 export function applyAwaitingEditPatch(
   data: PendingFile,
   candidateId: string,

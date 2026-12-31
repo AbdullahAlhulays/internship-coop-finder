@@ -138,7 +138,9 @@ def _auth_headers() -> dict:
     return {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
 
 
-def call_model(prompt: str, *, system_prompt: str | None = None) -> str:
+def call_model(
+    prompt: str, *, system_prompt: str | None = None, model: str | None = None, max_tokens: int | None = None
+) -> str:
     """Send one prompt to Groq, return the raw text reply.
 
     This is the only function in the codebase that talks to an AI
@@ -146,17 +148,18 @@ def call_model(prompt: str, *, system_prompt: str | None = None) -> str:
     providers again later means rewriting this one function and
     list_models() below, nothing else.
     """
+    model = model or DEFAULT_MODEL
     body: dict[str, Any] = {
-        "model": DEFAULT_MODEL,
+        "model": model,
         "temperature": 0,
-        "max_completion_tokens": DEFAULT_MAX_COMPLETION_TOKENS,
+        "max_completion_tokens": max_tokens or DEFAULT_MAX_COMPLETION_TOKENS,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": system_prompt or SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
         ],
     }
-    if _supports_reasoning_effort(DEFAULT_MODEL) and DEFAULT_REASONING_EFFORT:
+    if _supports_reasoning_effort(model) and DEFAULT_REASONING_EFFORT:
         body["reasoning_effort"] = DEFAULT_REASONING_EFFORT
 
     try:
@@ -195,7 +198,7 @@ def call_model(prompt: str, *, system_prompt: str | None = None) -> str:
         )
     if response.status_code in (404, 410):
         raise ModelError(
-            f"Model {DEFAULT_MODEL!r} is not available (HTTP {response.status_code}). "
+            f"Model {model!r} is not available (HTTP {response.status_code}). "
             "Run this to see what's currently live:\n"
             "    python extract.py --list-models\n"
             'Then: $env:EXTRACT_MODEL = "the-id-you-found"',
@@ -281,7 +284,7 @@ Return ONLY a single JSON object, no other text, matching this shape:
 {
   "is_opportunity": boolean,
   "reason_excluded": string or null,
-  "type": "internship" | "coop" | "internship_or_coop" | "job" | "training" | null,
+  "type": "internship" | "coop" | "internship_or_coop" | "tamheer" | "job" | "training" | null,
   "company": string or null,
   "title": string or null,
   "description": {"en": string or null, "ar": string or null} or null,
@@ -302,8 +305,9 @@ Rules, in order of importance:
    pitch); posts that are only hashtags or emoji with no real content;
    general news, greetings, or reposted ads unrelated to a specific
    opening; a plain full-time job posting with no internship/co-op
-   framing at all (this site covers internships and co-op training
-   only, not general employment). Set reason_excluded to a short
+   framing at all (this site covers internships, co-op training and
+   Tamheer only, not general employment). A Tamheer (تمهير) opening at
+   an employer IS an opportunity, even though it is for graduates. Set reason_excluded to a short
    phrase explaining why, and leave the other fields null.
 
 2. Do not classify type by the literal word "تدريب" alone — it is
@@ -311,6 +315,7 @@ Rules, in order of importance:
    category by default. Use these mappings:
      - "تدريب صيفي" (summer training) at a named employer -> internship
      - "تدريب تعاوني" (cooperative training) -> coop
+     - "تمهير" / "Tamheer" with no co-op or summer training offered -> tamheer
      - just "تدريب" with no qualifier making it clear which one -> internship_or_coop
      - a genuine full-time job/employment posting ("وظيفة" / "دوام")
        with no internship or co-op angle -> this is not an opportunity
@@ -424,7 +429,7 @@ def build_user_prompt(text: str, posted_at: str | None, links: list[str] | None)
 
 # ---------------------------------------------------------------- schema
 
-VALID_TYPES = {"internship", "coop", "internship_or_coop", "job", "training", None}
+VALID_TYPES = {"internship", "coop", "internship_or_coop", "tamheer", "job", "training", None}
 VALID_CONTACT_TYPES = {"whatsapp", "phone", "email"}
 REQUIRED_KEYS = {
     "is_opportunity", "reason_excluded", "type", "company", "title", "description", "url",
@@ -434,15 +439,15 @@ REQUIRED_KEYS = {
 
 # The model's internal type stays a controlled enum (easier to validate
 # and dedupe on) — this is the only place that maps it to the literal
-# strings Abood's site expects. Confirmed 2026-08-09 by inspecting the
-# real repo: these THREE strings are the entire valid set. There is no
-# "Job" and no bare "Training" — the site is internship/co-op only.
+# strings Abood's site expects. There is no "Job" and no bare "Training":
+# the site is internship, co-op and Tamheer only.
 # "job" and "training" map to None on purpose: see route() below,
 # which refuses to publish anything TYPE_DISPLAY can't resolve.
 TYPE_DISPLAY = {
     "internship": "Internship",
     "coop": "CO-OP Training",
     "internship_or_coop": "Internship / CO-OP Training",
+    "tamheer": "Tamheer",
     "job": None,
     "training": None,
     None: None,
@@ -467,6 +472,11 @@ class Extracted:
     confidence: float
     description: dict[str, str] | None = None
     evidence: dict[str, Any] = field(default_factory=dict)
+    # Filled in by sort_listing.py, and editable on the review card.
+    program: str = "internship_coop"
+    fields: list[str] = field(default_factory=list)
+    roles: list[str] = field(default_factory=list)
+    all_majors: bool = False
 
     @property
     def needs_review(self) -> bool:
@@ -486,7 +496,7 @@ class Extracted:
             return "skip"
         if TYPE_DISPLAY.get(self.type) is None:
             # A plain job posting or a genuine paid-training program —
-            # this site only covers internships and co-ops. The prompt
+            # this site only covers internships, co-ops and Tamheer. The prompt
             # is told to set is_opportunity: false for these already;
             # this is the backstop in case the model slips.
             return "skip"
@@ -539,6 +549,14 @@ def to_card(extracted: Extracted, added_at: str | None = None) -> dict:
     }
     if extracted.location:
         card["location"] = extracted.location
+    if extracted.program == "tamheer":
+        card["program"] = extracted.program
+    if extracted.fields:
+        card["fields"] = list(extracted.fields)
+    if extracted.roles:
+        card["roles"] = list(extracted.roles)
+    if extracted.all_majors:
+        card["allMajors"] = True
     if extracted.deadline:
         card["deadline"] = extracted.deadline
     if extracted.requires_letter:

@@ -26,6 +26,7 @@ from typing import Any, Callable
 import requests
 
 from _console import use_utf8_stdout
+from sort_listing import FIELDS, TAMHEER
 
 use_utf8_stdout()
 
@@ -125,6 +126,18 @@ def deadline_warning(extracted, post: dict | None = None) -> str | None:
     return None
 
 
+def _sorting_lines(extracted) -> list[str]:
+    """Program, fields and roles. Mirrored by webhook-logic.ts."""
+    fields = [FIELDS[key]["en"] for key in extracted.fields if key in FIELDS]
+    if extracted.all_majors:
+        fields.append("All majors")
+    return [
+        f"Program: {'Tamheer' if extracted.program == TAMHEER else 'Internship / CO-OP'}",
+        f"Fields: {_esc(', '.join(fields) or 'Not specified')}",
+        f"Roles: {_esc(', '.join(extracted.roles) or 'Not specified')}",
+    ]
+
+
 def format_card_message(extracted, post: dict | None = None) -> str:
     """extracted is an extract.Extracted. post is optional source
     metadata: {"channel": ..., "permalink": ..., "posted_at": ...},
@@ -135,6 +148,7 @@ def format_card_message(extracted, post: dict | None = None) -> str:
     ]
     if extracted.location:
         lines.append(f"Location: {_esc(extracted.location)}")
+    lines += _sorting_lines(extracted)
     descriptions = extracted.description or {}
     english_description = descriptions.get("en")
     arabic_description = descriptions.get("ar")

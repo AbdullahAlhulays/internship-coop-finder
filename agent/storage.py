@@ -78,9 +78,12 @@ RECORD_FILES = {"pending": PENDING_PATH, "link_checks": LINK_CHECKS_PATH, "publi
 BUSY = 75  # exit code of `run`: the script worked, but its changes were not saved
 TIMEOUT = 60
 TIME_FIELDS = ("addedAt", "contentUpdatedAt", "lastVerifiedAt")
+# Written only when they say something: these values mean the same as nothing.
+DEFAULTS = {"isClosed": False, "program": "internship_coop", "fields": [], "roles": [], "allMajors": False}
 CARD_FIELDS = {
     "name", "logo", "location", "applicationLink", "isClosed", "openingDate", "deadline",
-    "deadlineTime", "bio", "description", "requiresLetter", "pageSlug", *TIME_FIELDS,
+    "deadlineTime", "bio", "description", "requiresLetter", "pageSlug", "program", "fields", "roles", "allMajors",
+    *TIME_FIELDS,
 }
 
 
@@ -164,10 +167,10 @@ def read_records(source: str) -> list[dict]:
 
 def canon(card: dict | None) -> dict | None:
     """A card in one comparable form. "Not closed" can be written two
-    ways, and the same moment can be written in any time zone."""
+    ways (see DEFAULTS), and the same moment in any time zone."""
     if card is None:
         return None
-    out = {k: v for k, v in card.items() if v is not None and not (k == "isClosed" and not v)}
+    out = {k: v for k, v in card.items() if v is not None and not (k in DEFAULTS and v == DEFAULTS[k])}
     for field in TIME_FIELDS:
         if field in out:
             moment = datetime.fromisoformat(out[field].replace("Z", "+00:00"))

@@ -34,6 +34,7 @@ from clean_link import clean_new_link, strip_stray_ending
 from dedupe import decide
 from extract import Extracted, to_card
 from notify import send_candidate, send_result
+from sort_listing import sort_extracted
 from read_companies import ReadCompaniesError, read_companies
 from state import (
     DELIVERY_QUEUED,
@@ -85,6 +86,7 @@ def create_candidate(
     send_candidate_fn=send_candidate,
     send_result_fn=send_result,
     clean_link_fn=clean_new_link,
+    sort_fn=sort_extracted,
 ) -> None:
     """The injectable *_fn parameters exist for the same reason every
     other step in this pipeline has them: offline testing against
@@ -142,6 +144,8 @@ def create_candidate(
             raise CreateError(detail) from exc
         if existing_extracted.url == strip_stray_ending(url):
             extracted.url = existing_extracted.url  # cleaned the first time
+        for name in ("program", "fields", "roles", "all_majors"):  # sorted the first time
+            setattr(extracted, name, getattr(existing_extracted, name))
         if existing_extracted != extracted:
             detail = f"{draft_id} already exists with different fields -- refusing to overwrite it"
             send_result_fn(draft_id, applied=False, detail=detail)
@@ -172,6 +176,9 @@ def create_candidate(
         detail = f"this looks like a duplicate of an existing card on the site: {decision.reason}"
         send_result_fn(draft_id, applied=False, detail=detail)
         raise CreateError(detail)
+
+    # There is no ad text, so this reads the application page.
+    sort_fn(extracted, "")
 
     post = {"channel": "manual", "message_id": None, "posted_at": now_iso, "permalink": None}
 

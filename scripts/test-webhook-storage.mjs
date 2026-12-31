@@ -3,7 +3,8 @@
 // to a local stack, that real database is used instead of the fake one.
 // Run: npm run test:webhook
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after, beforeEach } from "node:test";
@@ -137,6 +138,47 @@ for (const storage of ["github", "supabase"]) {
     assert.equal(edited.awaiting_edit, undefined);
   });
 
+  test(`${storage}: fields are turned on and off with buttons`, async () => {
+    await use(storage, { "cooptraning_inksa:123456": card("One"), "CH:2": card("Two") });
+    const id = "cooptraning_inksa:123456";
+    const labels = () => telegram.at(-1).reply_markup.inline_keyboard.flat().map((button) => button.text);
+    await tap(`editfield:fields:${id}`);
+    assert.ok(labels().includes("✅ Not specified") && labels().includes("Supply chain & logistics"));
+    for (const key of ["law", "supply_chain", "tech", "law", "all"]) await tap(`fld:${key}:${id}`);
+    let { extracted } = (await here())[id];
+    assert.deepEqual([extracted.fields, extracted.all_majors], [["tech", "supply_chain"], true]);
+    assert.match(telegram.at(-1).text, /Fields: Technology, Supply chain &amp; logistics, All majors\n/);
+    assert.ok(labels().includes("✅ Technology") && labels().includes("Law") && labels().includes("✅ All majors"));
+    await tap(`editcancel:${id}`);
+    assert.ok(labels().includes("✅ Approve"));
+    await tap(`fld:none:${id}`);
+    ({ extracted } = (await here())[id]);
+    assert.deepEqual([extracted.fields, extracted.all_majors], [[], false]);
+    assert.match(telegram.at(-1).text, /Fields: Not specified\n/);
+    await tap(`fld:cooking:${id}`);
+    assert.deepEqual((await here())[id].extracted.fields, []);
+    assert.deepEqual((await here())["CH:2"], card("Two"));
+  });
+
+  test(`${storage}: program is a choice, roles are a reply`, async () => {
+    await use(storage);
+    await tap("editset:program:tamheer:CH:1");
+    assert.equal((await here())["CH:1"].extracted.program, "tamheer");
+    assert.match(telegram.at(-1).text, /Program: Tamheer\n/);
+    await tap("editset:program:coop:CH:1");
+    assert.equal((await here())["CH:1"].extracted.program, "internship_coop");
+    await tap("editfield:roles:CH:1");
+    assert.match(telegram.at(-1).text, /commas/);
+    await say("محلل بيانات،  Web  Developer, Web Developer", 60);
+    assert.deepEqual((await here())["CH:1"].extracted.roles, ["محلل بيانات", "Web Developer"]);
+    assert.match(telegram.at(-1).text, /محلل بيانات, Web Developer/);
+    await tap("editfield:roles:CH:1");
+    await say("x".repeat(81), 61);
+    assert.match(telegram.at(-1).text, /up to 80 characters/);
+    await say("-", 62);
+    assert.deepEqual((await here())["CH:1"].extracted.roles, []);
+  });
+
   test(`${storage}: /new, then /cancel`, async () => {
     await use(storage);
     await say("/new");
@@ -168,6 +210,29 @@ for (const storage of ["github", "supabase"]) {
     assert.deepEqual([extracted.location, extracted.deadline], ["Abha", "2027-03-04"]);
   });
 }
+
+test("the bot, the site and the scanner show the same fields and the same card", async () => {
+  await build({ entryPoints: ["api/webhook-logic.ts"], bundle: true, format: "esm", outfile: join(dir, "logic.mjs"), logLevel: "error" });
+  const logic = await import(pathToFileURL(join(dir, "logic.mjs")).href);
+  const fields = JSON.parse(await readFile("src/data/fields.json", "utf8"));
+  assert.deepEqual(Object.entries(logic.FIELD_NAMES), Object.entries(fields).map(([key, name]) => [key, name.en]));
+  const longest = `cooptraning_inksa:${"9".repeat(10)}`;
+  logic.buildFieldsKeyboard({}, longest); // throws when a button is over Telegram's 64 bytes
+  logic.buildFieldChoiceKeyboard(longest);
+  logic.buildConstrainedChoiceKeyboard("program", longest);
+  const extracted = {
+    is_opportunity: true, reason_excluded: null, type: "tamheer", company: "A & B", title: null, url: "https://a.example/1",
+    contact: null, requires_letter: false, deadline: null, deadline_raw: null, location: "Riyadh", confidence: 1,
+    program: "tamheer", fields: ["law", "supply_chain"], roles: ["محلل", "<Lead>"], all_majors: true,
+  };
+  for (const card of [extracted, { ...extracted, program: "internship_coop", fields: [], roles: [], all_majors: false }]) {
+    const python = spawnSync("python", ["-X", "utf8", "-c",
+      "import json,sys; sys.path.insert(0,'agent'); from extract import Extracted; from notify import format_card_message; print(format_card_message(Extracted(**json.load(sys.stdin))), end='')"],
+    { input: JSON.stringify(card), encoding: "utf8" });
+    assert.equal(python.status, 0, python.stderr);
+    assert.equal(logic.formatPendingCardMessage(card), python.stdout.replaceAll("\r", ""));
+  }
+});
 
 test("a tap in the middle of the switch lands in Supabase, not in the old file", async () => {
   await use("github");

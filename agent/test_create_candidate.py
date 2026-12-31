@@ -4,10 +4,14 @@
 from __future__ import annotations
 
 import tempfile
+from functools import partial
 from pathlib import Path
 
 from create_candidate import CreateError, create_candidate, send_pending_candidate
 from state import DELIVERY_QUEUED, DELIVERY_SENT, delivery_status_of, load_pending
+
+# Sorting has its own tests; without this it would open real pages.
+create_candidate = partial(create_candidate, sort_fn=lambda extracted, text: None)
 
 
 checks = 0
