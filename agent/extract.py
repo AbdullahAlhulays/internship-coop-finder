@@ -139,7 +139,8 @@ def _auth_headers() -> dict:
 
 
 def call_model(
-    prompt: str, *, system_prompt: str | None = None, model: str | None = None, max_tokens: int | None = None
+    prompt: str, *, system_prompt: str | None = None, model: str | None = None, max_tokens: int | None = None,
+    json_mode: bool = True,
 ) -> str:
     """Send one prompt to Groq, return the raw text reply.
 
@@ -147,6 +148,10 @@ def call_model(
     provider. Everything else works with plain Python data. Swapping
     providers again later means rewriting this one function and
     list_models() below, nothing else.
+
+    json_mode makes Groq refuse an answer that isn't valid JSON. For some
+    posts the model makes the same mistake every time, so a retry has to
+    turn it off; validate() checks the answer either way.
     """
     model = model or DEFAULT_MODEL
     body: dict[str, Any] = {
@@ -159,6 +164,8 @@ def call_model(
             {"role": "user", "content": prompt},
         ],
     }
+    if not json_mode:
+        del body["response_format"]
     if _supports_reasoning_effort(model) and DEFAULT_REASONING_EFFORT:
         body["reasoning_effort"] = DEFAULT_REASONING_EFFORT
 
@@ -696,6 +703,7 @@ def extract_opportunity(
     posted_at: str | None = None,
     links: list[str] | None = None,
     model_fn=call_model,
+    json_mode: bool = True,
 ) -> Extracted:
     """Run one post through the model and return a validated result.
 
@@ -704,7 +712,7 @@ def extract_opportunity(
     call.
     """
     prompt = build_user_prompt(text, posted_at, links)
-    raw_reply = model_fn(prompt)
+    raw_reply = model_fn(prompt) if json_mode else model_fn(prompt, json_mode=False)
     cleaned = strip_code_fences(raw_reply)
 
     try:

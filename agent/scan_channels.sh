@@ -6,9 +6,11 @@ set -euo pipefail
 
 CREATED_IDS_FILE="$RUNNER_TEMP/created-ids.txt"
 FAILURE_COUNT_FILE="$RUNNER_TEMP/extraction-failures.txt"
+FAILURE_REASONS_FILE="$RUNNER_TEMP/extraction-failure-reasons.txt"
 
 : > "$CREATED_IDS_FILE"
 echo 0 > "$FAILURE_COUNT_FILE"
+: > "$FAILURE_REASONS_FILE"
 
 for channel in $CHANNELS; do
   if [[ ! "$channel" =~ ^[A-Za-z0-9_]+$ ]]; then
@@ -21,12 +23,14 @@ for channel in $CHANNELS; do
   python agent/run.py \
     --channel "$channel" \
     --limit "$POST_LIMIT" \
+    --pages "${LOOK_BACK_PAGES:-3}" \
     --defer-send \
     --extraction-attempts 3 \
     --created-ids-file "$ids_json" \
     --summary-file "$summary_json"
 
   jq -r '.[]' "$ids_json" >> "$CREATED_IDS_FILE"
+  jq -r '.failures[]' "$summary_json" >> "$FAILURE_REASONS_FILE"
   current_failures=$(cat "$FAILURE_COUNT_FILE")
   channel_failures=$(jq -r '.failed' "$summary_json")
   echo $((current_failures + channel_failures)) > "$FAILURE_COUNT_FILE"
