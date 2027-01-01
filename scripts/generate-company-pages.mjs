@@ -11,7 +11,7 @@ import { getLocalizedCompanyDescription, getLocalizedLocation } from "../src/uti
 import {
   getCanonicalUrl,
   getCompanyPageDescription,
-  getCompanyPageTitle,
+  getCompanyPageTitles,
   getPublishableCompanyPageEntries,
   getCompanyPath,
   getHomePageDescription,
@@ -19,6 +19,7 @@ import {
   getRestoredArabicCompanyName,
   hasRestoredCompanyPage,
 } from "../src/utils/companyRoutes.js";
+import { getFieldSummary, getTamheerPath, isOnMainList, isTamheer } from "../src/utils/fields.js";
 import {
   getSitePageEntries,
   getSitePagePath,
@@ -27,6 +28,10 @@ import {
 const distDirectory = fileURLToPath(new URL("../dist", import.meta.url));
 const template = await readFile(path.join(distDirectory, "index.html"), "utf8");
 const publishedCompanies = getPublishableCompanyPageEntries(companies);
+const titles = {
+  en: getCompanyPageTitles(publishedCompanies, "en"),
+  ar: getCompanyPageTitles(publishedCompanies, "ar"),
+};
 
 function escapeHtml(value) {
   return value
@@ -60,15 +65,24 @@ function replaceMeta(document, attribute, key, content) {
   );
 }
 
-function renderHomeFallback(locale) {
+function link(href, text) {
+  return `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
+}
+
+/** The main list, or the Tamheer list. Each links to the other. */
+function renderListFallback(locale, tamheer) {
   const messages = getMessages(locale);
+  const page = tamheer
+    ? { ...messages.tamheer, other: link(locale === "ar" ? "/ar" : "/", messages.companyPage.allOpportunities) }
+    : { title: messages.seo.homeTitle, description: messages.seo.homeDescription, other: link(getTamheerPath(locale), messages.tamheer.back) };
   const links = publishedCompanies
+    .filter(({ company }) => (tamheer ? isTamheer(company) : isOnMainList(company)))
     .map(({ company, slug }) =>
       `<li><a href="${escapeHtml(getCompanyPath(slug, locale))}">${escapeHtml(getEnglishCompanyName(company.name))}</a></li>`,
     )
     .join("");
 
-  return `<main><h1>${escapeHtml(messages.seo.homeTitle)}</h1><p>${escapeHtml(messages.seo.homeDescription)}</p><nav aria-label="${escapeHtml(messages.companyPage.allOpportunities)}"><ul>${links}</ul></nav></main>`;
+  return `<main>${page.other}<h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description)}</p><nav aria-label="${escapeHtml(messages.companyPage.allOpportunities)}"><ul>${links}</ul></nav></main>`;
 }
 
 function renderInformationFallback(content, locale) {
@@ -128,6 +142,11 @@ function renderCompanyFallback(company, locale, slug) {
   const letter = company.requiresLetter
     ? `<p>${locale === "ar" ? "خطاب الجامعة مطلوب" : "University letter required"}</p>`
     : "";
+  const fieldNames = getFieldSummary(company, locale, messages);
+  const fields = fieldNames ? `<p>${escapeHtml(`${messages.fields.label}: ${fieldNames}`)}</p>` : "";
+  const roles = company.roles?.length
+    ? `<p>${escapeHtml(`${messages.fields.roles}: ${company.roles.join(locale === "ar" ? "، " : ", ")}`)}</p>`
+    : "";
   const verified = company.lastVerifiedAt
     ? `<p>${locale === "ar" ? "آخر تحقق" : "Last verified"}: <time datetime="${escapeHtml(company.lastVerifiedAt)}">${escapeHtml(company.lastVerifiedAt.slice(0, 10))}</time></p>`
     : "";
@@ -141,7 +160,7 @@ function renderCompanyFallback(company, locale, slug) {
     locale === "ar" && hasRestoredCompanyPage(company)
       ? getRestoredArabicCompanyName(company)
       : getEnglishCompanyName(company.name);
-  return `<main><a href="${locale === "ar" ? "/ar" : "/"}">${escapeHtml(messages.companyPage.allOpportunities)}</a><article><h1>${escapeHtml(messages.companyPage.heading(name))}</h1>${location}${closed}${deadline}${letter}${verified}${sections}${overviewHtml}${application}</article></main>`;
+  return `<main><a href="${locale === "ar" ? "/ar" : "/"}">${escapeHtml(messages.companyPage.allOpportunities)}</a>${isTamheer(company) ? ` ${link(getTamheerPath(locale), messages.tamheer.back)}` : ""}<article><h1>${escapeHtml((isOnMainList(company) ? messages.companyPage : messages.tamheer).heading(name))}</h1>${location}${closed}${deadline}${fields}${roles}${letter}${verified}${sections}${overviewHtml}${application}</article></main>`;
 }
 
 function renderDocument({
@@ -235,7 +254,7 @@ await writeLocalizedPage(
     canonicalPath: "/",
     englishPath: "/",
     arabicPath: "/ar",
-    bodyHtml: renderHomeFallback("en"),
+    bodyHtml: renderListFallback("en", false),
     websiteSchema: true,
   }),
 );
@@ -249,10 +268,27 @@ await writeLocalizedPage(
     canonicalPath: "/ar",
     englishPath: "/",
     arabicPath: "/ar",
-    bodyHtml: renderHomeFallback("ar"),
+    bodyHtml: renderListFallback("ar", false),
     websiteSchema: true,
   }),
 );
+
+await Promise.all(["en", "ar"].map((locale) => {
+  const { title, description } = getMessages(locale).tamheer;
+
+  return writeLocalizedPage(
+    `${getTamheerPath(locale).slice(1)}.html`,
+    renderDocument({
+      locale,
+      title,
+      description,
+      canonicalPath: getTamheerPath(locale),
+      englishPath: getTamheerPath("en"),
+      arabicPath: getTamheerPath("ar"),
+      bodyHtml: renderListFallback(locale, true),
+    }),
+  );
+}));
 
 await Promise.all(
   getSitePageEntries().map(({ locale, page, path: pagePath }) => {
@@ -290,7 +326,7 @@ await Promise.all(
         path.join("companies", `${slug}.html`),
         renderDocument({
           locale: "en",
-          title: getCompanyPageTitle(company, "en"),
+          title: titles.en.get(slug),
           description: getCompanyPageDescription(company, "en"),
           canonicalPath: englishPath,
           englishPath,
@@ -303,7 +339,7 @@ await Promise.all(
         path.join("ar", "companies", `${slug}.html`),
         renderDocument({
           locale: "ar",
-          title: getCompanyPageTitle(company, "ar"),
+          title: titles.ar.get(slug),
           description: getCompanyPageDescription(company, "ar"),
           canonicalPath: arabicPath,
           englishPath,

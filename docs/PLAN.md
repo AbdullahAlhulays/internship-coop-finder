@@ -55,9 +55,16 @@ the owner's OK before any code is written.
 - No roles or majors in the post: read the application page or the form's
   questions, only to find them. This must never block publishing. Still none:
   "Not specified / غير محدد". Never guess from the company.
-- Multi-select chips with counts. Under a field show exact matches, then "All
-  majors", then "Not specified" at the bottom.
-- Separate /tamheer page and navbar link in both languages.
+- One "Field / المجال" button next to the search box opens a list of
+  checkboxes, on phones a panel from the bottom. Each field shows its number of
+  open listings, highest first; fields with 0 are hidden and "Not specified" is
+  last. The chosen fields show as tags with ✕ and "Clear all", and stay chosen
+  when the student opens a listing and comes back.
+- Under a field show exact matches, then "All majors", then "Not specified" in
+  its own group.
+- Separate /tamheer page and navbar link in both languages, with the same
+  button once 5 or more listings are open there. A listing that offers both
+  Tamheer and CO-OP is on both pages.
 
 ## STEP 4 - Logos and duplicates
 

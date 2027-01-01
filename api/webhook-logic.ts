@@ -38,7 +38,7 @@ export const HANDLED_ACTIONS = new Set(["approve", "reject"]);
 // navigation/selection within that calendar.
 export const CALENDAR_ACTIONS = new Set(["deadline", "cal", "calpick", "calnone", "calback", "calnoop"]);
 // "edit" is likewise the already-deployed entry-point button name.
-export const EDIT_ACTIONS = new Set(["edit", "editfield", "editset", "editcancel"]);
+export const EDIT_ACTIONS = new Set(["edit", "editfield", "editset", "editcancel", "fld"]);
 
 export function isHandledAction(action: string): boolean {
   return HANDLED_ACTIONS.has(action);
@@ -262,9 +262,10 @@ export function formatIsoDate(year: number, month: number, day: number): string 
 
 // "edit:candidateId" -> show the field-choice keyboard.
 // "editfield:FIELD:candidateId" -> either shows a constrained-choice
-//   keyboard (type, requiresLetter) or starts a free-text prompt
-//   (name, location, url, localized descriptions) by writing
-//   awaiting_edit into pending.json.
+//   keyboard (program, requiresLetter), opens the fields keyboard, or
+//   starts a free-text prompt (name, location, roles, url, localized
+//   descriptions) by writing awaiting_edit into pending.json.
+// "fld:KEY:candidateId" -> turns one field on or off, saved at once.
 // "editset:FIELD:VALUE:candidateId" -> commits a constrained choice
 //   directly, no free text involved, so it can never hold an invalid
 //   value.
@@ -273,6 +274,9 @@ export function formatIsoDate(year: number, month: number, day: number): string 
 export const EDITABLE_FIELDS = [
   "company",
   "location",
+  "program",
+  "fields",
+  "roles",
   "url",
   "description_en",
   "description_ar",
@@ -283,6 +287,9 @@ export type EditableField = (typeof EDITABLE_FIELDS)[number];
 export const FIELD_LABELS: Record<EditableField, string> = {
   company: "Company name",
   location: "Location",
+  program: "Program",
+  fields: "Fields",
+  roles: "Roles",
   url: "Application link",
   description_en: "Description (English)",
   description_ar: "Description (Arabic)",
@@ -298,9 +305,15 @@ export const CONSTRAINED_CHOICES: Partial<Record<EditableField, { value: string;
     { value: "true", label: "Yes" },
     { value: "false", label: "No" },
   ],
+  // "coop" stands for the stored "internship_coop": buttons have 64 bytes.
+  program: [
+    { value: "coop", label: "Internship / CO-OP" },
+    { value: "tamheer", label: "Tamheer" },
+    { value: "both", label: "Both" },
+  ],
 };
 
-export type ConstrainedField = "requires_letter";
+export type ConstrainedField = "requires_letter" | "program";
 
 // The predicate narrows to ConstrainedField specifically, not the
 // broader EditableField -- narrowing to EditableField here would make
@@ -324,6 +337,97 @@ export function editFieldCallback(field: EditableField, candidateId: string): st
 
 export function editSetCallback(field: EditableField, value: string, candidateId: string): string {
   return withinLimit(`editset:${field}:${value}:${candidateId}`);
+}
+
+/** What a tapped choice is stored as. */
+export function constrainedValue(field: EditableField, value: string): unknown {
+  if (field === "requires_letter") return value === "true";
+  if (field === "program") return value === "tamheer" || value === "both" ? value : "internship_coop";
+  return value;
+}
+
+// ------------------------------------------------------- fields and roles
+
+/** Same keys, order and English names as src/data/fields.json; a test
+ * keeps them equal. */
+export const FIELD_NAMES: Record<string, string> = {
+  tech: "Technology",
+  engineering: "Engineering",
+  finance: "Finance & accounting",
+  business: "Business & management",
+  hr: "Human resources",
+  marketing: "Marketing & media",
+  sales: "Sales & customer service",
+  supply_chain: "Supply chain & logistics",
+  law: "Law",
+  health: "Health",
+  design: "Design",
+  science_other: "Science & other majors",
+};
+
+function stringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+}
+
+/** One tap on the fields keyboard: a field, "all" (All majors) or "none"
+ * (Not specified). Returns the parts of `extracted` that change. */
+export function toggleField(extracted: Record<string, unknown>, key: string): Record<string, unknown> | null {
+  if (key === "none") return { fields: [], all_majors: false };
+  if (key === "all") return { all_majors: extracted.all_majors !== true };
+  if (!Object.hasOwn(FIELD_NAMES, key)) return null;
+  const chosen = new Set(stringList(extracted.fields));
+  if (!chosen.delete(key)) chosen.add(key);
+  return { fields: Object.keys(FIELD_NAMES).filter((name) => chosen.has(name)) };
+}
+
+/** Every field as an on/off button. Each tap is saved at once, so Done
+ * only goes back ("editcancel" clears nothing here). */
+export function buildFieldsKeyboard(extracted: Record<string, unknown>, candidateId: string): InlineKeyboard {
+  const chosen = stringList(extracted.fields);
+  const button = (key: string, name: string, on: boolean): InlineButton => ({
+    text: `${on ? "✅ " : ""}${name}`,
+    callback_data: withinLimit(`fld:${key}:${candidateId}`),
+  });
+  const buttons = Object.entries(FIELD_NAMES).map(([key, name]) => button(key, name, chosen.includes(key)));
+  const rows: InlineButton[][] = [];
+  for (let i = 0; i < buttons.length; i += 2) rows.push(buttons.slice(i, i + 2));
+  rows.push([
+    button("all", "All majors", extracted.all_majors === true),
+    button("none", "Not specified", chosen.length === 0 && extracted.all_majors !== true),
+  ]);
+  rows.push([{ text: "Done", callback_data: withinLimit(`editcancel:${candidateId}`) }]);
+  return { inline_keyboard: rows };
+}
+
+const MAX_ROLES = 12;
+const MAX_ROLE_LENGTH = 80;
+
+/** "Data Analyst, Web Developer" -> a list. "-" means no roles. */
+export function parseRoles(text: string): string[] {
+  if (text.trim() === "-") return [];
+  const roles = text.split(/[,،\n]/).map((role) => role.trim().replace(/\s+/g, " ")).filter(Boolean);
+  return [...new Set(roles)];
+}
+
+/** What a text reply is stored as. */
+export function fieldValueFromText(field: EditableField, text: string): unknown {
+  return field === "roles" ? parseRoles(text) : text.trim();
+}
+
+/** Same names as PROGRAM_NAMES in agent/sort_listing.py. */
+function programName(program: unknown): string {
+  if (program === "tamheer") return "Tamheer";
+  return program === "both" ? "Both (Internship / CO-OP and Tamheer)" : "Internship / CO-OP";
+}
+
+function sortingLines(extracted: Record<string, unknown>): string[] {
+  const fields = stringList(extracted.fields).filter((key) => Object.hasOwn(FIELD_NAMES, key)).map((key) => FIELD_NAMES[key]);
+  if (extracted.all_majors === true) fields.push("All majors");
+  return [
+    `Program: ${programName(extracted.program)}`,
+    `Fields: ${escapeTelegramHtml(fields.join(", ") || "Not specified")}`,
+    `Roles: ${escapeTelegramHtml(stringList(extracted.roles).join(", ") || "Not specified")}`,
+  ];
 }
 
 export interface ParsedEditField {
@@ -463,6 +567,7 @@ export function formatPendingCardMessage(
   ];
 
   if (location) lines.push(`Location: ${escapeTelegramHtml(location)}`);
+  lines.push(...sortingLines(extracted));
   if (englishDescription) {
     lines.push(`Description (English): ${escapeTelegramHtml(descriptionPreview(englishDescription))}`);
   }
@@ -564,6 +669,13 @@ function tooLongMessage(label: string, limit: number, cancelInstruction: string)
 export function validateFieldValue(field: EditableField, value: string): string | null {
   const trimmed = value.trim();
   if (!trimmed) return "That's empty -- reply with the new value, or tap Back to cancel.";
+  if (field === "roles") {
+    const roles = parseRoles(trimmed);
+    if (roles.length > MAX_ROLES || roles.some((role) => role.length > MAX_ROLE_LENGTH)) {
+      return `Send up to ${MAX_ROLES} roles, each up to ${MAX_ROLE_LENGTH} characters, separated by commas.`;
+    }
+    return null;
+  }
   if (field === "company" && trimmed.length > FREE_TEXT_LIMITS.company) {
     return tooLongMessage("Company name", FREE_TEXT_LIMITS.company, "or tap Back to cancel.");
   }

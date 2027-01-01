@@ -156,6 +156,7 @@ _CLOSED_TEXT = [
         r"applications? (?:are|is|have|has)(?: now| been)* closed",
         r"(?:position|job|vacancy|role) (?:has been|is)(?: now| already)? (?:filled|closed|expired)",
         r"job (?:posting )?has expired",
+        r"(?:position|job|vacancy|role) is no longer active",
         r"انتهى التقديم",
         r"انتهت (?:فترة|مدة) التقديم",
         r"التقديم مغلق",

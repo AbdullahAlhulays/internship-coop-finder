@@ -30,6 +30,10 @@ const SUPABASE_COLUMNS = [
   "addedAt:added_at",
   "contentUpdatedAt:content_updated_at",
   "lastVerifiedAt:last_verified_at",
+  "program",
+  "fields",
+  "roles",
+  "allMajors:all_majors",
   "updated_at",
 ].join(",");
 
@@ -49,6 +53,10 @@ const COMPANY_FIELDS = [
   "deadlineTime",
   "applicationLink",
   "deadline",
+  "program",
+  "fields",
+  "roles",
+  "allMajors",
 ];
 
 export const hasRemoteCompanies = USE_SUPABASE || Boolean(DATA_URL);
@@ -74,6 +82,11 @@ function isValidLogo(logo) {
   );
 }
 
+function isTextList(value) {
+  return value === undefined ||
+    (Array.isArray(value) && value.every((item) => typeof item === "string"));
+}
+
 function isValidCompany(company) {
   return (
     company &&
@@ -92,6 +105,10 @@ function isValidCompany(company) {
     (company.location === undefined || typeof company.location === "string") &&
     (company.openingDate === undefined || typeof company.openingDate === "string") &&
     (company.deadlineTime === undefined || typeof company.deadlineTime === "string") &&
+    (company.program === undefined || typeof company.program === "string") &&
+    isTextList(company.fields) &&
+    isTextList(company.roles) &&
+    (company.allMajors === undefined || typeof company.allMajors === "boolean") &&
     typeof company.applicationLink === "string" &&
     (company.deadline === undefined || typeof company.deadline === "string")
   );
@@ -122,7 +139,12 @@ function toCompany({ updated_at: _updatedAt, ...row }) {
     Object.entries(row).filter(([, value]) => value !== null),
   );
 
+  // companies.js leaves out whatever says nothing; do the same here.
   if (!company.isClosed) delete company.isClosed;
+  if (!company.allMajors) delete company.allMajors;
+  if (!company.fields?.length) delete company.fields;
+  if (!company.roles?.length) delete company.roles;
+  if (company.program === "internship_coop") delete company.program;
   if (company.deadlineTime) {
     company.deadlineTime = company.deadlineTime.slice(0, 5);
   }
@@ -243,7 +265,7 @@ export function haveSameCompanies(firstCompanies, secondCompanies) {
     return (
       matchingCompany &&
       COMPANY_FIELDS.every((field) => {
-        if (field === "description" || field === "logo") {
+        if (["description", "logo", "fields", "roles"].includes(field)) {
           return (
             JSON.stringify(matchingCompany[field]) ===
             JSON.stringify(company[field])

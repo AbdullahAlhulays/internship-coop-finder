@@ -10,6 +10,7 @@ export default function Header({
   languageHref,
   navigate,
   brandHeading = true,
+  subtitle = messages.heroSubtitle,
 }) {
   const BrandTitle = brandHeading ? "h1" : "p";
   return (
@@ -54,7 +55,7 @@ export default function Header({
               </span>
               <BrandTitle className="brand-title">{messages.siteName}</BrandTitle>
             </div>
-            <h2>{messages.heroSubtitle}</h2>
+            <h2>{subtitle}</h2>
           </div>
         </div>
       </header>

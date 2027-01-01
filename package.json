@@ -20,6 +20,7 @@
     "test:webhook": "node --test scripts/test-webhook-undo.mjs scripts/test-webhook-storage.mjs",
     "test:secrets": "node --test scripts/test-secrets.mjs",
     "test:listings": "node --test scripts/test-listings-source.mjs",
+    "test:filters": "node --test scripts/test-filters.mjs",
     "test:navigation": "node scripts/test-navigation.mjs",
     "perf:measure": "node scripts/measure-performance.mjs"
   },

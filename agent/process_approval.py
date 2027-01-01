@@ -159,6 +159,14 @@ def process_approval(
         if decision.action == "update" and "description" in decision.changes and card.get("description"):
             decision.changes["description"] = card["description"]
         if decision.action == "update":
+            # The owner approved these on the card. "Not specified" must not
+            # erase what is already known about the listing.
+            if card.get("fields") or card.get("allMajors"):
+                decision.changes["fields"] = card.get("fields", [])
+                decision.changes["allMajors"] = card.get("allMajors", False)
+            for name in ("program", "roles"):
+                if card.get(name):
+                    decision.changes[name] = card[name]
             # App.jsx derives its displayed update date from company records.
             decision.changes["contentUpdatedAt"] = now.isoformat(timespec="seconds")
 

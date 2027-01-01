@@ -171,6 +171,7 @@ for text in (
     "This job is no longer available.",
     "We are no longer accepting applications",
     "Applications are now closed",
+    "This position is no longer active",
     "انتهى التقديم على البرنامج",
     "التقديم مغلق",
     "التقديـــم مُغلق",

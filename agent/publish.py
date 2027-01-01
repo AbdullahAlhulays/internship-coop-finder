@@ -47,7 +47,7 @@ ARRAY_START_PATTERN = re.compile(
 )
 
 _FIELD_ORDER = (
-    "name", "logo", "location", "applicationLink", "deadline",
+    "name", "logo", "location", "applicationLink", "program", "fields", "roles", "allMajors", "deadline",
     "description", "requiresLetter", "addedAt",
 )
 

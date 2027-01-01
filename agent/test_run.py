@@ -12,6 +12,7 @@ Run with:
 import json
 import tempfile
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 from check_listings import RIYADH
@@ -21,6 +22,9 @@ from run import MAX_PAGES, RunError, as_plain_text, fetch_new_posts, has_usable_
 from state import DELIVERY_QUEUED, DELIVERY_SENT, delivery_status_of, load_pending, load_seen
 
 from _console import use_utf8_stdout
+
+# Sorting has its own tests; without this it would call the real Groq.
+run = partial(run, sort_fn=lambda extracted, text: None)
 
 use_utf8_stdout()
 
@@ -554,6 +558,28 @@ with tempfile.TemporaryDirectory() as tmp:
     check("but sent nothing", sent == [])
     check("wrote no pending file", not (tmpp / "pending.json").exists())
     check("wrote no seen file — a dry run must be repeatable", not (tmpp / "seen.json").exists())
+
+print("\nrun: a post is sorted only when it will be shown, and before it is saved")
+with tempfile.TemporaryDirectory() as tmp:
+    tmpp = Path(tmp)
+    companies = write_companies(tmpp)
+    paths = {"pending_path": str(tmpp / "pending.json"), "ledger_path": str(tmpp / "published.json"),
+             "seen_path": str(tmpp / "seen.json")}
+    asked = []
+
+    def sort_fn(extracted, text):
+        asked.append(text)
+        extracted.fields = ["engineering"]
+
+    sent = []
+    run("@SALTRAI", [POST], str(companies), sort_fn=sort_fn, model_fn=stub_model(opportunity_json()),
+        send_fn=lambda e, c, post=None: sent.append(e.fields), **paths)
+    check("the original post text is what gets sorted", asked == [POST["text"]])
+    check("the card shows the fields and they are saved", sent == [["engineering"]]
+          and load_pending(tmpp / "pending.json")["SALTRAI:5478"]["extracted"]["fields"] == ["engineering"])
+    run("@SALTRAI", [{**POST, "message_id": 1}], str(companies), sort_fn=sort_fn,
+        model_fn=stub_model(opportunity_json(url="https://forms.office.com/pages/abc")), **paths)
+    check("a duplicate costs no second Groq call", len(asked) == 1)
 
 
 passed = sum(results)

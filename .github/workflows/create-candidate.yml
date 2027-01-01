@@ -51,6 +51,7 @@ jobs:
       - name: Create the candidate and save it (retrying on collisions)
         id: create
         env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # to find the fields and roles
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRAFT_ID: ${{ github.event.client_payload.draft_id }}

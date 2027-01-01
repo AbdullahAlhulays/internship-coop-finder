@@ -1,5 +1,6 @@
 import { getEnglishCompanyName } from "../data/companyLogos.js";
 import { getMessages } from "../locales/messages.js";
+import { getCompanyPageTitle } from "./listingMetadata.js";
 import {
   DEFAULT_LOCALE,
   getLocalizedCompanyDescription,
@@ -95,6 +96,34 @@ export function getPublishableCompanyPageEntries(companies = []) {
   );
 }
 
+/** Page titles by slug, all different. When one employer has several alike
+ * listings, the first keeps its title and the later ones add the month they
+ * were listed, plus a number when even that is the same. */
+export function getCompanyPageTitles(entries, locale = DEFAULT_LOCALE) {
+  const titles = new Map();
+  const uses = new Map();
+  const month = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-US", {
+    month: "long", year: "numeric", timeZone: "Asia/Riyadh",
+  });
+  const isNew = (title) => {
+    uses.set(title, (uses.get(title) ?? 0) + 1);
+    return uses.get(title) === 1;
+  };
+
+  for (const { company, slug } of entries) {
+    if (!hasPublishableCompanyContent(company)) continue;
+    let title = getCompanyPageTitle(company, locale);
+    if (!isNew(title)) {
+      const [base, site] = title.split(" | ");
+      const dated = company.addedAt ? `${base} – ${month.format(new Date(company.addedAt))}` : base;
+      title = `${dated} | ${site}`;
+      if (!company.addedAt || !isNew(title)) title = `${dated} (${uses.get(title)}) | ${site}`;
+    }
+    titles.set(slug, title);
+  }
+  return titles;
+}
+
 export function getCompanySlugFromPathname(pathname = "/") {
   const match = stripLocaleFromPathname(pathname).match(
     /^\/companies\/([^/]+)$/,
@@ -119,7 +148,7 @@ export function getCompanyPath(slug, locale = DEFAULT_LOCALE) {
   return localizePathname(`/companies/${slug}`, locale);
 }
 
-export { getCompanyPageTitle, getCompanyPageDescription } from "./listingMetadata.js";
+export { getCompanyPageDescription } from "./listingMetadata.js";
 
 export function getHomePageTitle(locale = DEFAULT_LOCALE) {
   return getMessages(locale).seo.homeTitle;

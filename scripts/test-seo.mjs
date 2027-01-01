@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getCompanyPageTitle as title, getCompanyPageDescription as snippet } from "../src/utils/listingMetadata.js";
+import { getCompanyPageTitles } from "../src/utils/companyRoutes.js";
 import { getPageSchema } from "../src/utils/pageSchema.js";
 
 const data = { name: "Alinma Bank", description: { ar: "برنامج التدريب التعاوني 2027", en: "COOP Training Program 2027" } };
@@ -49,4 +50,19 @@ test("breadcrumbs follow the local back link and never invent a modification dat
   assert.equal(schema.breadcrumb.itemListElement[0].item, base + "/ar");
   assert.equal("dateModified" in schema, false);
   assert.equal(getPageSchema({ canonicalUrl: base + "/ar" }), null);
+});
+
+test("alike listings of one employer get different titles, and the first keeps its own", () => {
+  const listing = (addedAt) => ({ name: "Ministry of Tourism | وزارة السياحة", description: { en: "CO-OP" }, ...(addedAt ? { addedAt } : {}) });
+  const entries = [listing("2026-11-07"), listing("2026-12-30"), listing("2026-12-31"), listing(), listing(),
+    { ...listing("2026-12-30"), description: undefined }]
+    .map((company, index) => ({ company, slug: String(index) }));
+  for (const locale of ["en", "ar"]) {
+    const titles = getCompanyPageTitles(entries, locale);
+    assert.equal(titles.get("0"), title(entries[0].company, locale));
+    assert.equal(new Set(titles.values()).size, 5);
+    assert.ok(!titles.has("5"), "a listing without a page has no title");
+    for (const text of titles.values()) assert.match(text, / \| (Fursati|فرصتي)$/);
+  }
+  assert.equal(getCompanyPageTitles(entries).get("1"), "Ministry of Tourism CO-OP Training – December 2026 | Fursati");
 });

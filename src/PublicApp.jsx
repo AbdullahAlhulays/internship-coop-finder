@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useCallback,
   useDeferredValue,
   useEffect,
@@ -12,6 +13,7 @@ import Header from "./components/Header.jsx";
 import { loadInformationPage, loadCompanyPage } from "./services/routeModules.js";
 import SearchBar from "./components/SearchBar.jsx";
 import FilterButtons from "./components/FilterButtons.jsx";
+import FieldFilter, { FieldTags } from "./components/FieldFilter.jsx";
 import CitySelect from "./components/CitySelect.jsx";
 import DeadlineSortToggle from "./components/DeadlineSortToggle.jsx";
 import LetterRequirementToggle from "./components/LetterRequirementToggle.jsx";
@@ -27,12 +29,24 @@ import {
   haveSameCompanies,
 } from "./services/companiesApi.js";
 import { getCompanyCities } from "./utils/cities.js";
+import TamheerNote from "./components/TamheerNote.jsx";
+import {
+  getFieldGroup,
+  getFieldOptions,
+  getSavedFields,
+  getTamheerPath,
+  isOnMainList,
+  isTamheer,
+  isTamheerPath,
+  NOT_SPECIFIED,
+  saveFields,
+} from "./utils/fields.js";
 import { isFeaturedClosedCompany } from "./utils/closedCompanies.js";
 import {
   getCanonicalUrl,
   getCompanyPageDescription,
   getCompanyPageEntries,
-  getCompanyPageTitle,
+  getCompanyPageTitles,
   getCompanyPath,
   getCompanySlugFromPathname,
   getHomePageDescription,
@@ -41,6 +55,7 @@ import {
   isCompanyPath,
 } from "./utils/companyRoutes.js";
 import {
+  formatNumber,
   getHomePath,
   getLanguageSwitchPath,
   normalizePathname,
@@ -59,6 +74,8 @@ import {
 
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const MIN_REFRESH_GAP_MS = 60 * 1000;
+const FEW_TAMHEER = 5;
+const NO_FIELDS = new Set();
 const APPLIED_STORAGE_KEY = "internship-coop-applied";
 const InformationPage = lazy(loadInformationPage);
 const CompanyPage = lazy(loadCompanyPage);
@@ -133,6 +150,8 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
   const languageHref = getLanguageSwitchPath(pathname);
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("open");
+  const [chosenFields, setChosenFields] = useState(getSavedFields);
+  const fieldButtonRef = useRef(null);
   const [activeCity, setActiveCity] = useState("all");
   const [sortByDeadline, setSortByDeadline] = useState(false);
   const [showNoLetterOnly, setShowNoLetterOnly] = useState(false);
@@ -286,11 +305,27 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
     }).sort((first, second) => companyCollator.compare(first.searchLabel, second.searchLabel));
   }, [companyEntries, statusTime]);
 
+  const showsTamheer = isTamheerPath(pathname);
+  const [cameFromTamheer, setCameFromTamheer] = useState(false);
+  useEffect(() => {
+    if (!isCompanyPath(pathname)) setCameFromTamheer(isTamheerPath(pathname));
+  }, [pathname]);
   const visibleCompanyRecords = useMemo(
     () => companyRecords.filter(({ company, statusKey }) =>
-      statusKey !== "closed" || isFeaturedClosedCompany(company)),
-    [companyRecords],
+      (showsTamheer ? isTamheer(company) : isOnMainList(company)) &&
+      (statusKey !== "closed" || isFeaturedClosedCompany(company))),
+    [companyRecords, showsTamheer],
   );
+
+  const openCompanies = useMemo(
+    () => visibleCompanyRecords.filter(({ statusKey }) => statusKey !== "closed").map(({ company }) => company),
+    [visibleCompanyRecords],
+  );
+  // With so few Tamheer listings there is nothing to filter, so a choice
+  // made on the main page must not hide any of them either.
+  const showsFieldFilter = !showsTamheer || openCompanies.length >= FEW_TAMHEER;
+  const activeFields = showsFieldFilter ? chosenFields : NO_FIELDS;
+  useEffect(() => saveFields(chosenFields), [chosenFields]);
 
   const companySlug = getCompanySlugFromPathname(pathname);
   const activeCompanyRecord = useMemo(
@@ -332,7 +367,7 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
       const arabicPath = getCompanyPath(activeCompanyRecord.slug, "ar");
 
       return {
-        title: getCompanyPageTitle(activeCompanyRecord.company, locale),
+        title: getCompanyPageTitles(companyEntries, locale).get(activeCompanyRecord.slug),
         description: getCompanyPageDescription(
           activeCompanyRecord.company,
           locale,
@@ -347,6 +382,20 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
         },
         noIndex: false,
         modifiedAt: activeCompanyRecord.company.contentUpdatedAt,
+      };
+    }
+
+    if (showsTamheer) {
+      return {
+        title: messages.tamheer.title,
+        description: messages.tamheer.description,
+        canonicalUrl: getCanonicalUrl(getTamheerPath(locale)),
+        alternateUrls: {
+          en: getCanonicalUrl(getTamheerPath("en")),
+          ar: getCanonicalUrl(getTamheerPath("ar")),
+          "x-default": getCanonicalUrl(getTamheerPath("en")),
+        },
+        noIndex: false,
       };
     }
 
@@ -374,6 +423,7 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
     };
   }, [
     activeCompanyRecord,
+    companyEntries,
     homeHref,
     isHomePage,
     isInformationPage,
@@ -381,56 +431,63 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
     locale,
     messages,
     pathname,
+    showsTamheer,
     sitePageContent,
     sitePageSlug,
   ]);
 
   useDocumentMetadata(metadata);
 
-  const filteredRecords = useMemo(() => {
+  // Everything except city and field, which each count what the other leaves.
+  const viewRecords = useMemo(() => {
     const normalizedSearch = deferredSearchTerm.trim().toLowerCase();
 
-    const matchingRecords = visibleCompanyRecords
-      .filter((record) => {
-        const { company, cities, searchLabel, statusKey } = record;
-        const isClosed = statusKey === "closed";
-        const isApplied = appliedLinksSet.has(company.applicationLink);
-        const isOpen = !isClosed && !isApplied;
-        const isAppliedVisible = !isClosed && isApplied;
-        const matchesSearch = searchLabel.includes(normalizedSearch);
-        const matchesFilter =
-          activeFilter === "closed"
-            ? isClosed
-            : activeFilter === "applied"
-              ? isAppliedVisible
-              : isOpen;
-        const matchesCity = activeCity === "all" || cities.includes(activeCity);
-        const matchesLetterFilter =
-          !showNoLetterOnly || !company.requiresLetter;
+    return visibleCompanyRecords.filter(({ company, searchLabel, statusKey }) => {
+      const isClosed = statusKey === "closed";
+      const isApplied = appliedLinksSet.has(company.applicationLink);
+      const matchesFilter =
+        activeFilter === "closed"
+          ? isClosed
+          : activeFilter === "applied"
+            ? !isClosed && isApplied
+            : !isClosed && !isApplied;
 
-        return (
-          matchesSearch &&
-          matchesFilter &&
-          matchesCity &&
-          matchesLetterFilter
-        );
-      });
-    if (!sortByDeadline) return matchingRecords;
-    return matchingRecords.sort((firstRecord, secondRecord) => {
-      const deadlineSort =
-        firstRecord.deadlineSortTime - secondRecord.deadlineSortTime;
-
-      return deadlineSort || companyCollator.compare(firstRecord.searchLabel, secondRecord.searchLabel);
+      return (
+        matchesFilter &&
+        searchLabel.includes(normalizedSearch) &&
+        (!showNoLetterOnly || !company.requiresLetter)
+      );
     });
-  }, [
-    activeCity,
-    activeFilter,
-    appliedLinksSet,
-    visibleCompanyRecords,
-    deferredSearchTerm,
-    showNoLetterOnly,
-    sortByDeadline,
-  ]);
+  }, [activeFilter, appliedLinksSet, visibleCompanyRecords, deferredSearchTerm, showNoLetterOnly]);
+
+  const cityRecords = useMemo(
+    () => viewRecords.filter(({ cities }) => activeCity === "all" || cities.includes(activeCity)),
+    [viewRecords, activeCity],
+  );
+
+  const recordGroups = useMemo(() => {
+    const groups = { exact: [], all: [], none: [] };
+    for (const record of cityRecords) {
+      groups[getFieldGroup(record.company, activeFields)]?.push(record);
+    }
+    if (sortByDeadline) {
+      for (const records of Object.values(groups)) {
+        records.sort((first, second) =>
+          first.deadlineSortTime - second.deadlineSortTime ||
+          companyCollator.compare(first.searchLabel, second.searchLabel));
+      }
+    }
+    return groups;
+  }, [cityRecords, activeFields, sortByDeadline]);
+
+  const shownGroups = Object.keys(recordGroups).filter((group) => recordGroups[group].length);
+
+  const fieldOptions = useMemo(
+    () => getFieldOptions(cityRecords.map(({ company }) => company), openCompanies),
+    [cityRecords, openCompanies],
+  );
+  // The listings in the ticked fields themselves, as their counts say.
+  const fieldMatchCount = recordGroups.exact.length + (activeFields.has(NOT_SPECIFIED) ? recordGroups.none.length : 0);
 
   const opportunityCounts = useMemo(() => {
     return visibleCompanyRecords.reduce(
@@ -461,6 +518,10 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
     );
   }, [appliedLinksSet, visibleCompanyRecords]);
 
+  const showsOpenTamheer = showsTamheer && activeFilter === "open";
+  // "Try another company name" would be the wrong advice for an empty list.
+  const nothingOpen = showsOpenTamheer && opportunityCounts.open === 0;
+
   const handleAppliedToggle = useCallback((applicationLink) => {
     setAppliedLinks((currentLinks) =>
       toggleStoredLink(applicationLink, currentLinks),
@@ -469,56 +530,17 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
 
   const handleThemeToggle = onThemeToggle;
 
-  const handleReturnToHome = useCallback(() => {
-    returnTo(homeHref);
-  }, [homeHref, returnTo]);
-
+  // City labels describe the cards reachable in the current view, so
+  // selecting one city does not erase the counts for the other choices.
   const cityCounts = useMemo(() => {
-    const normalizedSearch = deferredSearchTerm.trim().toLowerCase();
-
-    return visibleCompanyRecords.reduce(
-      (counts, { company, cities, searchLabel, statusKey }) => {
-        const isClosed = statusKey === "closed";
-        const isApplied = appliedLinksSet.has(company.applicationLink);
-        const matchesFilter =
-          activeFilter === "closed"
-            ? isClosed
-            : activeFilter === "applied"
-              ? !isClosed && isApplied
-              : !isClosed && !isApplied;
-        const matchesSearch = searchLabel.includes(normalizedSearch);
-        const matchesLetterFilter =
-          !showNoLetterOnly || !company.requiresLetter;
-
-        // City labels describe the cards reachable in the current
-        // view. The old implementation counted closed/applied cards
-        // while "All Cities" counted only the active view, producing
-        // impossible labels such as Riyadh (69) with 50 visible cards.
-        // Deliberately ignore activeCity here so selecting one city
-        // does not erase the counts for all the other choices.
-        if (!matchesFilter || !matchesSearch || !matchesLetterFilter) {
-          return counts;
-        }
-
-        counts.all += 1;
-
-        cities.forEach((city) => {
-          counts[city] = (counts[city] ?? 0) + 1;
-        });
-
-        return counts;
-      },
-      {
-        all: 0,
-      },
-    );
-  }, [
-    activeFilter,
-    appliedLinksSet,
-    visibleCompanyRecords,
-    deferredSearchTerm,
-    showNoLetterOnly,
-  ]);
+    const counts = { all: 0 };
+    for (const { company, cities } of viewRecords) {
+      if (!getFieldGroup(company, activeFields)) continue;
+      counts.all += 1;
+      for (const city of cities) counts[city] = (counts[city] ?? 0) + 1;
+    }
+    return counts;
+  }, [viewRecords, activeFields]);
 
   const cityOptions = useMemo(() => {
     return Object.keys(cityCounts)
@@ -542,11 +564,12 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
           theme={theme}
           onThemeToggle={handleThemeToggle}
           navigate={navigate}
-          onReturnToHome={handleReturnToHome}
+          onReturnToList={returnTo}
           locale={locale}
           messages={messages}
           homeHref={homeHref}
           languageHref={languageHref}
+          fromTamheer={cameFromTamheer}
         />
         <Analytics beforeSend={excludeResumeAnalytics} />
       </>
@@ -572,7 +595,7 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
     );
   }
 
-  if (!isHomePage) {
+  if (!isHomePage && !showsTamheer) {
     return (
       <>
         <NotFoundPage
@@ -598,6 +621,7 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
         messages={messages}
         languageHref={languageHref}
         navigate={navigate}
+        subtitle={showsTamheer ? messages.tamheer.subtitle : undefined}
       />
 
       <main className="page-shell">
@@ -611,6 +635,17 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
             onSearchChange={setSearchTerm}
             messages={messages}
           />
+          {showsFieldFilter && (
+            <FieldFilter
+              options={fieldOptions}
+              selected={activeFields}
+              matchCount={fieldMatchCount}
+              onChange={setChosenFields}
+              locale={locale}
+              messages={messages}
+              buttonRef={fieldButtonRef}
+            />
+          )}
           <button
             type="button"
             className="mobile-filter-toggle"
@@ -655,6 +690,14 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
           </div>
         </section>
 
+        <FieldTags
+          selected={activeFields}
+          onChange={setChosenFields}
+          locale={locale}
+          messages={messages}
+          buttonRef={fieldButtonRef}
+        />
+
         {dataError && (
           <p className="data-note error">
             {messages.dataError}
@@ -662,14 +705,28 @@ export default function PublicApp({ pathname, navigate, returnTo, locale, messag
           </p>
         )}
 
-        <CompanyList
-          records={filteredRecords}
-          appliedLinks={appliedLinksSet}
-          onAppliedToggle={handleAppliedToggle}
-          navigate={navigate}
-          locale={locale}
-          messages={messages}
-        />
+        {!nothingOpen && (shownGroups.length ? shownGroups : ["exact"]).map((group) => (
+          <Fragment key={group}>
+            {activeFields.size > 0 && recordGroups[group].length > 0 && (
+              <h2 className="field-group-heading">
+                {messages.fields.groups[group]}
+                <span className="filter-count">{formatNumber(recordGroups[group].length, locale)}</span>
+              </h2>
+            )}
+            <CompanyList
+              records={recordGroups[group]}
+              appliedLinks={appliedLinksSet}
+              onAppliedToggle={handleAppliedToggle}
+              navigate={navigate}
+              locale={locale}
+              messages={messages}
+            />
+          </Fragment>
+        ))}
+
+        {showsOpenTamheer && opportunityCounts.all < FEW_TAMHEER && (
+          <TamheerNote openCount={opportunityCounts.all} navigate={navigate} locale={locale} messages={messages} />
+        )}
       </main>
 
       <Footer messages={messages} locale={locale} navigate={navigate} />

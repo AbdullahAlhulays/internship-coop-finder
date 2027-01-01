@@ -8,3 +8,6 @@ tmp/cv/
 tmp/performance/
 __pycache__/
 *.py[cod]
+
+# Local review files
+/tmp/

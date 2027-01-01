@@ -1,0 +1,4118 @@
+{
+  "http://adra.sa/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "marketing",
+      "sales"
+    ],
+    "name": "Adra | أدرى",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "marketing": "Real estate and digital marketing.",
+      "sales": "Sales and real estate business development."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "http://bit.ly/4iMRenP": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "hr",
+      "marketing",
+      "sales",
+      "law",
+      "design"
+    ],
+    "name": "Ardara | اردارا",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Accounting/Finance, HR, Law, Architecture, Graphic Design, Marketing and Sales",
+      "finance": "Accounting/Finance, HR, Law, Architecture, Graphic Design, Marketing and Sales",
+      "hr": "Accounting/Finance, HR, Law, Architecture, Graphic Design, Marketing and Sales",
+      "law": "Accounting/Finance, HR, Law, Architecture, Graphic Design, Marketing and Sales",
+      "marketing": "Accounting/Finance, HR, Law, Architecture, Graphic Design, Marketing and Sales",
+      "sales": "Accounting/Finance, HR, Law, Architecture, Graphic Design, Marketing and Sales"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "http://form.typeform.com/to/fpjzx9ML": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Wadi Makkah | وادي مكة للتقنية",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "http://ftn.sa/opportunity/10648": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "أبونيان القابضة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Data and Technology in Riyadh for Computer, Networking and Security Students"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "http://wkf.ms/45hicwB": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "business",
+      "design"
+    ],
+    "name": "PCG",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Strategy",
+      "design": "Design",
+      "tech": "Artificial Intelligence"
+    },
+    "roles": [
+      "Next Generation of Innovators Programme 2027"
+    ],
+    "source": "ad"
+  },
+  "https://175102.jobs2web.com/job/Jeddah-%28Headquarter%29-COOP-Program-1-0/794146502/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "design",
+      "science_other"
+    ],
+    "name": "SGS | إس جي إس",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "design": "Graphic Design and Advertising.",
+      "engineering": "Engineering.",
+      "finance": "Finance.",
+      "hr": "Human Resources Management.",
+      "science_other": "English Literature and Translation.",
+      "tech": "Management Information Systems."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://ag.wd3.myworkdayjobs.com/Airbus/job/Riyadh/Finance-COOP-internship_JR10415602?utm_source=chatgpt.com": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance"
+    ],
+    "name": "Airbus",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "finance": "Accounting, finance and related disciplines."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://apply.workable.com/innovativesolutions/j/C4E3F8BBD8/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Innovative Solutions",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://apply.workable.com/mrsool-3/j/BE8B2DD65F/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "business",
+      "supply_chain"
+    ],
+    "name": "Mrsool | مرسول",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Industrial Engineering",
+      "supply_chain": "Logistics"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://apply.workable.com/osool-1/j/F8E636FF44/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Osool | أصول",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://apply.workable.com/syarah/j/F85D285030": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "hr"
+    ],
+    "name": "Syarah | شركة سيارة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "hr": "Human Resources."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://athkax.sdaia.gov.sa/coop": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "SDAIA",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://ats.2p.com.sa/careers/open-apply?event=13": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing"
+    ],
+    "name": "Perfect Presentation (2P) | شركة العرض المتقن",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "finance": "Finance.",
+      "hr": "Human Resources.",
+      "marketing": "Public Relations.",
+      "tech": "Computer Science."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career-sa20.hr.cloud.sap/career?career%5fns=job%5flisting&company=SATORPPROD&navBarLevel=JOB%5fSEARCH&rcm%5fsite%5flocale=en%5fUS&career_job_req_id=7845&selected_lang=en_US&jobAlertController_jobAlertId=&jobAlertController_jobAlertName=&browserTimeZone=Asia/Riyadh&_s.crb=f1Ic7brlkcAq93gtXURyVgxp0bm8fk3rV%2bXXPbd6ox4%3d": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "SATORP | ساتورب",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career-sa20.hr.cloud.sap/sfcareer/jobreqcareer?jobId=1462&company=national15": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "business",
+      "hr",
+      "marketing",
+      "law",
+      "design"
+    ],
+    "name": "المركز_الوطني_لنظم الموارد الحكومية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "business management",
+      "design": "Graphics",
+      "hr": "Human Resources",
+      "law": "law",
+      "marketing": "marketing",
+      "tech": "Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career.alinma.com/en/public/jobs": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "hr",
+      "law"
+    ],
+    "name": "Alinma Bank",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "hr": "HR",
+      "law": "Law",
+      "tech": "Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career.dga.gov.sa/ar/saudi-arabia/jobs/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A-coop-1100076621/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Digital Government Authority | هيئة الحكومة الرقمية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career.elm.sa/elm/go/Coop-Trainee-and-Training-Programs/7792200/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "law"
+    ],
+    "name": "Elm | علم",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Project Management",
+      "engineering": "Industrial Engineering",
+      "finance": "Finance",
+      "hr": "Human Resources",
+      "law": "Law",
+      "tech": "Computer Science, Information Technology, Software Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career.spark.sa/jobs/details/6a5dae3859ebc0267612ec24": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing"
+    ],
+    "name": "SPARK | مدينة الملك سلمان للطاقة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "engineering": "Engineering.",
+      "finance": "Finance.",
+      "hr": "Human Resources.",
+      "marketing": "Mass communication.",
+      "tech": "Information Technology."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career23.sapsf.com/career?career_ns=job_listing&company=saudiara08&career_job_req_id=906": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "SAMACO Motors | ساماكو للسيارات",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://career5.successfactors.eu/sfcareer/jobreqcareerpvt?jobId=30557&company=AlFanarP&st=5A82677C52E835DA6435BB36583AC1C9668C9A58": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "finance",
+      "hr",
+      "marketing"
+    ],
+    "name": "AlFanar | الفنار",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Electrical, Mechanical and Industrial Engineering",
+      "finance": "Accounting",
+      "hr": "Human Resources",
+      "marketing": "Marketing"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers-riyadhair.icims.com/jobs/2540/co-op/login": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Riyadh Air | شركة طيران الرياض",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.alj.com/Mobility/job/Jeddah-COOP-Jeddah/1368575523/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "sales",
+      "supply_chain",
+      "science_other"
+    ],
+    "name": "Abdul Latif Jameel Cars | شركة عبداللطيف جميل للسيارات",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Industrial Engineering",
+      "finance": "Accounting",
+      "hr": "Human Resources",
+      "marketing": "Event Management",
+      "sales": "Sales",
+      "science_other": "Statistics",
+      "supply_chain": "Supply Chain Management"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.alrajhibank.com.sa/en/saudi-arabia/jobs/coop-training-%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A-1100037814/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "law"
+    ],
+    "name": "Alrajhi Bank",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
+      "finance": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
+      "law": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia",
+      "tech": "Finance, Business Administration, Insurance, Computing/Information Systems, Cybersecurity, Law and Islamic Sharia"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.alrugaibsa.com/jobs/7488678-co-op-summer-internship": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Al Rugaib | الرقيب",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.alturkiholding.com/vacancy/176105": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "finance",
+      "law"
+    ],
+    "name": "Musanadah | مساندة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Industrial Engineering.",
+      "finance": "Finance.",
+      "law": "Law."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.bcg.com/global/en/locations/saudi-arabia/visiting-associate": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "BCG",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Visiting Associate program"
+    },
+    "roles": [
+      "Visiting Associate program"
+    ],
+    "source": "ad"
+  },
+  "https://careers.catrion.com/en/saudi-arabia/jobs/internship-program-1100093064/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "CATRION | كاتريون",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://careers.derayah.com/jobs/co-op-training-program-2?company_uuid=7957cd0e-8663-464d-b907-16220aeebdda": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "hr",
+      "marketing",
+      "law"
+    ],
+    "name": "Derayah Financial",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "finance": "Finance",
+      "hr": "HR",
+      "law": "Legal",
+      "marketing": "Marketing",
+      "tech": "IT"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.expro.gov.sa/search/?createNewAlert=false&q=": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "law",
+      "design",
+      "science_other"
+    ],
+    "name": "Expro | هيئة كفاءة الانفاق",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "design": "Graphic Design & Multimedia",
+      "engineering": "Electrical Engineering",
+      "finance": "Finance Management and Accounting",
+      "hr": "Human Resources",
+      "law": "Law (Legal)",
+      "marketing": "Media and Communications",
+      "science_other": "Occupational Safety and Health",
+      "tech": "Cybersecurity"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.fedex.com/m00i0-intern-professional/job/DD4D3D398F6CAC6D986084069947E1A2": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "FedEx | فيديكس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "General administration and team support"
+    },
+    "roles": [
+      "Intern-Professional"
+    ],
+    "source": "ad"
+  },
+  "https://careers.flyadeal.com/jobs/coop-training-program-january-2027-1792424915": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain",
+      "science_other"
+    ],
+    "name": "Flyadeal",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Engineering",
+      "finance": "Finance and Accounting",
+      "hr": "Human Resources",
+      "marketing": "Marketing and Digital Marketing",
+      "science_other": "Statistics",
+      "supply_chain": "Supply Chains & Logistics",
+      "tech": "Information Technology, Computer Science and Software Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.gca.gov.sa/en/coop-training": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "science_other"
+    ],
+    "name": "General Comptroller Office | الديوان العام للمحاسبة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "engineering": "Industrial Engineering.",
+      "finance": "Accounting.",
+      "hr": "Human Resources.",
+      "marketing": "Public Relations.",
+      "science_other": "Statistics.",
+      "tech": "Cybersecurity."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.golfsaudi.com/jobs/details/6b211db54bc26c3eb3153109": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "Golf Saudi | جولف السعودية",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Sport Management"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.kapsarc.org/job/Co-op-Training-%28Internship%29-Spring-2027-Riya/1368490923/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr"
+    ],
+    "name": "KAPSARC | مركز الملك عبدالله للدراسات والبحوث البترولية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Project Management.",
+      "engineering": "Engineering.",
+      "finance": "Accounting.",
+      "hr": "Human Resources.",
+      "tech": "Management Information Systems."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.kertenhospitality.com/jobs/8385509-hotel-development-intern-ksa": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "Kerten Hospitality",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Background or current study in Real Estate, Business, Hospitality"
+    },
+    "roles": [
+      "Hotel Development Intern"
+    ],
+    "source": "ad"
+  },
+  "https://careers.mcit.gov.sa/ar/saudi-arabia/jobs/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A-1100084333/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business"
+    ],
+    "name": "Ministry of Communications and Information Technology | وزارة الاتصالات وتقنية المعلومات",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Management",
+      "engineering": "Engineering",
+      "tech": "Artificial Intelligence"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.mngha.med.sa/en/saudi-arabia/jobs/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A-%D9%84%D9%84%D8%AA%D8%B1%D9%85-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%84%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A9-1100093639/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "health"
+    ],
+    "name": "Saudi National Guard | الحرس الوطني",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "health": "Health Affairs"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.mobily.com.sa/en/sites/opportunities/job/2113?utm_source=Linkedin&utm_medium=Organic&utm_campaign=2026_COOPTrainee_Nov": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Mobily",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.pb.com.sa/en/job-search-results/?keyword=coop&sort=22,d&page=1": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "law"
+    ],
+    "name": "Principal Buyer | شركة المشتري الرئيس",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration (Human Resources, Procurement, Finance or a related discipline)",
+      "engineering": "Engineering.",
+      "finance": "Finance",
+      "hr": "Business Administration (Human Resources, Procurement, Finance or a related discipline)",
+      "law": "Law.",
+      "tech": "Information Technology and Cybersecurity."
+    },
+    "roles": [
+      "\"Future Power\" Cooperative Training Programme"
+    ],
+    "source": "ad"
+  },
+  "https://careers.petrorabigh.com/jobs/6110058-university-internship-program-coop/2a4c5574-d92e-4e2c-b529-e8ba40696c14": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Petro Rabigh | بترورابغ",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.richemont.com/en/jobs/jr136554/logistics-coop-trainee/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "supply_chain"
+    ],
+    "name": "Richemont",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "supply_chain": "Logistics CO-OP Trainee"
+    },
+    "roles": [
+      "Logistics CO-OP Trainee"
+    ],
+    "source": "ad"
+  },
+  "https://careers.sans.com.sa/#en/sites/CX_1/job/2008?mode=location": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "SANS | سانس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.scfhs.org.sa/en/saudi-arabia/jobs/cooperative-training-1100091859/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "law",
+      "science_other"
+    ],
+    "name": "Saudi Commission for Health Specialties | الهيئة السعودية للمتخصصين الصحيين",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business,",
+      "finance": "Accounting,",
+      "hr": "HR,",
+      "law": "Law,",
+      "marketing": "Marketing,",
+      "science_other": "English and Translation",
+      "tech": "MIS,"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.sdm.sa": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "SDM",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Computer Science, Software Engineering, and Data Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.takamol.sa/jobs/details/691054aceb6bc342ed895274?src=LinkedIn": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Takamol | تكامل",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.thiqah.sa/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "law"
+    ],
+    "name": "THIQAH | شركة ثقة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Project Management",
+      "finance": "Finance and Accounting",
+      "hr": "Human Resources",
+      "law": "Law",
+      "marketing": "Marketing",
+      "tech": "Computer Science, Information Technology and Information Systems"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://careers.yasref.com/job/COOP-Trainee/206-en_US/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "YASREF",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://coop.mim.gov.sa/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Ministry of Industry and Mineral Resources | وزارة الصناعة والثروة المعدنية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLScdvk69NVORP1q-djhN9usrlay4D4IuXFxxcPgyBOwh-YrjIA/viewform": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "health",
+      "science_other"
+    ],
+    "name": "King Fahd Medical Research Center | مركز الملك فهد للبحوث الطبية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "health": "Medical Technology, Medical Laboratories, Radiology and Clinical Nutrition",
+      "science_other": "Biology, Biochemistry, Chemistry, Biotechnology and Microbiology",
+      "tech": "Computer Science, IT and Information Systems"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSdte2jeSOCjiYLcdTwShwNcT7SRbAR8zVprE0nPjfNXkTsM5w/viewform": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Alkhorayef Water & Power Technologies | الخريف لتقنية المياه والطاقة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSeIpJy89gGmg1rLJjVPi0p2I8MXvVJt-scNWFfW9CarTNH55A/viewform": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "hr",
+      "marketing"
+    ],
+    "name": "Enhance Training Institute | معهد تعزيز للتدريب",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "hr": "Management and Human Resources.",
+      "marketing": "Marketing, Public Relations and Advertising."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSeLKJg6D77fj8S4xlS34DZLjjHBJNl7Wis6sqQ0dG0UJUTw3A/viewform?usp=header": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "marketing",
+      "sales"
+    ],
+    "name": "Maahed Ta'sis Al'ali Lil Tadreeb | معهد تأسيس العالي للتدريب",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business management",
+      "marketing": "Marketing",
+      "sales": "Customer service"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSelJ2V8auZY2Q684vugTAAdl6E3keE2QpIIK4Zjtogc2zN3lw/viewform?usp=publish-editor": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Nasq | منصة نسّق",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Software Engineer"
+    },
+    "roles": [
+      "Software Engineer",
+      "Application and Website Interface Developer",
+      "Artificial Intelligence Engineer",
+      "Data Analyst",
+      "Vibe Coder",
+      "Database Analyst"
+    ],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSew1yGsZ-P7EZ24CfMuB6KJpGG8XTRd_WTtjI38GdzcfE66Cg/formResponse?pli=1": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Al Rajhi Takaful | تكافل الراجحي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSfdJjdus8QCVPSYJbDB_YZwe4mauxBfeWKL5zae9kLeL2wD6Q/viewform": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain",
+      "design"
+    ],
+    "name": "Aya | ايا",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Product Management.",
+      "design": "Graphic Design.",
+      "engineering": "Industrial Engineering.",
+      "finance": "Finance.",
+      "hr": "Human Resources.",
+      "marketing": "Marketing.",
+      "supply_chain": "Logistics.",
+      "tech": "Software Engineering."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSfi9I6qRN6P_cLLwvq5Pa-HhROJ9j4PEqGS5-AMczEhbVklcg/viewform?usp=header": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "hr"
+    ],
+    "name": "Najma Al-Mada'in | نجمة المدائن",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "finance": "Accounting.",
+      "hr": "Human Resources."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSflG6jSvC96h7xp3gcBckHg9CJ3Haj-Yo8ByBg87k6VMc2DGw/viewform": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Peaks | بيكس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://efan.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs?keyword=Coop&mode=location": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "marketing",
+      "supply_chain"
+    ],
+    "name": "النهدي الطبية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Industrial Engineering.",
+      "finance": "Accounting.",
+      "marketing": "Marketing.",
+      "supply_chain": "Supply Chain.",
+      "tech": "Computer Science."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://eghj.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/job/361": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "NHC | الشركة الوطنية للإسكان",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://fa-epph-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2323/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "business"
+    ],
+    "name": "ROSHN Group | روشن",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "administrative and engineering majors",
+      "engineering": "administrative and engineering majors"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://fa-epph-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2397/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "business"
+    ],
+    "name": "ROSHN Group | مجموعة روشن",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Administrative disciplines.",
+      "engineering": "Engineering disciplines."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://fa-esst-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1001/job/5706/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business"
+    ],
+    "name": "National Water Company | شركة المياه الوطنية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Engineering, Business Administration, Information Technology and Finance",
+      "engineering": "Engineering, Business Administration, Information Technology and Finance",
+      "finance": "Engineering, Business Administration, Information Technology and Finance",
+      "tech": "Engineering, Business Administration, Information Technology and Finance"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://fa-etnq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_2001/job/47/?utm_medium=jobshare&utm_source=External+Job+Share": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Communications, Space and Technology Commission (CST) | هيئة الاتصالات والفضاء والتقنية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://fa-eueh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/189/?utm_medium=jobshare&utm_source=External%20Job%20Share": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Soudah Development | السودة للتطوير",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://fa-ewnz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/ar/sites/CX_1/job/100/?utm_medium=jobshare&utm_source=External+Job+Share": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Oracle",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://form.typeform.com/to/WTXF0llW?typeform-source=qrcode-button": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Wadi Jeddah Innovation Hub | مجمع وادي جدة للابتكار",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DsIdjVa4ZEueClpuMIZg-UdDAlsmj65LvzdFTK0MgWlUNTE3WTAyVkVTUUVBMDY2Qkw5WFE4RUZIUi4u": {
+    "all_majors": false,
+    "described": false,
+    "fields": [
+      "science_other"
+    ],
+    "name": "National Transport Safety Center | المركز الوطني لسلامة النقل",
+    "open": true,
+    "program": "both",
+    "reasons": {
+      "science_other": "لغات وترجمه (لغه انجليزيه)",
+      "program": "Tamheer and student training in one ad"
+    },
+    "roles": [],
+    "source": "page"
+  },
+  "https://forms.cloud.microsoft/pages/responsepage.aspx?id=PZi0yEa5vEuSLWvzlfhsNQ-_7ACZHS5Nujqqnqbnj-NURFVHOFI3N0k5NjZLVkoyQkIyMldZNUFBSC4u&origin=lprLink&route=shorturl": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Tahcom AI | تحكم للذكاء الاصطناعي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.cloud.microsoft/pages/responsepage.aspx?id=WvX5v15zM0mI_rEL44H33fEgIffOgT9Pqn3SoFNUNZNUN1JHQUUzNVhRQzZIMkpYR0c5RlhaQVBaUS4u&route=shorturl": {
+    "all_majors": true,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain"
+    ],
+    "name": "Othaim | أسواق عبدالله العثيم",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "all_majors": "All other disciplines",
+      "business": "Business Administration",
+      "finance": "Accounting",
+      "hr": "Human Resources",
+      "marketing": "Marketing",
+      "supply_chain": "Logistics",
+      "tech": "Information Technology"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.cloud.microsoft/r/ARfGu96wNW?origin=QRCode": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain",
+      "law"
+    ],
+    "name": "Coca-Cola",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "finance": "Finance and Accounting.",
+      "hr": "Human Resources.",
+      "law": "Law.",
+      "marketing": "Marketing.",
+      "supply_chain": "Supply Chain and Procurement Management.",
+      "tech": "Information Technology."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.fillout.com/t/c8DySBfgBpus": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "marketing"
+    ],
+    "name": "MyTrip",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "marketing": "technology, operations, partnerships, marketing and content",
+      "tech": "technology, operations, partnerships, marketing and content"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/7ApEmV9eDjhJ5S1i6": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "hr",
+      "design"
+    ],
+    "name": "Nexo",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Design team",
+      "hr": "Human resources management"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/EUBQmM2KeyfQYcNE7": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "marketing",
+      "design"
+    ],
+    "name": "Wadi Jeddah | شركة وادي جدة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Design",
+      "engineering": "Acoustics engineering",
+      "marketing": "Marketing"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/LJJMhKatDvWoGZQk6": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "marketing",
+      "design"
+    ],
+    "name": "Up Marketing Group",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Graphic design",
+      "marketing": "Marketing"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/SzRQSgoJMzkJfoFAA": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "marketing",
+      "sales"
+    ],
+    "name": "Al-Bader Digital | البدر ديجيتال",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "marketing": "Developing digital marketing plans",
+      "sales": "Training on Al-Badr Power Sales Software"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/ToZpPYQyiYpmEGFp7": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "marketing",
+      "sales"
+    ],
+    "name": "Azm Al Injaz | عزم الإنجاز",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "marketing": "field of marketing, project management, office management and customer service",
+      "sales": "field of marketing, project management, office management and customer service"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/jUxd2xfpEv63SwnN6": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "business",
+      "marketing"
+    ],
+    "name": "Trigoria",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "marketing": "Marketing.",
+      "tech": "Computer Science and similar disciplines."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/mErdqoQEXPAjutdW9": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business",
+      "marketing",
+      "supply_chain"
+    ],
+    "name": "Agricultural and food sector company",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "إدارة الأعمال",
+      "finance": "المالية (Finance).",
+      "marketing": "التسويق (Marketing).",
+      "supply_chain": "المشتريات (Procurement)."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.gle/vLpfiDP8DW1zHDXz7": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "business",
+      "marketing",
+      "law",
+      "design"
+    ],
+    "name": "دليل للمحاماة والاستشارات القانونية- فرع الرياض",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "design": "Graphic design",
+      "law": "Law or regulations",
+      "marketing": "Marketing",
+      "tech": "Data analysis"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.office.com/pages/responsepage.aspx?id=G-NK5HRE10mDWZBAkjxbRjie5pCmK0ZGje8cBLxmW8RUMUZTSzdYNVhKQVVaNk1UVkdaU0FGOVNMUS4u&route=shorturl": {
+    "all_majors": false,
+    "described": false,
+    "fields": [
+      "tech",
+      "business",
+      "hr"
+    ],
+    "name": "SSCL | إس إس سي إل",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "hr": "Human Resources Management",
+      "tech": "Management Information System"
+    },
+    "roles": [],
+    "source": "page"
+  },
+  "https://forms.office.com/pages/responsepage.aspx?id=ZsJ8uMQJzECN-skuCL-ctOj-cRqbkBBKpFmiyr5xz85UM1A1VEMyUklZUDNTRFpBNkJHM1RJNjg2RC4u&route=shorturl": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "CAMCO | كامكو",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.office.com/pages/responsepage.aspx?id=fmixyQTDhEaVc9y5ctH4Hje8bJStXz5Nikt8bd1Waa9UNkUzVFUwNU41VUZIVlBKTkpTTEtNTklKSC4u&route=shorturl": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Ministry of Hajj & Umrah | وزارة الحج والعمرة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://forms.office.com/pages/responsepage.aspx?id=wtETX6wQuEmoXkuz2RE1uerPzaiYzdNHsAaFJkomCX5UNlZOTzE5WkdESUk4RjlXWTdGVzRCREtDNC4u&route=shorturl": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "NESR | نسر",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://gen.kfafh.med.sa/training/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "hr",
+      "marketing",
+      "health"
+    ],
+    "name": "King Fahd Armed Forces Hospital | مستشفى الملك فهد للقوات المسلحة ",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "finance": "Finance",
+      "health": "Nursing",
+      "hr": "Human Resources",
+      "marketing": "Public Relations",
+      "tech": "IT"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://hakacommunity.com/ar/careers/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "hr"
+    ],
+    "name": "HAKA",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "hr": "Human Resources."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://hmm.gov.sa/esrvc/coop.php": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Municipality of the Sacred Capital | أمانة العاصمة المقدسة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://hub.misk.org.sa/ar/programs/skills/misk-traineeship-program-x-hyundai-motor-company/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "supply_chain",
+      "design"
+    ],
+    "name": "Misk x Hyundai Motor Company | مسك × هيونداي موتور",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business",
+      "design": "design",
+      "engineering": "engineering",
+      "finance": "economics",
+      "supply_chain": "supply chain",
+      "tech": "IT"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://hub.ramworld.net/apply/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Ram World | عالم رام",
+    "open": true,
+    "page_failed": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://iaazkf.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/SPL-Careers/jobs/preview/144": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing"
+    ],
+    "name": "رابطة الدوري السعودي للمحترفين",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "finance": "Accounting",
+      "hr": "Human Resources",
+      "marketing": "Marketing",
+      "tech": "Information Systems"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/161684?utm_medium=jobboard&utm_source=linkedin": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering"
+    ],
+    "name": "Honeywell",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Electrical Engineering.",
+      "tech": "Computer Science."
+    },
+    "roles": [
+      "Intern – Bachelor's Systems Engineering"
+    ],
+    "source": "ad"
+  },
+  "https://interest.cdf.gov.sa/coop/2026?utm_source=LinkedIn&utm_medium=post&utm_campaign=college+Training&utm_id=Training": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing"
+    ],
+    "name": "الصندوق_الثقافي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "finance": "Finance/Accounting",
+      "hr": "Human Resources",
+      "marketing": "Media/Marketing",
+      "tech": "IT"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://invenu-hr.com/j/n58s2qkn": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "design"
+    ],
+    "name": "INVENU",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Do you study design and are looking for an internship"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://job-boards.eu.greenhouse.io/tamara/jobs/4996993101": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "marketing",
+      "design"
+    ],
+    "name": "Tamara",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "commercial",
+      "design": "design",
+      "engineering": "engineering",
+      "finance": "finance/accounting",
+      "marketing": "marketing",
+      "tech": "data"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://jobdhow.com/jobs/ey-al-khobar-assurance-audit-coop-program-yello-khobar-934": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance"
+    ],
+    "name": "EY",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "finance": "Accounting and Finance"
+    },
+    "roles": [
+      "Assurance Audit CO-OP program"
+    ],
+    "source": "ad"
+  },
+  "https://jobs.carrier.com/de/stellenbeschreibung/riad/mechanical-engineering-intern/29289/104040831248": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering"
+    ],
+    "name": "Carrier | كاريير",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Mechanical Engineering Intern"
+    },
+    "roles": [
+      "Mechanical Engineering Intern"
+    ],
+    "source": "ad"
+  },
+  "https://jobs.cliffordchance.com/job/summer-internship-summer-2026-in-riyadh-jid-3165": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "law"
+    ],
+    "name": "Clifford Chance | كليفورد تشانس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "law": "legal internship"
+    },
+    "roles": [
+      "legal internship"
+    ],
+    "source": "ad"
+  },
+  "https://jobs.lever.co/trendyol/4518ed64-eaed-40a4-a68e-6b77b995544b": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "marketing",
+      "sales",
+      "supply_chain"
+    ],
+    "name": "Trendyol",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "marketing": "Marketing.",
+      "sales": "Sales.",
+      "supply_chain": "Supply Chains."
+    },
+    "roles": [
+      "Marketing (Marketing Solutions)",
+      "Seller Operations"
+    ],
+    "source": "ad"
+  },
+  "https://jobs.sabic.com/job/Jubail-Cooperative-Training-Program/857160023/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain"
+    ],
+    "name": "SABIC",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Management",
+      "engineering": "Engineering disciplines (mechanical, electrical, chemical, industrial, etc.)",
+      "finance": "Finance",
+      "hr": "Human Resources",
+      "marketing": "Marketing",
+      "supply_chain": "Supply Chains",
+      "tech": "Information Technology and Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://jobs.smartrecruiters.com/BoschGroup/744000121717337-business-management-intern": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business",
+      "marketing"
+    ],
+    "name": "Bosch | بوش",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration, Management",
+      "finance": "Finance",
+      "marketing": "Marketing"
+    },
+    "roles": [
+      "Part-time Business Management Internship"
+    ],
+    "source": "ad"
+  },
+  "https://jobs.smartrecruiters.com/EgisGroup/744000164237249": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering"
+    ],
+    "name": "Egis | إيجيس",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Mechanical Engineer Intern"
+    },
+    "roles": [
+      "Mechanical Engineer Intern"
+    ],
+    "source": "ad"
+  },
+  "https://jobs.smartrecruiters.com/RolandBerger/744000121683137-asas-internship": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Roland Berger | رولاند برجر",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://khabeer.bog.gov.sa/cotraining/Register": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "supply_chain",
+      "law"
+    ],
+    "name": "ديوان المظالم",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "finance": "Accounting.",
+      "hr": "Human Resources.",
+      "law": "Law and Regulations.",
+      "supply_chain": "Materials Management.",
+      "tech": "Cybersecurity."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://lik.ad/ldjwu": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Ministry of Hajj and Umrah | وزارة الحج والعمرة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://lik.ad/sxrgo": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "marketing"
+    ],
+    "name": "الهيئة العامة للعناية بشؤون الحرمين",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Engineering",
+      "finance": "Finance",
+      "marketing": "Media",
+      "tech": "Technology and Cybersecurity"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://lik.ad/yrifi": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Ministry of Tourism | وزارة السياحة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://lnkd.in/dCgfXYZY": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "hr"
+    ],
+    "name": "CLEAR Engineering",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "hr": "HR"
+    },
+    "roles": [
+      "HR Trainee (CO-OP)"
+    ],
+    "source": "ad"
+  },
+  "https://lnkd.in/e-UUwfi6": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "Dal | دال",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Development"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://mepcareers.elevatus.io/jobs/cooperative-training-program-graphic-design-1786960659": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "design"
+    ],
+    "name": "Ministry of Economy and Planning | وزارة الاقتصاد والتخطيط",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Graphic Design."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://mvpi.com.sa/en/careers/7": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Motor Vehicle Periodic Inspection | الفحص الدوري للمركبات",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://nca.gov.sa/ar/news/training-program-4/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "National Cybersecurity Authority | الهيئة الوطنية للأمن السيبراني",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "cybersecurity"
+    },
+    "roles": [
+      "Cybersecurity Training Program"
+    ],
+    "source": "ad"
+  },
+  "https://nktaksa.com/student/register": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "business"
+    ],
+    "name": "النهدي الطبية",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Retail Management",
+      "engineering": "Industrial Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://pure-consulting.com/job-opportunities/888/internship": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Pure Consulting | بيور للاستشارات",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/4485075772": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business",
+      "marketing"
+    ],
+    "name": "Beiersdorf",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business",
+      "finance": "Economics",
+      "marketing": "Marketing"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/4489777863": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering"
+    ],
+    "name": "Nahdi Medical Company",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Computer Science, Software Engineering, Computer Engineering, Information Systems",
+      "tech": "Computer Science, Software Engineering, Computer Engineering, Information Systems"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/4489802668": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "business",
+      "supply_chain"
+    ],
+    "name": "GE Vernova",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Industrial, Production, Mechanical, Electrical, Electronics or Civil Engineering",
+      "supply_chain": "Supply Chain Management"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/4490238429": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering"
+    ],
+    "name": "Siemens",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Electrical Engineering, Software Engineering, Electronics Engineering, Computer Engineering",
+      "tech": "Electrical Engineering, Software Engineering, Electronics Engineering, Computer Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/4490411127": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Panda Retail Company",
+    "open": false,
+    "program": "tamheer",
+    "reasons": {
+      "tech": "management information systems"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/4492671877": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Saudi Food and Drug Authority (SFDA)",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/coop-trainee-for-current-students-second-semester-coop-starting-in-january-2027-at-visa-4464024283": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "marketing"
+    ],
+    "name": "Visa",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Engineering",
+      "finance": "Finance",
+      "marketing": "Marketing",
+      "tech": "IT / MIS"
+    },
+    "roles": [
+      "Consulting",
+      "Business Development",
+      "Finance",
+      "Marketing"
+    ],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/cooperative-training-at-moyasar-4494844979": {
+    "all_majors": true,
+    "described": true,
+    "fields": [],
+    "name": "Moyasar | ميسر",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "all_majors": "Students from all academic backgrounds may apply"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/human-resources-cooperative-training-intern-coop-at-syarah-4498980101": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "hr"
+    ],
+    "name": "Syarah | سيارة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration, Management",
+      "hr": "Human Resources CO-OP Intern"
+    },
+    "roles": [
+      "Human Resources CO-OP Intern"
+    ],
+    "source": "ad"
+  },
+  "https://sa.linkedin.com/jobs/view/transformation-intern-digital-workplace-process-improvement-at-mirai-4496742976": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Mirai | ميراي",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Build and maintain a Google Sites intranet"
+    },
+    "roles": [
+      "Transformation Internship"
+    ],
+    "source": "ad"
+  },
+  "https://saudconsult.com/ar/jobs/%d8%aa%d8%af%d8%b1%d8%a8-%d8%aa%d8%b9%d8%a7%d9%88%d9%86%d9%8a/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Saudi Consult | شركة سعودكونسلت",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://script.google.com/macros/s/AKfycbwQIfoG0DedEkaPzL-hhW5ely8l71tVdqeS9xR-55nh0s9gwLAxI66JSae75_VV-vwKvQ/exec": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Taibah Valley | وادي طيبة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://services.amana-md.gov.sa/cooperativeTraining/Home/OpnennigDetails/20": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Madinah Municipality | أمانة منطقة المدينة المنورة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://services.pha.gov.sa/Cooperativetraining/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Public Health Authority | هيئة الصحة العامة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://sgs.gov.sa/%D8%A7%D9%84%D9%85%D8%AA%D8%AF%D8%B1%D8%A8": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Saudi Geological Survey | هيئة المساحة الجيولوجية السعودية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://share.google/eqfmFNCyRENRJNcl7": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "MBC Academy",
+    "open": true,
+    "page_failed": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://siham.sa/opportunities/woven-by-toyota-internship-tokyo-2027": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Toyota",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "علوم الحاسب وتعلّم الآلة وعلوم البيانات والروبوتات"
+    },
+    "roles": [
+      "مهندس تعلّم آلة تطبيقي",
+      "مهندس منصة تعلّم آلة مبتدئ",
+      "مهندس تعلّم آلة للإدراك",
+      "مهندس ذكاء اصطناعي لمنصة التوأم الرقمي"
+    ],
+    "source": "page"
+  },
+  "https://smartcode.sa/training": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "hr",
+      "marketing"
+    ],
+    "name": "Smart Code | سمارت كود",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "hr": "Human Resources (HR)",
+      "marketing": "Marketing",
+      "tech": "Artificial Intelligence"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://spanewsacademy.edu.sa/ar/portal/survey/3188df87-0840-4bff-8fa9-d9fb523ae6c3": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "marketing",
+      "design",
+      "science_other"
+    ],
+    "name": "أكاديمية واس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Graphic Design",
+      "marketing": "Public Relations, Languages/Translation, Marketing Communication",
+      "science_other": "Public Relations, Languages/Translation, Marketing Communication",
+      "tech": "IT, Graphic Design, Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://srp.edu.sa/registrationRequirements": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Saudi Railway Polytechnic | المعهد السعودي التقني للخطوط الحديدية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://ssa.gov.sa/EServices/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Saudi Space Agency | وكالة الفضاء السعودية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://surveys.mot.gov.sa/s/57BF26102AB544F9BE5181ED4CE4D776": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Ministry of Transport and Logistics | وزارة النقل والخدمات اللوجستية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://talent.ruaalmadinah.com/pwa/#/job/195": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Rua Al Madinah Holding | رؤى المدينة القابضة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://talents.powr.sa/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "POWR | باور",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://tally.so/r/Me8KZl": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Barakah | بركة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://tally.so/r/pbgbyb": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "design"
+    ],
+    "name": "ZORY AI",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Interior Design",
+      "tech": "Artificial Intelligence AI"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://taqeem.gov.sa/jobs/detail/tdryb-t-wny-khsyy-lm-wtswyq-37": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "marketing"
+    ],
+    "name": "Saudi Authority for Accredited Valuers (Taqeem) | الهيئة السعودية للمقيّمين المعتمدين",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "marketing": "Communication, Public Relations, Media, Marketing"
+    },
+    "roles": [
+      "Media and Marketing Specialist"
+    ],
+    "source": "ad"
+  },
+  "https://taqeem.gov.sa/jobs?utm_source=chatgpt.com": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business",
+      "hr",
+      "marketing",
+      "science_other"
+    ],
+    "name": "Saudi Authority for Accredited Residents | الهيئة السعودية للمقيمين المعتمدين (تقييم)",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Industrial Engineering",
+      "hr": "Human Resources",
+      "marketing": "Public Relations",
+      "science_other": "Languages and Translation – English Language",
+      "tech": "Computer Science and Information Technology"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://tcc-ict-registration.limesurvey.net/438578?lang=en": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "TCC | شركة تحكم التقنية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://tetco.sa/ar/careers": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Tetco | تطوير لتقنيات التعليم",
+    "open": true,
+    "page_failed": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://training.at-group.me/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "marketing",
+      "design"
+    ],
+    "name": "AT Group | مجموعة آت",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Development",
+      "design": "Visual Production and Motion Graphics",
+      "finance": "Finance and Accounting",
+      "marketing": "Media and press",
+      "tech": "Data Analysis and Business Intelligence"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://training.moj.gov.sa/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Ministry of Justice | وزارة العدل",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://wdeftksa.com/sa/jobs/100575": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr"
+    ],
+    "name": "Saif Security Services | شركة سيف للخدمات الأمنية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "finance": "Finance",
+      "hr": "HR",
+      "tech": "Information Systems and IT"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://wdeftksa.com/sa/jobs/100879": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering"
+    ],
+    "name": "Schneider Electric",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Electrical Engineering.",
+      "tech": "Cybersecurity Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.alahli.com/en/pages/about-us/careers/snb-cooperative-training-program": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business",
+      "law"
+    ],
+    "name": "Saudi National Bank (SNB) | البنك الأهلي السعودي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Administrative disciplines",
+      "engineering": "Engineering disciplines",
+      "law": "Law and Sharia",
+      "tech": "Technical disciplines"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.alfalak.com/career/internship/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "AlFalak | الفلك",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.amazon.jobs/en/jobs/10573069/data-center-engineering-operations-2027-internship": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering"
+    ],
+    "name": "Amazon Web Services",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Data Centre Engineering Operations Engineer."
+    },
+    "roles": [
+      "Data Centre Engineering Operations Engineer",
+      "Data Centre Technician"
+    ],
+    "source": "ad"
+  },
+  "https://www.aramco.com/ar/careers/for-saudi-applicants/student-opportunities/university-and-vocational-college-internship-programs/university-internship-program": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Aramco",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.bain.com/careers/work-with-us/internships-programs/associate-consultant-internship": {
+    "all_majors": true,
+    "described": true,
+    "fields": [],
+    "name": "Bain & Co.",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "all_majors": "all disciplines welcome"
+    },
+    "roles": [
+      "Associate Consultant Internship"
+    ],
+    "source": "ad"
+  },
+  "https://www.bayt.com/ar/saudi-arabia/jobs/customer-care-advisor-tamheer-75705902/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "sales"
+    ],
+    "name": "Tamara",
+    "open": false,
+    "program": "tamheer",
+    "reasons": {
+      "sales": "Customer Care Advisor"
+    },
+    "roles": [
+      "Customer Care Advisor (Tamheer)"
+    ],
+    "source": "ad"
+  },
+  "https://www.bog.gov.sa/EServices/Pages/khabeer.aspx": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "hr",
+      "law"
+    ],
+    "name": "The Board of Grievances | ديوان المظالم",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "finance": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
+      "hr": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
+      "law": "law, Sharia, human resources, cybersecurity, accounting, secretarial",
+      "tech": "law, Sharia, human resources, cybersecurity, accounting, secretarial"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.careers.atkinsrealis.com/en/jobs/intern-r-163162%D8%B1": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "design"
+    ],
+    "name": "Atkins Réalis | أتكينز رياليس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "design": "Architecture.",
+      "engineering": "Civil Engineering.",
+      "finance": "Finance.",
+      "tech": "Information Technology."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.channels.com.sa/career": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "STC Channels | قنوات إس تي سي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.hrdf.org.sa/products-and-services/programs/individuals/training/cooperative-training/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Ministry of Tourism | وزارة السياحة",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://www.jisr.net/en/omq/careers/2a2ef67c-5b7f-4382-88a0-5bf904627d93?host=1": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "design"
+    ],
+    "name": "جيل يصنع",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Development",
+      "design": "Creativity and Design",
+      "finance": "Finance and Accounting",
+      "hr": "HR",
+      "marketing": "Marketing"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.jisr.net/en/omq/careers/bc4fd157-30a0-4b58-a11a-5fe7dfafad31?host=1&resource=linkedin": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "design"
+    ],
+    "name": "OMQ | عمق لإدارة الفعاليات",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Project and event management.",
+      "design": "Design and creativity.",
+      "finance": "Accounting and finance.",
+      "hr": "Human resources.",
+      "marketing": "Marketing and communication."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.jisr.net/en/zid/careers/ec8eb290-648e-421b-a2fb-357f6d0c2375?host=1": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "sales"
+    ],
+    "name": "Zid | زد",
+    "open": true,
+    "program": "both",
+    "reasons": {
+      "business": "Merchant Care and Operations.",
+      "engineering": "Product, Technology and Engineering.",
+      "finance": "Human Resources, Finance, and corporate functions.",
+      "hr": "Human Resources, Finance, and corporate functions.",
+      "marketing": "Sales, Marketing and Growth.",
+      "sales": "Sales, Marketing and Growth.",
+      "tech": "Product, Technology and Engineering.",
+      "program": "Tamheer and student training in one ad"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.jobs4.net/32628": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business"
+    ],
+    "name": "سابك",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Administrative",
+      "engineering": "Engineering",
+      "tech": "Technical"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.kacst.gov.sa/coop/login": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "KACST",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/search/?currentJobId=4344433208&f_C=2041&geoId=100459316&keywords=Co-op&origin=JOB_SEARCH_PAGE_SEARCH_BUTTON&refresh=true&trk=d_flagship3_company": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "AON | إيه أون",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/search/?currentJobId=4461168411&f_C=3882285&f_E=1&geoId=92000000&keywords=Coop&origin=JOB_SEARCH_PAGE_JOB_FILTER&refresh=true&sortBy=R&trk=top-card_top-card-secondary-button-top-card-secondary-cta": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "design"
+    ],
+    "name": "WSP in the Middle East",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "design": "Architecture",
+      "engineering": "Mechanical Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4327760747/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Devoteam | ديفوتيم",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Computer Science, Information Systems, Software Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4361522849/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "WEBOOK | ويبوك",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4374719492/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "R&D | البحث والتطوير",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4398271155/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Mnzil | منزل",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4398804672/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Diriyah Company | شركة الدرعية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4399235532/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Reemat Al-Riyadh | ريمات الرياض",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4400426103/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Lean Business Services | لين لخدمات الأعمال",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4401003576/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Sarj.ai | سرج للذكاء الاصطناعي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "AI products, including Voice AI and AI Agents"
+    },
+    "roles": [
+      "Product Intern"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4402481370": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "WalaPlus | ولاء بلس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4404095961/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Talent 360 ME | تالنت 360 الشرق الأوسط",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4408288248/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "PwC | برايس ووترهاوس كوبرز",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4408842452/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Lucidya | لوسيديا",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "UI/UX, front-end, backend, engines and databases, system administration, AI, and cybersecurity"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4409234938": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "ASMO | أسمو",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4412211034/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Saudi Power Procurement Company (SPPC) | الشركة السعودية لشراء الطاقة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4413011097": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "SAB | الأول",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4413406552": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Confidential Government | جهة حكومية سرية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4413693267": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "SAMI Autonomous | سامي للأنظمة الذاتية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4414437424/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "HUMAIN | هيومين",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4416138076": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Saudi Energy Efficiency Center | المركز السعودي لكفاءة الطاقة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4429065414/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business"
+    ],
+    "name": "Ektis | إكتس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Senior bachelor's student in Business",
+      "engineering": "Engineering",
+      "tech": "Computer-related"
+    },
+    "roles": [
+      "CO-OP Consultant Program"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4434998655/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain",
+      "design"
+    ],
+    "name": "Gulf Insulation Group | مجموعة الخليج للعوازل",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "design": "Graphic Design",
+      "engineering": "Mechanical, Industrial, Civil, and Electrical Engineering.",
+      "finance": "Finance, Accounting",
+      "hr": "Human Resources",
+      "marketing": "Marketing",
+      "supply_chain": "Supply Chain"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4435569752/": {
+    "all_majors": true,
+    "described": true,
+    "fields": [],
+    "name": "BlackRock",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "all_majors": "all academic majors may apply"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4438674076/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Air Products | إير برودكتس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "data science, machine learning, and deep learning"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4440145347/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business",
+      "hr",
+      "marketing",
+      "law",
+      "design",
+      "science_other"
+    ],
+    "name": "Center for National Health Insurance (CNHI) | مركز التأمين الصحي الوطني",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration, HR, Law, Public Relations, Information Systems, Marketing, Risk Management, and Graphic Design",
+      "design": "Business Administration, HR, Law, Public Relations, Information Systems, Marketing, Risk Management, and Graphic Design",
+      "engineering": "Electrical Engineering",
+      "hr": "Business Administration, HR, Law, Public Relations, Information Systems, Marketing, Risk Management, and Graphic Design",
+      "law": "Business Administration, HR, Law, Public Relations, Information Systems, Marketing, Risk Management, and Graphic Design",
+      "marketing": "Business Administration, HR, Law, Public Relations, Information Systems, Marketing, Risk Management, and Graphic Design",
+      "science_other": "Actuarial Science, Statistics, Mathematics",
+      "tech": "Computer Science, IT, Software Engineering, Health IT, Data Science, Data Analytics, Networks, Cybersecurity, and AI"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4440172101/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing"
+    ],
+    "name": "Hassan Allam Holding | حسن علام القابضة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Administration",
+      "engineering": "Engineering: Civil, Mechanical, Electrical",
+      "finance": "Accounting",
+      "hr": "Human Resources",
+      "marketing": "Marketing"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4441062021/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance"
+    ],
+    "name": "Apex Group Ltd | مجموعة أبيكس",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "finance": "preferably in Accounting or Finance."
+    },
+    "roles": [
+      "Full-time Fund Services position"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4444128129/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Tatweer Education Holding Company | شركة تطوير التعليم القابضة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4444892519/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Insurance Authority | هيئة التأمين",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4446587752/": {
+    "all_majors": true,
+    "described": true,
+    "fields": [],
+    "name": "Amana Cooperative Insurance | أمانة للتأمين التعاوني",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "all_majors": "students from all majors"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4447920287/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business",
+      "law"
+    ],
+    "name": "National Development Fund (NDF) | صندوق التنمية الوطني",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration, Project Management, Finance, Accounting, Law, Economics, and Media",
+      "finance": "Business Administration, Project Management, Finance, Accounting, Law, Economics, and Media",
+      "law": "Business Administration, Project Management, Finance, Accounting, Law, Economics, and Media"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4449547087/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "National Medical Care | رعاية الطبية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4452739028/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "name": "Bupa Arabia | بوبا العربية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "tech": "Information Technology"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4455074817": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "hr",
+      "marketing"
+    ],
+    "name": "MEMF Electrical Industries Co.",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Electrical Engineering",
+      "finance": "Finance",
+      "hr": "Human Resources",
+      "marketing": "Marketing",
+      "tech": "Information Technology"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4455467747/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "science_other"
+    ],
+    "name": "BCG X",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "science_other": "Computer Science research, Data Science, Statistics",
+      "tech": "Computer Science research, Data Science, Statistics"
+    },
+    "roles": [
+      "Visiting Forward Deployed AI Scientist internship"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4457760680": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain"
+    ],
+    "name": "Americana Restaurants",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Operations",
+      "finance": "Finance",
+      "hr": "Human Resources",
+      "marketing": "Marketing",
+      "supply_chain": "Supply Chains",
+      "tech": "Information Technology"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4457908500": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "hr"
+    ],
+    "name": "J-B | جيبي",
+    "open": false,
+    "program": "tamheer",
+    "reasons": {
+      "business": "Business Administration",
+      "hr": "Human resources"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4458830578": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Arabian Oud | العربية للعود",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4463067987/": {
+    "all_majors": true,
+    "described": true,
+    "fields": [
+      "finance",
+      "hr",
+      "marketing",
+      "sales",
+      "supply_chain"
+    ],
+    "name": "Procter & Gamble",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "all_majors": "any major",
+      "finance": "finance/accounting",
+      "hr": "HR",
+      "marketing": "marketing",
+      "sales": "sales",
+      "supply_chain": "supply network operations"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4465939394/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering"
+    ],
+    "name": "Airbus Defence and Space",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "degree in Engineering, Computer Science, or a related field",
+      "tech": "degree in Engineering, Computer Science, or a related field"
+    },
+    "roles": [
+      "Engineering Apprentice"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4470475527/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Help AG",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "degree in Computer Science, Information Systems, Artificial Intelligence"
+    },
+    "roles": [
+      "AI & Cyber Automation Intern"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4471752604/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "sales",
+      "supply_chain"
+    ],
+    "name": "NOV",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "finance": "Finance",
+      "sales": "Inside Sales internship",
+      "supply_chain": "Supply Chain",
+      "tech": "Management Information Systems"
+    },
+    "roles": [
+      "Inside Sales internship"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4472602203/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "marketing",
+      "sales"
+    ],
+    "name": "SAP",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Development",
+      "marketing": "Marketing",
+      "sales": "Sales, Pre-Sales"
+    },
+    "roles": [
+      "Go-to-Market Student Internship"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4472935381": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "law"
+    ],
+    "name": "TAWAL",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Industrial Engineering",
+      "finance": "Finance",
+      "hr": "Human Resources",
+      "law": "Law",
+      "marketing": "Marketing",
+      "tech": "Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4475407680/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business"
+    ],
+    "name": "Hewlett Packard Enterprise",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "technology-focused Business Administration",
+      "engineering": "Computer Engineering",
+      "tech": "Business IT"
+    },
+    "roles": [
+      "Storage & Data Solutions Intern – COOP"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4477804421/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "health"
+    ],
+    "name": "Medtronic",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "health": "Healthcare, Nutrition, Health Education"
+    },
+    "roles": [
+      "Training and Education Intern"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4478323750/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "Ecolab",
+    "open": false,
+    "program": "tamheer",
+    "reasons": {
+      "business": "Government Relations Intern"
+    },
+    "roles": [
+      "Government Relations Intern"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4478746991/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Lean Technologies",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Computer Science, Software Engineering"
+    },
+    "roles": [
+      "Software Engineering Intern"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4478993931": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "business",
+      "marketing"
+    ],
+    "name": "Shaker Group | شركة الحسن غازي إبراهيم شاكر",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "marketing": "Marketing",
+      "tech": "Information Systems"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4479311542/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "Meituan",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Search Product Manager internship"
+    },
+    "roles": [
+      "Search Product Manager internship"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4479802631/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain"
+    ],
+    "name": "Saudi Aramco Base Oil Company (Luberef)",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Chemical, Mechanical, Electrical, Instrumentation and Systems Engineering",
+      "finance": "Accounting, Finance",
+      "hr": "HR",
+      "marketing": "Marketing",
+      "supply_chain": "Supply Chain/Logistics"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4479806181/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Amgen",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4481112273/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "name": "Siemens Energy",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "finance": "Finance, Accounting"
+    },
+    "roles": [
+      "Future Energy Graduates Internship Program (Non-Technical)"
+    ],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4483547240": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Lumi | لومي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4484204483/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering"
+    ],
+    "name": "Hitachi Energy",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Electrical Engineering preferred; Mechanical, Industrial, Software Engineering",
+      "tech": "Electrical Engineering preferred; Mechanical, Industrial, Software Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4486765107/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Halliburton",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4487931886/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing"
+    ],
+    "name": "Saudi Azm",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "engineering": "Engineering",
+      "finance": "Accounting",
+      "hr": "HR",
+      "marketing": "Public Relations",
+      "tech": "Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4489118613/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Amazon",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4489480990/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Confidential",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4490696805/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Deloitte",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4491130871/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering"
+    ],
+    "name": "Emdad by Elm",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "engineering": "Computer Science, IT, Software Engineering, Computer Engineering",
+      "tech": "Computer Science, IT, Software Engineering, Computer Engineering"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4492063632/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "supply_chain"
+    ],
+    "name": "Kuehne+Nagel",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "supply_chain": "Logistics, Supply Chain Management"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4492356303/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business"
+    ],
+    "name": "Olayan Saudi Holding Company",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4493991866/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "name": "Knight Frank Middle East",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "finance": "Economics"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4494491529/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "name": "Allianz Trade in Middle East",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business",
+      "finance": "Finance"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4494844979/": {
+    "all_majors": true,
+    "described": true,
+    "fields": [],
+    "name": "Moyasar",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "all_majors": "students of various academic disciplines"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4503155905/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain",
+      "design"
+    ],
+    "name": "ASMO",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "design": "Marketing and Graphic Design.",
+      "engineering": "Engineering.",
+      "finance": "Finance and Accounting.",
+      "hr": "Human Resources.",
+      "marketing": "Marketing and Graphic Design.",
+      "supply_chain": "Supply Chains.",
+      "tech": "Information Technology."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/4504989367/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "law"
+    ],
+    "name": "الشركة الوطنية لخدمات كفاءة الطاقة (ترشيد)",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "engineering": "Industrial Engineering.",
+      "finance": "Finance.",
+      "hr": "Human Resources.",
+      "law": "Law.",
+      "marketing": "Marketing.",
+      "tech": "Computer Science."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.linkedin.com/jobs/view/threat-detection-coop-at-cognna-4464619040/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Cognna",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Cybersecurity and related technical disciplines"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.sami.com.sa/join-internship-program/": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "SAMI | الشركة السعودية للصناعات العسكرية",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "page"
+  },
+  "https://www.samref.com.sa/coop-program": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "supply_chain",
+      "science_other"
+    ],
+    "name": "SAMREF | شركة مصفاة أرامكو السعودية موبيل المحدودة",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration.",
+      "engineering": "Electrical Engineering.",
+      "finance": "Accounting.",
+      "hr": "Human Resources.",
+      "science_other": "Analytical Chemistry.",
+      "supply_chain": "Supply Chain Management.",
+      "tech": "Cybersecurity."
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.saso.gov.sa/ar/QualitySign/info/Pages/default.aspx?utm_source=chatgpt.com": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "SASO",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.saudiemp.com/job/8271?utm_source=app_share&utm_medium=share": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "Saudi Ground Services | الخدمات الأرضية السعودية",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.saudiemp.com/job/8728t": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "business",
+      "hr",
+      "marketing",
+      "design",
+      "science_other"
+    ],
+    "name": "King Abdulaziz Public Libraries Complex | مجمع الملك عبدالعزيز للمكتبات الوقفية",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "All administrative disciplines",
+      "design": "Graphic Design",
+      "engineering": "All Engineering Disciplines",
+      "hr": "Human Resources Management",
+      "marketing": "Digital Media",
+      "science_other": "Chemistry",
+      "tech": "Information Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.saudiemp.com/job/8770t": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "supply_chain",
+      "law"
+    ],
+    "name": "ديوان المظالم",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration",
+      "finance": "Accounting",
+      "hr": "Human Resources",
+      "law": "Sharia",
+      "marketing": "Public Relations",
+      "supply_chain": "Materials Management",
+      "tech": "Cybersecurity"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.sidf.gov.sa/ar/Coop": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "SIDF | صندوق التنمية الصناعية السعودي",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.stats.gov.sa/ar/cooperative-training": {
+    "all_majors": false,
+    "described": true,
+    "fields": [],
+    "name": "General Authority for Statistics | الهيئة العامة للإحصاء",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.swa.gov.sa/ar/services/request-service/request-coop-training-program": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech",
+      "engineering",
+      "finance",
+      "business",
+      "hr",
+      "marketing",
+      "law"
+    ],
+    "name": "Saudi Water Authority | الهيئة السعودية للمياه",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {
+      "business": "Business Administration and Project Management",
+      "engineering": "Civil Engineering",
+      "finance": "Financial Management and Accounting",
+      "hr": "Human Resource Management",
+      "law": "Regulations and Legislation (Law)",
+      "marketing": "Corporate Communications and Marketing",
+      "tech": "Information Technology and Computer Science"
+    },
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.swa.gov.sa/ar/services/request-service/request-coop-training-program/coop-training": {
+    "all_majors": false,
+    "described": false,
+    "fields": [],
+    "name": "Saudi Water Authority | الهيئة السعودية للمياه",
+    "open": false,
+    "program": "internship_coop",
+    "reasons": {},
+    "roles": [],
+    "source": "ad"
+  },
+  "https://www.wazaefsaudi.com/2026/12/adidas-jobs.html": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "business",
+      "marketing"
+    ],
+    "name": "adidas",
+    "open": true,
+    "program": "tamheer",
+    "reasons": {
+      "business": "Business",
+      "marketing": "Marketing Trainee"
+    },
+    "roles": [
+      "Tamheer Marketing Trainee"
+    ],
+    "source": "ad"
+  },
+  "https://zaiti.co/careers/": {
+    "all_majors": false,
+    "described": true,
+    "fields": [
+      "tech"
+    ],
+    "name": "Zaiti | زيتي",
+    "open": true,
+    "program": "internship_coop",
+    "reasons": {
+      "tech": "Web Development, Data Analysis, Artificial Intelligence, and Application Development."
+    },
+    "roles": [],
+    "source": "ad"
+  }
+}

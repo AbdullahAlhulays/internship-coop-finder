@@ -571,6 +571,33 @@ for closed_by_check in (True, False):
         else:
             check("closed by hand: stays closed", "isClosed: true" in text and 'location: "Riyadh"' in text)
 
+print("\napprove: program, fields and roles from the card")
+LINK = "https://forms.office.com/pages/abc"
+for name, sorting, before, expected, absent in (
+    ("an update brings its fields along", {"fields": ["law"], "roles": ["محلل"], "program": "tamheer"}, "",
+     ['fields: ["law"]', 'roles: ["محلل"]', 'program: "tamheer"', "allMajors: false"], []),
+    ("they replace the old ones as a whole", {"all_majors": True}, '    fields: ["tech"],\n',
+     ["fields: []", "allMajors: true"], ["tech"]),
+    ("Not specified never erases known fields", {}, '    fields: ["tech"],\n    program: "tamheer",\n',
+     ['fields: ["tech"]', 'program: "tamheer"'], ["allMajors"]),
+):
+    tmp, companies_path, app_path, pending_path, ledger_path = make_temp_repo()
+    with tmp:
+        companies_path.write_text(COMPANIES_JS.replace(f'"{LINK}",\n', f'"{LINK}",\n{before}'), encoding="utf-8")
+        decision = Decision("update", "newer repost", existing_index=0, changes={"location": "Riyadh"})
+        add_pending("SALTRAI:78", replace(ARAMCO, url=LINK, **sorting), {"channel": "@SALTRAI", "message_id": 78}, decision, path=pending_path)
+        calls, send_result_fn, send_rejected_fn, record_published_fn = stub_calls()
+        process_approval(
+            "SALTRAI:78", "approve",
+            companies_js_path=str(companies_path), app_jsx_path=str(app_path),
+            pending_path=str(pending_path), ledger_path=str(ledger_path),
+            link_checks_path=str(Path(tmp.name) / "state" / "link_checks.json"),
+            send_result_fn=send_result_fn, send_rejected_fn=send_rejected_fn, record_published_fn=record_published_fn,
+            translate_description_fn=lambda extracted: extracted,
+        )
+        text = companies_path.read_text(encoding="utf-8")
+        check(name, all(part in text for part in expected) and not any(part in text for part in absent))
+
 
 passed = sum(results)
 total = len(results)

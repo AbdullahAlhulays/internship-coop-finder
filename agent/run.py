@@ -21,6 +21,7 @@ from clean_link import clean_new_link
 from dedupe import decide
 from extract import ModelError, UnpublishableError, ValidationError, extract_opportunity, to_card
 from notify import format_card_message, send_candidate
+from sort_listing import sort_extracted
 from read_companies import ReadCompaniesError, read_companies
 from _console import use_utf8_stdout
 from state import (
@@ -166,6 +167,7 @@ def run(
     model_fn=None,
     send_fn=send_candidate,
     clean_link_fn=clean_new_link,
+    sort_fn=sort_extracted,
     mark_delivery_fn=mark_delivery_sent,
     defer_send: bool = False,
     extraction_attempts: int = 3,
@@ -330,6 +332,10 @@ def run(
             summary["duplicate"] += 1
             processed_ids.append(message_id)
             continue
+
+        # Only posts that will really be shown to the owner cost a second
+        # Groq call. A failure leaves the card "Not specified".
+        sort_fn(extracted, post.get("text", ""))
 
         if dry_run:
             print(f"\n  [WOULD SEND] {candidate_id}  ({decision.action}: {decision.reason})")

@@ -29,6 +29,37 @@ Company background is separate from an announcement's requirements. Adding an ov
 
 The remote loader accepts an array or `{ "companies": [...] }`, requires string `name` and `applicationLink` fields and validates supported optional fields. Consult the actual validator and publication code for the complete contract.
 
+## Program, fields and roles
+
+A listing carries these keys only when they differ from the default:
+
+| Key | Meaning |
+| --- | --- |
+| `program: "tamheer"` | Shown on `/tamheer` and not on the main page |
+| `program: "both"` | The ad offers Tamheer and student training (CO-OP, internship). Shown on both pages |
+| `fields: ["tech", "law"]` | Keys from `src/data/fields.json`, in that order. Nothing else is accepted |
+| `roles: ["Data Analyst"]` | Copied from the ad, never invented |
+| `allMajors: true` | The ad says it is open to every major. An ad that lists majors and accepts all others has both keys |
+
+When an ad names no major, a clear role decides the field (a Government Relations intern is `business`). No `fields` and no `allMajors` means "Not specified": neither a major nor a clear role. Never guess a field from the company. The site offers a field as a filter only while it has open listings.
+
+**New posts** are sorted by `agent/sort_listing.py`. Groq has to quote the words it relied on, and the code drops any field whose words aren't in the ad. It adds a field only when those quoted words or the roles clearly name one of its majors. When the ad names no major or role, the application page or the form's questions are read. LinkedIn is never opened. If sorting fails, the card still arrives as "Not specified". The Telegram review card has Edit buttons for the program, fields and roles.
+
+**Older listings** are sorted once with `agent/sort_listings.py`:
+
+1. `python agent/sort_listings.py sort` needs `GROQ_API_KEY`. It changes nothing on the site, saves after every call, and continues where it stopped. Run it again after a daily limit, or to retry pages that didn't open.
+2. `python agent/sort_listings.py report` counts the results and writes `tmp/step3-review.csv`. Correct mistakes in `supabase/loads/step3_sorting.json`.
+3. After the review, commit that file and run GitHub → Actions → **Storage** → `load the sorted listings (STEP 3)`. It fills in only listings that aren't sorted yet, so it never undoes a later edit.
+
+**Pages that didn't open** (some networks block Google Forms) are read by GitHub instead, after step 3:
+
+1. Actions → **Retry application pages** → `find and show me`. It has no access to the database and saves nothing. The results are a table on the run's page.
+2. If they are right, run it again with `save the results I checked` and the long number from that run's address (`/actions/runs/<number>`). It stores exactly those results, and only for listings that still have no field.
+
+**Tamheer listings found by hand** are in `supabase/loads/tamheer_listings.json`, with descriptions in our own words from each company's own page. `python agent/add_listings.py` opens every link and says what would happen, without saving. To add them, run Actions → **Storage** → `add the Tamheer listings (after the sorted ones)`. It refuses to run before the sorted listings are loaded, opens each link again, and skips listings that closed, can't be confirmed, or are already on the site. They have no deadline, so the daily check watches them like any other listing.
+
+`SORT_MODEL` chooses the Groq model. It differs from the scanner's model so that sorting doesn't use up the scanner's daily limit.
+
 ## Automatic closing
 
 `agent/check_listings.py` runs daily (`check-listings.yml`) and hides listings that are over by adding `isClosed: true`. It never deletes a listing or changes its `applicationLink`.

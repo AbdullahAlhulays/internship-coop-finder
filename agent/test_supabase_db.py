@@ -162,6 +162,32 @@ check("a new listing goes last", snapshot()["listings"][-1]["card"]["name"] == "
 moved = requests.patch(f"{REST}/opportunities?name=eq.Company 5", json={"application_link": "https://other.com"}, headers=SECRET)
 check("a published applicationLink can never change, even with the secret key", moved.status_code >= 400)
 
+# -------------------------------------------- program, fields and roles
+sorted_card = card(5, program="tamheer", fields=["tech", "law"], roles=["محلل بيانات", 'A "B"'], allMajors=True)
+
+
+def five() -> dict:
+    return next(i for i in snapshot()["listings"] if i["card"]["name"] == "Company 5")
+
+
+def five_row() -> dict:
+    return requests.get(f"{REST}/opportunities?name=eq.Company 5&select=program,fields,roles,all_majors,majors_specified", headers=ANON).json()[0]
+
+
+check("an unsorted listing has no new keys", five()["card"] == card(5) and five_row() == {
+    "program": "internship_coop", "fields": [], "roles": [], "all_majors": False, "majors_specified": False})
+rpc("bot_apply", changes={"listings": [{"card": sorted_card, "version": five()["version"]}]})
+check("program, fields and roles come back exactly", five()["card"] == sorted_card)
+check("visitors can read them", five_row() == {
+    "program": "tamheer", "fields": ["tech", "law"], "roles": ["محلل بيانات", 'A "B"'], "all_majors": True, "majors_specified": True})
+check("a field that isn't in the list is refused", raises(StorageError, rpc, "bot_apply", changes={"listings": [
+    {"card": card(5, fields=["cooking"]), "version": five()["version"]}]}) and five()["card"] == sorted_card)
+rpc("bot_apply", changes={"listings": [{"card": card(5, program="both"), "version": five()["version"]}]})
+check("a listing can offer both programs", five()["card"] == card(5, program="both") and five_row()["program"] == "both")
+check("but no unknown program", raises(StorageError, rpc, "bot_apply", changes={"listings": [
+    {"card": card(5, program="other"), "version": five()["version"]}]}))
+rpc("bot_apply", changes={"listings": [{"card": card(5), "version": five()["version"]}]})
+check("and they can be cleared", five()["card"] == card(5) and five_row()["majors_specified"] is False)
 
 base = snapshot()["pending"]["CH:1"]["version"]
 
