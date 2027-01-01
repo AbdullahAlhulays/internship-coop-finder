@@ -18,6 +18,7 @@ on:
           - switch back to GitHub (Supabase is down)
           - import hand edits of companies.js
           - load the sorted listings (STEP 3)
+          - add the Tamheer listings (after the sorted ones)
       discard_supabase_changes:
         description: "Only after an emergency switch back: replace the newer Supabase data with GitHub's"
         type: boolean
@@ -84,5 +85,7 @@ jobs:
             "import hand edits of companies.js") python agent/storage.py import-edits ;;
             "load the sorted listings (STEP 3)")
               python agent/storage.py run -m "Load listing fields and roles" -- python agent/sort_listings.py apply ;;
+            "add the Tamheer listings (after the sorted ones)")
+              python agent/storage.py run -m "Add Tamheer listings" -- python agent/add_listings.py --save ;;
             *) echo "Unknown action: $ACTION" >&2; exit 1 ;;
           esac

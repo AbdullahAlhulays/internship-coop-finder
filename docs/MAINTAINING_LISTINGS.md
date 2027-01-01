@@ -56,6 +56,8 @@ When an ad names no major, a clear role decides the field (a Government Relation
 1. Actions → **Retry application pages** → `find and show me`. It has no access to the database and saves nothing. The results are a table on the run's page.
 2. If they are right, run it again with `save the results I checked` and the long number from that run's address (`/actions/runs/<number>`). It stores exactly those results, and only for listings that still have no field.
 
+**Tamheer listings found by hand** are in `supabase/loads/tamheer_listings.json`, with descriptions in our own words from each company's own page. `python agent/add_listings.py` opens every link and says what would happen, without saving. To add them, run Actions → **Storage** → `add the Tamheer listings (after the sorted ones)`. It refuses to run before the sorted listings are loaded, opens each link again, and skips listings that closed, can't be confirmed, or are already on the site. They have no deadline, so the daily check watches them like any other listing.
+
 `SORT_MODEL` chooses the Groq model. It differs from the scanner's model so that sorting doesn't use up the scanner's daily limit.
 
 ## Automatic closing
