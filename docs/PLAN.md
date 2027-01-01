@@ -48,6 +48,8 @@ the owner's OK before any code is written.
 
 ## STEP 3 - Filters and Tamheer
 
+**Done.** Merged on January 1, 2027.
+
 - Fields: tech, engineering, finance, business, hr, marketing, sales,
   supply_chain, law, health, design, science_other. Arabic + English.
 - Groq picks only from this list and code rejects anything else. Copy roles
@@ -118,6 +120,19 @@ Never submit a form.
   If nothing matches: "See details on LinkedIn".
 - Daily check of company career pages from a list the owner approves once. Use
   public job feeds when available and respect robots.txt.
+- Automatic Tamheer search on companies' own hiring pages. In the search done by
+  hand for STEP 3, this found the open listings; sites that collect
+  opportunities mostly did not.
+  - Search the public job boards of hiring systems (Workable, SmartRecruiters)
+    for "Tamheer" and "تمهير" in Saudi Arabia, and read the career pages that
+    use Teamtailor or the company's own system, from the approved list.
+  - Save the company's original link, never the link of another site.
+  - Keep a job only if its page says Tamheer and it is open now. Hold it for
+    the owner when the page also asks for a current CO-OP student, doesn't name
+    the employer, or is older than 6 months.
+  - Write the description from the original page, in our own words.
+  - Respect robots.txt and terms. No login, no paid content, no getting around
+    blocks. Start from agent/add_listings.py, which already checks these pages.
 - Keep the 3 Telegram channels. Saudi internship, COOP, summer training and
   Tamheer only.
 
